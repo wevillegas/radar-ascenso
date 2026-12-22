@@ -47,7 +47,27 @@
 .recorrido span { background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px; padding: .375rem .75rem; }
 .recorrido li:not(:last-child)::after { content: "→"; color: var(--grafito); }
 
+/* Ficha: la nota manda */
+.nota-bloque {
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px;
+  padding: 1.25rem 1.25rem 1rem; min-height: 9rem;
+}
+.nota-valor {
+  font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+  font-size: 5rem; line-height: .9; letter-spacing: -0.03em; color: var(--tinta);
+}
+.nota-pie { color: var(--grafito); font-size: .9375rem; margin-top: .5rem; line-height: 1.35; }
+
+/* Comparación: la misma nota, más chica */
+.nota-chica { display: flex; align-items: center; gap: .875rem; padding: .25rem 0 .5rem; }
+.nota-chica .nota-valor { font-size: 3rem; }
+.nota-chica .nota-pie { margin-top: 0; }
+
 @media (max-width: 640px) {
+  .nota-bloque { min-height: 0; flex-direction: row; align-items: center; gap: 1rem; }
+  .nota-bloque .nota-valor { font-size: 3.75rem; }
+  .nota-bloque .nota-pie { margin-top: 0; }
   .hallazgo { grid-template-columns: 1fr; gap: .5rem; }
   .cifra { font-size: 2.75rem; }
   .bajada { font-size: 1.125rem; }

@@ -8,8 +8,16 @@ import streamlit as st
 from radar import informe
 from radar.carga import motor
 
-COLORES = ["#257de0", "#f47230", "#00b894"]
-GRIS = "#b9b5b0"
+# Un color, un significado: rojo = San Martín, tinta = el candidato, gris = el resto
+TINTA = "#1C1B1A"
+GRAFITO = "#57534E"
+ROJO = "#C8102E"
+ROJO_MEDIO = "#E07A8A"
+GRIS = "#8F8A84"
+PIZARRA = "#4A6B85"
+LINEA = "#E3E0DB"
+FUENTE = "Archivo, sans-serif"
+PLURALES = {"Defensor": "defensores", "Mediocampista": "mediocampistas", "Delantero": "delanteros", "Arquero": "arqueros"}
 ESTILO = Path(__file__).resolve().parent.parent / "estilo.css"
 PAGINAS = {}   # las completa app.py, para poder saltar de una pantalla a otra
 
@@ -29,21 +37,24 @@ def numero(valor, decimales=1, sufijo=""):
 
 
 def limpiar(fig, alto):
-    fig.update_layout(height=alto, margin=dict(l=0, r=30, t=10, b=0), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      font=dict(size=14, color="#1F1D1B"), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"),
-                      bargap=0.35, bargroupgap=0.12)
+    fig.update_layout(height=alto, margin=dict(l=0, r=40, t=10, b=0), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+                      font=dict(family=FUENTE, size=14, color=TINTA), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal",
+                                                                              title=None, font=dict(size=13)),
+                      bargap=0.35, bargroupgap=0.15, hoverlabel=dict(font=dict(family=FUENTE), bgcolor="#FFFFFF", bordercolor=LINEA))
     return fig
 
 
-def barras(categorias, series, alto, sufijo="", maximo=105):
-    """Barras horizontales. series: lista de (nombre, valores, color)."""
+def barras(categorias, series, sufijo="%", maximo=100):
+    """Barras horizontales con el valor escrito. series: lista de (nombre, valores, color).
+    Los porcentajes van siempre de 0 a 100 para que los gráficos se puedan comparar entre sí."""
     fig = go.Figure()
     for nombre, valores, color in series:
         fig.add_bar(name=nombre, y=categorias, x=valores, orientation="h", marker=dict(color=color, cornerradius=4),
                     text=[f"{v:.0f}{sufijo}" for v in valores], textposition="outside", cliponaxis=False,
                     hovertemplate="%{y}: %{text}<extra>" + nombre + "</extra>")
     fig.update_xaxes(range=[0, maximo], visible=False)
-    fig.update_yaxes(autorange="reversed")
+    fig.update_yaxes(autorange="reversed", ticklabelstandoff=8, tickfont=dict(color=GRAFITO))
+    alto = 50 + len(categorias) * (26 + 20 * len(series))
     st.plotly_chart(limpiar(fig, alto), width="stretch", config={"displayModeBar": False})
 
 

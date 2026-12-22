@@ -4,7 +4,7 @@ import streamlit as st
 
 from radar import config, informe
 from pantallas.comun import barras, cargar, numero
-from pantallas.comun import COLORES, GRIS
+from pantallas.comun import GRIS, ROJO
 from radar.fichajes import NIVELES
 
 
@@ -25,17 +25,17 @@ def pagina():
     st.markdown("**Nivel de los refuerzos con datos**")
     orden = NIVELES[:-1]
     partes = [(nombre, d[d["nivel"] != "Sin datos"]) for nombre, d in (("San Martín", propios), ("Otros clubes", resto))]
-    barras(orden, [(nombre, [(d["nivel"] == n).mean() * 100 for n in orden], color) for (nombre, d), color in zip(partes, [COLORES[0], GRIS])], 330, "%", 100)
+    barras(orden, [(nombre, [(d["nivel"] == n).mean() * 100 for n in orden], color) for (nombre, d), color in zip(partes, [ROJO, GRIS])])
 
     st.markdown("**De dónde vienen**")
     origenes = ["Primera", "Primera Nacional", "Exterior", "Otras o sin identificar"]
     barras(origenes, [(nombre, [(d["origen"] == o).mean() * 100 for o in origenes], color)
-                      for nombre, d, color in (("San Martín", f[f["propio"]], COLORES[0]), ("Otros clubes", f[~f["propio"]], GRIS))], 330, "%", 60)
+                      for nombre, d, color in (("San Martín", f[f["propio"]], ROJO), ("Otros clubes", f[~f["propio"]], GRIS))])
 
     st.markdown("**A qué edad terminan jugando** (otros clubes, parte que jugó la mitad de los minutos o más)")
     tramos = pd.cut(resto["edad"], [0, 26, 29, 60], right=False, labels=["Menos de 26", "26 a 28", "29 o más"])
     por_edad = resto.groupby(tramos, observed=True)["titular"].mean() * 100
-    barras(list(por_edad.index), [("Otros clubes", list(por_edad), GRIS)], 200, "%", 60)
+    barras(list(por_edad.index), [("Otros clubes", list(por_edad), GRIS)])
 
     t = st.selectbox("Refuerzos de", sorted(f["temporada"].unique(), reverse=True))
     lista = f[f["propio"] & (f["temporada"] == t)].copy()
