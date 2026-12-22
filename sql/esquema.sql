@@ -1,7 +1,8 @@
 -- Funciona igual en PostgreSQL y en SQLite.
 DROP VIEW IF EXISTS v_jugador_temporada;
 DROP VIEW IF EXISTS v_club_temporada;
-DROP TABLE IF EXISTS proyeccion;
+DROP TABLE IF EXISTS fichaje;
+DROP TABLE IF EXISTS nota;
 DROP TABLE IF EXISTS pase;
 DROP TABLE IF EXISTS partido;
 DROP TABLE IF EXISTS actuacion;
@@ -56,15 +57,35 @@ CREATE TABLE pase (
 );
 CREATE INDEX ix_pase_jugador ON pase (jugador_id, fecha);
 
--- Resultado del modelo (lo escribe radar/modelo.py)
-CREATE TABLE proyeccion (
-    jugador_id INTEGER NOT NULL REFERENCES jugador (jugador_id),
-    temporada  INTEGER NOT NULL,
-    a_prestamo INTEGER NOT NULL,   -- 1 = el pase es de otro club
-    puntaje    REAL NOT NULL,      -- salida del modelo
-    proyeccion INTEGER NOT NULL,   -- 0 a 100, respecto de los demás jugadores de esa temporada
-    destino    TEXT NOT NULL,      -- 'Primera', 'exterior' o ''
+-- Nota de cada jugador por temporada (la escribe radar/nota.py)
+CREATE TABLE nota (
+    jugador_id   INTEGER NOT NULL REFERENCES jugador (jugador_id),
+    temporada    INTEGER NOT NULL,
+    nota         REAL NOT NULL,      -- 1 a 10
+    p_goles      REAL,               -- 0 a 1: a qué parte de los de su puesto supera
+    p_continuidad REAL NOT NULL,
+    p_equipo     REAL NOT NULL,
+    p_disciplina REAL NOT NULL,
+    dudoso       INTEGER NOT NULL,   -- 1 = dato de la API con un error conocido
     PRIMARY KEY (jugador_id, temporada)
+);
+
+-- Refuerzos de cada mercado de verano y cómo les fue (la escribe radar/fichajes.py)
+CREATE TABLE fichaje (
+    temporada     INTEGER NOT NULL,
+    jugador_id    INTEGER NOT NULL,
+    nombre        TEXT NOT NULL,
+    club_id       INTEGER NOT NULL REFERENCES club (club_id),
+    club_origen   TEXT,
+    origen        TEXT NOT NULL,     -- categoría en la que estaba el club de origen
+    a_prestamo    INTEGER NOT NULL,
+    edad          REAL,
+    posicion      TEXT,
+    participacion REAL,              -- vacío = la API no tiene datos suyos en el club
+    goles         INTEGER,
+    nota          REAL,
+    nivel         TEXT NOT NULL,
+    PRIMARY KEY (temporada, jugador_id, club_id)
 );
 
 -- Partidos, goles y goles recibidos de cada club. Cada partido cuenta dos veces: local y visitante.

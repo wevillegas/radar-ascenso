@@ -1,4 +1,4 @@
-"""Radar del Ascenso: buscador de jugadores para San Martín de Tucumán.
+"""Radar del Ascenso: a quién fichar, para San Martín de Tucumán.
 
 Uso:  streamlit run app.py
 """
@@ -8,10 +8,11 @@ import streamlit as st
 
 from radar import config, informe
 from radar.carga import motor
-from radar.modelo import evaluar
+from radar.fichajes import NIVELES
 
 COLORES = ["#257de0", "#f47230", "#00b894"]
 GRIS = "#b9b5b0"
+PUESTOS = ["Defensor", "Mediocampista", "Delantero", "Arquero"]
 
 st.set_page_config(page_title="Radar del Ascenso", page_icon="⚽", layout="wide")
 
@@ -19,16 +20,17 @@ st.set_page_config(page_title="Radar del Ascenso", page_icon="⚽", layout="wide
 @st.cache_data(ttl=3600)
 def cargar():
     engine = motor()
-    jugadores = pd.read_sql("SELECT v.*, p.a_prestamo, p.puntaje, p.proyeccion, p.destino FROM v_jugador_temporada v "
-                            "LEFT JOIN proyeccion p ON p.jugador_id = v.jugador_id AND p.temporada = v.temporada", engine)
+    jugadores = pd.read_sql("SELECT v.*, n.nota, n.p_goles, n.p_continuidad, n.p_equipo, n.p_disciplina, n.dudoso FROM v_jugador_temporada v "
+                            "JOIN nota n ON n.jugador_id = v.jugador_id AND n.temporada = v.temporada", engine)
     pases = pd.read_sql("SELECT * FROM pase ORDER BY fecha, pase_id", engine)
-    return informe.completar(jugadores), pases
+    fichajes = pd.read_sql("SELECT f.*, c.nombre AS club FROM fichaje f JOIN club c ON c.club_id = f.club_id", engine)
+    return informe.completar(jugadores), pases, fichajes
 
 
 try:
-    datos, pases = cargar()
+    datos, pases, fichajes = cargar()
 except Exception as error:
-    st.error("No pude leer la base de datos. Ejecutá primero `python -m radar.carga` y después `python -m radar.modelo`.")
+    st.error("No pude leer la base de datos. Ejecutá primero `python -m radar`.")
     st.caption(str(error)[:300])
     st.stop()
 
@@ -36,56 +38,55 @@ if "lista" not in st.session_state:
     st.session_state.lista = {}      # clave: (jugador_id, temporada)  valor: sueldo estimado
 
 
+def numero(valor, decimales=1, sufijo=""):
+    return "–" if pd.isna(valor) else informe.coma(valor, decimales) + sufijo
+
+
 def limpiar(fig, alto):
     fig.update_layout(height=alto, margin=dict(l=0, r=30, t=10, b=0), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      font=dict(size=14, color="#1F1D1B"), legend=dict(orientation="h", y=1.12, x=0, traceorder="normal"), bargap=0.35, bargroupgap=0.12)
+                      font=dict(size=14, color="#1F1D1B"), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"),
+                      bargap=0.35, bargroupgap=0.12)
     return fig
 
 
-def grafico_comparar(jugadores):
-    medidas = {"pct_participacion": "Minutos jugados", "pct_goles": "Goles cada 90'", "pct_disciplina": "Disciplina"}
-    if jugadores.iloc[0]["posicion"] == "Arquero":
-        medidas.pop("pct_goles")
+def barras(categorias, series, alto, sufijo="", maximo=105):
+    """Barras horizontales. series: lista de (nombre, valores, color)."""
     fig = go.Figure()
-    for color, (_, j) in zip(COLORES, jugadores.iterrows()):
-        valores = [round(j[m]) for m in medidas]
-        fig.add_bar(name=j["nombre"], y=list(medidas.values()), x=valores, orientation="h", marker=dict(color=color, cornerradius=4),
-                    text=valores, textposition="outside", cliponaxis=False,
-                    hovertemplate="%{y}: supera al %{x}% de su puesto<extra>" + j["nombre"] + "</extra>")
-    fig.update_xaxes(range=[0, 105], showgrid=True, gridcolor="#ECEAE6", tickvals=[0, 25, 50, 75, 100])
+    for nombre, valores, color in series:
+        fig.add_bar(name=nombre, y=categorias, x=valores, orientation="h", marker=dict(color=color, cornerradius=4),
+                    text=[f"{v:.0f}{sufijo}" for v in valores], textposition="outside", cliponaxis=False,
+                    hovertemplate="%{y}: %{text}<extra>" + nombre + "</extra>")
+    fig.update_xaxes(range=[0, maximo], visible=False)
     fig.update_yaxes(autorange="reversed")
-    return limpiar(fig, 130 + 75 * len(medidas))
+    st.plotly_chart(limpiar(fig, alto), width="stretch", config={"displayModeBar": False})
 
 
 def pagina_buscar():
     st.header("¿Qué puesto hay que reforzar?")
     c1, c2, c3, c4 = st.columns([1.2, 1, 1, 1.2])
-    puesto = c1.selectbox("Puesto", ["Defensor", "Mediocampista", "Delantero", "Arquero"])
+    puesto = c1.selectbox("Puesto", PUESTOS)
     temporada = c2.selectbox("Temporada", sorted(datos["temporada"].unique(), reverse=True))
-    edad_maxima = c3.slider("Edad máxima", 20, 40, 27)
-    orden = c4.selectbox("Ordenar por", ["Proyección", "Minutos jugados", "Goles cada 90'"],
-                         help="Proyección es lo único que está probado contra lo que pasó después. Los otros dos describen la temporada.")
-    prestados = st.checkbox("Incluir jugadores que están a préstamo", value=False)
+    edad_maxima = c3.slider("Edad máxima", 20, 42, 30)
+    orden = c4.selectbox("Ordenar por", ["Nota", "Minutos jugados", "Goles"])
 
     d = datos[(datos["temporada"] == temporada) & (datos["posicion"] == puesto) & (datos["edad"] < edad_maxima + 1)
-              & (datos["club_id"] != config.SAN_MARTIN) & datos["proyeccion"].notna()]
-    if not prestados:
-        d = d[d["a_prestamo"] == 0]
-    columna = {"Proyección": "puntaje", "Minutos jugados": "participacion", "Goles cada 90'": "goles_90"}[orden]
-    top = d.sort_values(columna, ascending=False).head(10).reset_index(drop=True)
+              & (datos["club_id"] != config.SAN_MARTIN) & (datos["dudoso"] == 0)]
+    columna = {"Nota": "nota", "Minutos jugados": "participacion", "Goles": "goles"}[orden]
+    top = d.sort_values([columna, "minutos"], ascending=False).head(10).reset_index(drop=True)
     if top.empty:
         st.info("No hay jugadores con esos filtros. Probá subir la edad máxima.")
         return
 
     st.subheader(f"{len(top)} candidatos de {len(d)} jugadores")
-    st.caption(f"Son datos de la Primera Nacional {temporada}: muestran cómo trabaja el sistema, no quién está disponible hoy. "
-               "Tocá la casilla de una fila para ver la ficha.")
-    tabla = pd.DataFrame({"Jugador": top["nombre"], "Club": top["club"], "Edad": top["edad"].astype(int), "Proyección": top["proyeccion"].astype(int),
-                          "Minutos jugados": (top["participacion"] * 100).round(), "Partidos": top["partidos"], "Goles": top["goles"]})
+    st.caption(f"La nota cuenta cómo le fue en la Primera Nacional {temporada}. No garantiza cómo le va a ir: en esta categoría, la nota de un año casi no anticipa "
+               "la del siguiente. Tocá la casilla de una fila para ver la ficha.")
+    tabla = pd.DataFrame({"Jugador": top["nombre"], "Club": top["club"], "Edad": top["edad"].astype(int), "Nota": top["nota"], "Año anterior": top["nota_anterior"].map(numero),
+                          "Minutos": (top["participacion"] * 100).round(), "Goles": top["goles"]})
     eleccion = st.dataframe(tabla, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
-                            key=f"tabla-{puesto}-{temporada}-{edad_maxima}-{orden}-{prestados}",
-                            column_config={"Proyección": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d", help="0 a 100, comparado con todos los jugadores de la temporada."),
-                                           "Minutos jugados": st.column_config.NumberColumn(format="%d%%", help="Parte de los minutos de su equipo que jugó.")})
+                            key=f"tabla-{puesto}-{temporada}-{edad_maxima}-{orden}",
+                            column_config={"Nota": st.column_config.ProgressColumn(min_value=1, max_value=10, format="%.1f", help="De 1 a 10, comparado con los de su puesto en esa temporada."),
+                                           "Año anterior": st.column_config.TextColumn(help="Nota del año anterior. Raya: no jugó en la categoría o no hay datos."),
+                                           "Minutos": st.column_config.NumberColumn(format="%d%%", help="Parte de los minutos de su equipo que jugó.")})
     filas = eleccion.selection.rows
     ficha(top.iloc[filas[0] if filas else 0])
 
@@ -93,7 +94,7 @@ def pagina_buscar():
 def ficha(j):
     st.divider()
     izq, der = st.columns([3, 1], vertical_alignment="bottom")
-    izq.subheader(j["nombre"])
+    izq.subheader(f"{j['nombre']} · {informe.coma(j['nota'])}")
     izq.caption(f"{j['posicion']} · {j['club']} · {int(j['edad'])} años al cierre de {j['temporada']} · {j['nacionalidad']}")
     clave = (int(j["jugador_id"]), int(j["temporada"]))
     if clave in st.session_state.lista:
@@ -104,7 +105,7 @@ def ficha(j):
 
     c1, c2 = st.columns(2)
     c1.markdown("**A favor**\n\n" + "\n".join(f"- {m}" for m in informe.motivos(j)))
-    c2.markdown("**Para revisar**\n\n" + "\n".join(f"- {a}" for a in informe.alertas(j, informe.clubes_recientes(j, pases))))
+    c2.markdown("**Para revisar**\n\n" + "\n".join(f"- {a}" for a in informe.alertas(j, informe.clubes_recientes(j, pases), informe.esta_a_prestamo(j, pases))))
 
     st.markdown(f"**Contra los de San Martín en {j['temporada']}**")
     propios = datos[(datos["club_id"] == config.SAN_MARTIN) & (datos["temporada"] == j["temporada"]) & (datos["posicion"] == j["posicion"])]
@@ -115,8 +116,14 @@ def ficha(j):
     if propios.iloc[0]["cobertura"] < 0.95:
         st.warning(f"A la API le faltan datos de San Martín en {j['temporada']}: sus jugadores pueden tener más minutos y goles de los que se ven.")
     elegidos = st.multiselect("Compararlo con", propios["nombre"], default=list(propios["nombre"][:1]), max_selections=2, key=f"vs-{clave}")
-    st.plotly_chart(grafico_comparar(pd.concat([j.to_frame().T, propios[propios["nombre"].isin(elegidos)]])), width="stretch", config={"displayModeBar": False})
-    st.caption("Cada barra dice a qué porcentaje de los jugadores de su puesto supera. En disciplina, más alto es menos tarjetas.")
+    medidas = {"p_continuidad": "Continuidad", "p_goles": "Goles cada 90'", "p_equipo": "Equipo", "p_disciplina": "Disciplina"}
+    if j["posicion"] == "Arquero":
+        medidas = {"p_continuidad": "Continuidad", "p_equipo": "Equipo"}
+    comparados = pd.concat([j.to_frame().T, propios[propios["nombre"].isin(elegidos)]])
+    barras(list(medidas.values()), [(f"{f['nombre']} ({informe.coma(f['nota'])})", [float(f[m]) * 100 for m in medidas], c) for c, (_, f) in zip(COLORES, comparados.iterrows())],
+           90 + 70 * len(medidas))
+    st.caption("Cada barra dice a qué porcentaje supera. En disciplina, más alto es menos tarjetas. «Equipo» son los goles recibidos en defensores y arqueros, "
+               "y la diferencia de gol en el resto.")
 
 
 def pagina_lista():
@@ -132,14 +139,17 @@ def pagina_lista():
     for clave, sueldo in list(st.session_state.lista.items()):
         j = datos[(datos["jugador_id"] == clave[0]) & (datos["temporada"] == clave[1])].iloc[0]
         c1, c2, c3 = st.columns([3, 2, 1], vertical_alignment="bottom")
-        c1.markdown(f"**{j['nombre']}**  \n{j['posicion']} · {j['club']} {clave[1]} · {int(j['edad'])} años · proyección {int(j['proyeccion'])}")
+        c1.markdown(f"**{j['nombre']}**  \n{j['posicion']} · {j['club']} {clave[1]} · {int(j['edad'])} años · nota {informe.coma(j['nota'])}")
         sueldo = c2.number_input("Sueldo mensual estimado ($)", min_value=0, value=sueldo, step=100_000, key=f"sueldo-{clave}")
         if c3.button("Quitar", key=f"quitar-{clave}", width="stretch"):
             del st.session_state.lista[clave]
             st.rerun()
         st.session_state.lista[clave] = sueldo
-        filas.append({"Jugador": j["nombre"], "Puesto": j["posicion"], "Club": j["club"], "Temporada": clave[1], "Edad": int(j["edad"]),
-                      "Proyección": int(j["proyeccion"]), "Sueldo mensual estimado": sueldo})
+        por_partido = sueldo * 12 / j["partidos"]
+        if sueldo:
+            c1.caption(f"Si repite los {j['partidos']} partidos de {clave[1]}, cada uno costaría {informe.pesos(por_partido)}.")
+        filas.append({"Jugador": j["nombre"], "Puesto": j["posicion"], "Club": j["club"], "Temporada": clave[1], "Edad": int(j["edad"]), "Nota": j["nota"],
+                      "Sueldo mensual estimado": sueldo, "Costo por partido": round(por_partido)})
     st.divider()
     sueldos = [f["Sueldo mensual estimado"] for f in filas]
     total, sin_sueldo = sum(sueldos), sueldos.count(0)
@@ -154,40 +164,54 @@ def pagina_lista():
     st.download_button("Descargar la lista (CSV)", pd.DataFrame(filas).to_csv(index=False).encode("utf-8-sig"), "lista_corta.csv", "text/csv")
 
 
-def pagina_prueba():
-    st.header("¿El sistema acierta?")
-    st.write("Para cada temporada, el modelo aprende de la otra y elige 20 jugadores. Después se mira cuántos se fueron a un club de Primera "
-             "o del exterior al año siguiente. Los jugadores a préstamo no cuentan, porque muchos solo vuelven a su club.")
-    p = datos[datos["proyeccion"].notna()].copy()
-    p["se_fue"] = p["destino"] != ""
-    r = evaluar(p)
-    etiquetas = [f"{t} → {t + 1}" for t in r["temporada"]]
-    fig = go.Figure()
-    for nombre, col, color in [("Los 20 elegidos", "tasa_elegidos", COLORES[0]), ("Promedio de todos", "tasa_base", GRIS)]:
-        v = (r[col] * 100).round()
-        fig.add_bar(name=nombre, y=etiquetas, x=v, orientation="h", marker=dict(color=color, cornerradius=4), text=[f"{x:.0f}%" for x in v],
-                    textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{x}%<extra>" + nombre + "</extra>")
-    fig.update_xaxes(range=[0, 100], visible=False)
-    fig.update_yaxes(autorange="reversed")
-    st.markdown("**Porcentaje que se fue a Primera o al exterior**")
-    st.plotly_chart(limpiar(fig, 230), width="stretch", config={"displayModeBar": False})
+def pagina_fichajes():
+    st.header("Cómo ficha San Martín")
+    st.write("Refuerzos de los mercados de verano de 2023 y 2024, comparados con los otros clubes de la Primera Nacional.")
+    f = fichajes.copy()
+    f["propio"] = f["club_id"] == config.SAN_MARTIN
+    f["titular"] = f["participacion"] >= 0.5
+    con_datos = f[f["participacion"].notna()]
+    propios, resto = con_datos[con_datos["propio"]], con_datos[~con_datos["propio"]]
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Refuerzos de San Martín", int(f["propio"].sum()), help="Incluye a los que figuran sin datos en la API.")
+    c2.metric("Jugaron la mitad o más", f"{propios['titular'].mean() * 100:.0f}%", help=f"{propios['titular'].sum()} de {len(propios)} con datos.")
+    c3.metric("En los otros clubes", f"{resto['titular'].mean() * 100:.0f}%", help=f"{resto['titular'].sum()} de {len(resto)} con datos.")
 
-    t = st.selectbox("Ver los 20 elegidos de", sorted(p["temporada"].unique(), reverse=True))
-    top = p[(p["temporada"] == t) & (p["a_prestamo"] == 0)].sort_values("puntaje", ascending=False).head(20)
-    st.dataframe(pd.DataFrame({"Jugador": top["nombre"], "Puesto": top["posicion"], "Club": top["club"], "Edad": top["edad"].astype(int),
-                               f"Qué pasó en {t + 1}": top["destino"].map({"Primera": "✅ Se fue a Primera", "exterior": "✅ Se fue al exterior", "": "Sin salto registrado"})}),
-                 hide_index=True, width="stretch", height=738)
-    st.subheader("Qué no dice")
-    st.markdown("- Predice a quién van a **contratar**, no quién va a **rendir**.\n"
-                "- La versión final se eligió entre tres mirando estos mismos resultados, así que el acierto puede ser algo optimista. Falta probarlo con 2025 y 2026.\n"
-                "- La fuente no trae asistencias, pases ni quites en esta categoría.\n"
-                "- «Exterior» incluye cualquier liga, también algunas de menor nivel.")
+    st.markdown("**Nivel de los refuerzos con datos**")
+    orden = NIVELES[:-1]
+    partes = [(nombre, d[d["nivel"] != "Sin datos"]) for nombre, d in (("San Martín", propios), ("Otros clubes", resto))]
+    barras(orden, [(nombre, [(d["nivel"] == n).mean() * 100 for n in orden], color) for (nombre, d), color in zip(partes, [COLORES[0], GRIS])], 330, "%", 100)
+
+    st.markdown("**De dónde vienen**")
+    origenes = ["Primera", "Primera Nacional", "Exterior", "Otras o sin identificar"]
+    barras(origenes, [(nombre, [(d["origen"] == o).mean() * 100 for o in origenes], color)
+                      for nombre, d, color in (("San Martín", f[f["propio"]], COLORES[0]), ("Otros clubes", f[~f["propio"]], GRIS))], 330, "%", 60)
+
+    st.markdown("**A qué edad terminan jugando** (otros clubes, parte que jugó la mitad de los minutos o más)")
+    tramos = pd.cut(resto["edad"], [0, 26, 29, 60], right=False, labels=["Menos de 26", "26 a 28", "29 o más"])
+    por_edad = resto.groupby(tramos, observed=True)["titular"].mean() * 100
+    barras(list(por_edad.index), [("Otros clubes", list(por_edad), GRIS)], 200, "%", 60)
+
+    t = st.selectbox("Refuerzos de", sorted(f["temporada"].unique(), reverse=True))
+    lista = f[f["propio"] & (f["temporada"] == t)].copy()
+    lista["orden"] = lista["nivel"].map({n: i for i, n in enumerate(NIVELES)})
+    lista = lista.sort_values(["orden", "participacion"], ascending=[True, False])
+    st.dataframe(pd.DataFrame({"Jugador": lista["nombre"], "Nivel": lista["nivel"], "Nota": lista["nota"].map(numero),
+                               "Minutos": (lista["participacion"] * 100).map(lambda v: numero(v, 0, "%")), "Goles": lista["goles"].map(lambda v: numero(v, 0)),
+                               "Edad": lista["edad"].map(lambda v: "–" if pd.isna(v) else str(int(v))), "Viene de": lista["club_origen"], "Categoría de origen": lista["origen"]}),
+                 hide_index=True, width="stretch", height=35 * (len(lista) + 1) + 3)
+    st.subheader("Cómo leerlo")
+    st.markdown("- **Muy bueno:** nota de 7,5 o más y la mitad de los minutos. **Bueno:** nota de 6,5 o más. **Promedio:** nota de 5 a 6,5. "
+                "Los tres piden al menos el 35% de los minutos. **No funcionó:** el resto.\n"
+                "- En volantes y defensores la nota depende mucho de los minutos: un jugador flojo que jugó siempre puede quedar alto.\n"
+                "- Son pocos refuerzos: la diferencia con los otros clubes puede ser en parte casualidad.\n"
+                "- A la API le falta cerca del 14% de los datos de San Martín 2023. «Sin datos» no quiere decir que no haya jugado.")
 
 
 st.title("Radar del Ascenso")
-st.caption("Jugadores de la Primera Nacional para mirar primero, pensado para San Martín de Tucumán.")
+st.caption("A quién fichar en la Primera Nacional, pensado para San Martín de Tucumán. Datos de 2023 y 2024.")
 cantidad = len(st.session_state.lista)
 nav = st.navigation([st.Page(pagina_buscar, title="Buscar", icon="🔎", default=True),
                      st.Page(pagina_lista, title=f"Lista corta ({cantidad})" if cantidad else "Lista corta", icon="📋", url_path="lista"),
-                     st.Page(pagina_prueba, title="¿Acierta?", icon="🎯", url_path="acierta")])
+                     st.Page(pagina_fichajes, title="Fichajes de San Martín", icon="📊", url_path="fichajes")])
 nav.run()

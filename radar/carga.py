@@ -22,10 +22,18 @@ def leer_entrada(carpeta=None):
     return [pd.read_csv(carpeta / a) for a in ARCHIVOS]
 
 
+def correcciones(campo):
+    """Errores conocidos de la API, corregidos a mano y con su motivo."""
+    c = pd.read_csv(config.REFERENCIA / "correcciones.csv")
+    return c[c["campo"] == campo]
+
+
 def preparar(jugadores, partidos, pases):
     """Limpia las tres tablas y las separa como las pide sql/esquema.sql."""
-    j = jugadores[(jugadores["liga_id"] == config.LIGA) & (jugadores["minutos"] > 0)].copy()
+    j = jugadores[(jugadores["liga_id"] == config.LIGA) & jugadores["temporada"].isin(config.TEMPORADAS) & (jugadores["minutos"] > 0)].copy()
     j["posicion"] = j["posicion"].map(config.POSICIONES)
+    for c in correcciones("posicion").itertuples():
+        j.loc[(j["player_id"] == c.jugador_id) & (j["temporada"] == c.temporada), "posicion"] = c.valor
     j["nombre_completo"] = j["nombre_completo"].str.split().str.join(" ")
 
     club = j[["club_id", "club"]].drop_duplicates("club_id").rename(columns={"club": "nombre"})
@@ -38,6 +46,9 @@ def preparar(jugadores, partidos, pases):
     actuacion = j.rename(columns={"player_id": "jugador_id"})[["jugador_id", "club_id", "temporada", "posicion"] + numeros].copy()
     actuacion[numeros] = actuacion[numeros].fillna(0).astype(int)
 
+    if "liga_id" in partidos:       # las descargas nuevas traen varias categorías
+        partidos = partidos[partidos["liga_id"] == config.LIGA]
+    partidos = partidos[partidos["temporada"].isin(config.TEMPORADAS)]
     # Un partido cancelado no tiene goles: no cuenta
     partido = partidos.dropna(subset=["goles_local", "goles_visitante"])[
         ["partido_id", "temporada", "local_id", "visitante_id", "goles_local", "goles_visitante"]].astype(int)

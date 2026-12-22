@@ -1,0 +1,5 @@
+jugador_id,temporada,campo,valor,motivo
+6670,2023,posicion,Mediocampista,La API lo carga como defensor pero es volante central
+6670,2024,posicion,Mediocampista,La API lo carga como defensor pero es volante central
+6117,2023,dudoso,1,La API mezcla a Matías Ignacio García y a Ariel Matías García bajo el mismo número
+6117,2024,dudoso,1,La API mezcla a Matías Ignacio García y a Ariel Matías García bajo el mismo número

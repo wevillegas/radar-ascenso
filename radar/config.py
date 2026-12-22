@@ -9,6 +9,7 @@ REFERENCIA = RAIZ / "datos" / "referencia"
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{RAIZ / 'radar.db'}")
 
 LIGA = 129               # Primera Nacional en API-Football
+TEMPORADAS = [2023, 2024]  # las que están completas
 MINUTOS_MINIMOS = 900    # 10 partidos completos
 EDAD_MINIMA = 18         # no se muestran menores de edad
 SAN_MARTIN = 485

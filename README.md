@@ -1,61 +1,73 @@
 # Radar del Ascenso
 
-Buscador de futbolistas de la Primera Nacional argentina para decidir **a quién mirar primero**, pensado para San Martín de Tucumán, un club que no puede competir en sueldos con Primera.
-
-El sistema estima qué jugadores se van a ir a Primera o al exterior al año siguiente. La idea es llegar antes que los demás.
+Sistema de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Pone una nota a cada jugador según su desempeño, arma listas de candidatos por puesto y analiza qué refuerzos funcionaron.
 
 ![Pantalla de búsqueda](docs/buscar.png)
 
-## Resultado
+## Qué se puede hacer
 
-| Temporada | Jugadores | Aciertos entre los 20 elegidos | Promedio de todos |
-|---|---|---|---|
-| 2023 → 2024 | 488 | 13 de 20 (65%) | 23% |
-| 2024 → 2025 | 531 | 13 de 20 (65%) | 17% |
+- **Buscar** candidatos por puesto, edad y nota, con lo que tienen a favor, lo que hay que revisar y una comparación con los de San Martín.
+- **Armar una lista corta** con sueldos estimados y ver si entra en el presupuesto.
+- **Ver cómo ficha San Martín** frente a los otros clubes: aciertos, edades y de dónde trae a los jugadores.
 
-Cada temporada se puntúa con un modelo entrenado en la otra. Usa tres variables: edad, distancia a los 24 años y minutos jugados en comparación con su puesto. Sumar goles y goles recibidos por el equipo no mejoró la lista.
+## Qué encontramos
+
+Refuerzos de los mercados de verano de 2023 y 2024 (1.313 en toda la categoría, 37 de San Martín):
+
+- **Solo el 35% de los refuerzos** de los otros clubes juega la mitad de los minutos o más. En San Martín, el 24% (8 de 33 con datos). Con tan pocos casos, la diferencia puede ser en parte casualidad.
+- **Los de 29 años o más juegan más** que los menores de 26: 43% contra 26%.
+- **San Martín trae del exterior el doble que el resto** (22% contra 10%). Esos refuerzos rinden parecido a los demás.
+- **La nota de un año casi no anticipa la del siguiente** (correlación de 0,05 en 284 jugadores). Fichar por una sola buena temporada es arriesgado.
+
+## La nota
+
+Va de 1 a 10 y compara al jugador con los de su puesto y su temporada:
+
+| | Delantero | Mediocampista | Defensor | Arquero |
+|---|---|---|---|---|
+| Goles cada 90' | 50% | 20% | 5% | – |
+| Continuidad (minutos y titularidades) | 35% | 60% | 60% | 40% |
+| Equipo | 10% | 15% | 30% | 60% |
+| Disciplina | 5% | 5% | 5% | – |
 
 **Límites**
-- Predice a quién van a contratar, no quién va a rendir.
-- La versión final se eligió entre tres mirando estos resultados, así que el acierto puede ser algo optimista. Falta probarla con 2025 y 2026.
-- En esta categoría la fuente no trae asistencias, pases ni quites.
+- Cuenta cómo le fue al jugador, no cómo le va a ir.
+- La fuente no trae asistencias, pases ni quites en esta categoría. En volantes y defensores la nota depende mucho de los minutos.
+- Se parece poco a los puntajes que publicó La Gaceta para San Martín (correlación de 0,3 en 26 casos, con 15 partidos).
 
-Las decisiones y sus motivos están en [docs/decisiones.md](docs/decisiones.md).
+Los motivos de cada decisión están en [docs/decisiones.md](docs/decisiones.md).
 
 ## Cómo está armado
 
 ```
-API-Football → notebooks/ (descarga) → radar/carga.py → base de datos → radar/modelo.py → app.py
+API-Football → notebooks/ → radar/carga.py → base de datos → radar/nota.py → radar/fichajes.py → app.py
 ```
 
 | Carpeta | Qué tiene |
 |---|---|
 | `notebooks/` | Descarga desde Google Colab |
 | `sql/esquema.sql` | Tablas y vistas (acumulados por club y por jugador) |
-| `radar/` | Limpieza y carga, modelo, textos de la ficha |
+| `radar/` | Limpieza y carga, nota, fichajes y textos de la ficha |
+| `datos/referencia/` | Categoría y país de los clubes, y errores de la API corregidos a mano |
 | `app.py` | Dashboard en Streamlit |
 | `tests/` | Pruebas con datos inventados, corren solas en GitHub Actions |
 
-Python · pandas · SQL (PostgreSQL o SQLite) · scikit-learn · Streamlit · Plotly · pytest
+Python · pandas · SQL (PostgreSQL o SQLite) · Streamlit · Plotly · pytest
 
 ## Cómo usarlo
 
-1. Instalá las dependencias (Python 3.11 o más nuevo):
+1. Con Python 3.11 o más nuevo, creá un entorno e instalá las dependencias. En Windows:
    ```
-   pip install -r requirements.txt
+   py -3.12 -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
    ```
-2. Poné estos tres archivos en `datos/entrada/`. Los dos primeros salen de los notebooks de `notebooks/`, con una clave gratuita de [API-Football](https://www.api-football.com). El tercero, del notebook de [taller-datos-futbol](https://github.com/wevillegas/taller-datos-futbol):
-   - `jugadores_temporada.csv`
-   - `partidos.csv`
-   - `apifootball_transfers.csv`
-3. Cargá los datos y calculá la proyección:
+2. Poné estos tres archivos en `datos/entrada/`:
+   - `jugadores_temporada.csv` y `partidos.csv`: salen de `notebooks/descargar_datos_scouting.ipynb`, con una clave gratuita de [API-Football](https://www.api-football.com).
+   - `apifootball_transfers.csv`: sale del notebook de [taller-datos-futbol](https://github.com/wevillegas/taller-datos-futbol).
+3. Cargá los datos y abrí el dashboard:
    ```
-   python -m radar.carga
-   python -m radar.modelo
-   ```
-4. Abrí el dashboard:
-   ```
-   streamlit run app.py
+   .venv\Scripts\python -m radar
+   .venv\Scripts\python -m streamlit run app.py
    ```
 
 Sin configurar nada usa SQLite. Para PostgreSQL, definí la variable `DATABASE_URL` (`postgresql+psycopg2://usuario:clave@host/base`).
@@ -64,4 +76,4 @@ Los datos de API-Football no están en el repositorio porque sus condiciones de 
 
 ## Créditos
 
-Proyecto de Wenceslao José Villegas. Parte de los datos de referencia (`datos/referencia/paises_clubes.csv`) y la descarga de pases vienen del trabajo hecho con Julio Esteban Robinson y Rodrigo Toledo en el Taller de Ciencia de Datos (UNSTA, 2026).
+Proyecto de Wenceslao José Villegas. La tabla de países (`datos/referencia/paises_clubes.csv`) y la descarga de pases vienen del trabajo hecho con Julio Esteban Robinson y Rodrigo Toledo en el Taller de Ciencia de Datos (UNSTA, 2026).
