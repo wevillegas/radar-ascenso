@@ -64,3 +64,8 @@ def miles(n):
 
 def porcentaje(valor):
     return "–" if pd.isna(valor) else f"{valor * 100:.0f}%"
+
+
+def enumerar(valores):
+    valores = [str(v) for v in valores]
+    return valores[0] if len(valores) == 1 else ", ".join(valores[:-1]) + " y " + valores[-1]

@@ -2,12 +2,7 @@
 import streamlit as st
 
 from radar import config, hallazgos, informe
-from pantallas.comun import PAGINAS, cargar, miles, porcentaje
-
-
-def enumerar(valores):
-    valores = [str(v) for v in valores]
-    return valores[0] if len(valores) == 1 else ", ".join(valores[:-1]) + " y " + valores[-1]
+from pantallas.comun import PAGINAS, cargar, enumerar, miles, porcentaje
 
 
 def hallazgo(cifra, dato, base, san_martin=False):
