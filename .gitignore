@@ -7,3 +7,4 @@ datos/entrada/*
 __pycache__/
 .pytest_cache/
 .venv/
+.playwright-mcp/

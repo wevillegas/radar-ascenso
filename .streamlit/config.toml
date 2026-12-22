@@ -2,5 +2,20 @@
 base = "light"
 primaryColor = "#C8102E"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F5F4F2"
-textColor = "#1F1D1B"
+secondaryBackgroundColor = "#F6F5F3"
+textColor = "#1C1B1A"
+linkColor = "#C8102E"
+borderColor = "#E3E0DB"
+dataframeBorderColor = "#E3E0DB"
+showWidgetBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+baseFontSize = 16
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
+headingFont = "Archivo Narrow:https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+headingFontSizes = ["2.75rem", "1.75rem", "1.375rem", "1.125rem", "1rem", "1rem"]
+chartCategoricalColors = ["#1C1B1A", "#C8102E", "#E07A8A", "#8F8A84"]
+
+[client]
+toolbarMode = "minimal"

@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from sqlalchemy import create_engine
 
-from radar import fichajes, informe, nota
+from radar import fichajes, hallazgos, informe, nota
 from radar.carga import guardar, preparar
 
 
@@ -107,3 +107,19 @@ def test_alertas():
     texto = " ".join(informe.alertas(j, 3, True))
     for parte in ["error conocido", "préstamo", "año excepcional", "31 años", "menos de la mitad", "12 amarillas", "3 clubes", "faltan datos", "verlo jugar"]:
         assert parte in texto
+
+
+def test_hallazgos():
+    sm = 485
+    jug = pd.DataFrame([dict(jugador_id=i, temporada=t, nota=n, dudoso=d, club_id=sm if i == 1 else 10, cobertura=c)
+                        for i, t, n, d, c in [(1, 2023, 5.0, 0, 0.86), (1, 2024, 6.0, 0, 0.96), (2, 2023, 7.0, 0, 1), (2, 2024, 8.0, 0, 1),
+                                              (3, 2023, 4.0, 1, 1), (3, 2024, 9.0, 1, 1)]])
+    fich = pd.DataFrame([dict(club_id=sm, participacion=0.6, edad=30), dict(club_id=sm, participacion=0.2, edad=24),
+                         dict(club_id=sm, participacion=None, edad=25), dict(club_id=10, participacion=0.9, edad=31),
+                         dict(club_id=10, participacion=0.1, edad=22), dict(club_id=10, participacion=0.7, edad=23)])
+    h = hallazgos.calcular(jug, fich, sm)
+    assert h["jugadores"] == 3 and h["temporadas"] == [2023, 2024] and h["refuerzos"] == 6 and h["refuerzos_sm"] == 3
+    assert h["titulares_sm_n"] == 1 and h["con_datos_sm"] == 2 and h["titulares_sm"] == 0.5
+    assert h["titulares_jovenes"] == 0.5 and h["titulares_mayores"] == 1.0
+    assert h["correlacion_n"] == 2 and h["correlacion"] == pytest.approx(1.0)   # el dudoso no cuenta
+    assert h["peor_cobertura_sm"] == (0.86, 2023)

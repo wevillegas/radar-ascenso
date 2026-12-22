@@ -1,0 +1,54 @@
+/* Lo que el tema de .streamlit/config.toml no cubre. Colores: los mismos del tema. */
+:root {
+  --tinta: #1C1B1A;
+  --grafito: #57534E;
+  --linea: #E3E0DB;
+  --superficie: #F6F5F3;
+  --rojo: #C8102E;
+}
+
+/* Cifras alineadas en columna en tablas, métricas y textos */
+.stApp { font-variant-numeric: tabular-nums; }
+::selection { background: #F2C4CB; color: var(--tinta); }
+
+/* Portada: bajada y alcance */
+.bajada { font-size: 1.25rem; line-height: 1.5; max-width: 40rem; margin: 0 0 .25rem; color: var(--tinta); }
+.alcance { color: var(--grafito); margin: 0; }
+
+/* Portada: hallazgos, una fila por hallazgo */
+.hallazgo {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--linea);
+}
+.hallazgo:last-child { border-bottom: 1px solid var(--linea); }
+.cifra {
+  font-family: "Archivo Narrow", sans-serif;
+  font-weight: 600;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+.cifra.san-martin { color: var(--rojo); }
+.hallazgo p { margin: 0; max-width: 62ch; line-height: 1.5; }
+.hallazgo .dato { font-size: 1.125rem; font-weight: 500; padding-top: .5rem; }
+
+/* Menos aire arriba: Streamlit deja mucho espacio debajo de la barra de navegación */
+.block-container { padding-top: 3.5rem; }
+.hallazgo .base { color: var(--grafito); font-size: .9375rem; margin-top: .375rem; }
+
+/* Recorrido de los datos */
+.recorrido { padding-left: 0 !important; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 0; margin: 0; list-style: none; }
+.recorrido li { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .9375rem; }
+.recorrido span { background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px; padding: .375rem .75rem; }
+.recorrido li:not(:last-child)::after { content: "→"; color: var(--grafito); }
+
+@media (max-width: 640px) {
+  .hallazgo { grid-template-columns: 1fr; gap: .5rem; }
+  .cifra { font-size: 2.75rem; }
+  .bajada { font-size: 1.125rem; }
+}
