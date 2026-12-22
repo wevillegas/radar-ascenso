@@ -1,25 +1,31 @@
 [theme]
+# Software de scouting: gris claro frío, paneles blancos, tinta oscura. Rojo = San Martín y la acción principal.
 base = "light"
 primaryColor = "#C8102E"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F6F5F3"
-textColor = "#1C1B1A"
-linkColor = "#C8102E"
-borderColor = "#E3E0DB"
-dataframeBorderColor = "#E3E0DB"
+backgroundColor = "#F3F4F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#161A21"
+linkColor = "#24456E"
+borderColor = "#DCDFE4"
+dataframeBorderColor = "#E6E8EC"
+dataframeHeaderBackgroundColor = "#F7F8FA"
 showWidgetBorder = true
-baseRadius = "6px"
-buttonRadius = "6px"
-baseFontSize = 16
-font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
-headingFont = "Archivo Narrow:https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap"
+baseRadius = "4px"
+buttonRadius = "4px"
+baseFontSize = 15
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+headingFont = "Barlow Semi Condensed:https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap"
 headingFontWeights = [700, 600, 600, 600, 600, 600]
-headingFontSizes = ["2.5rem", "1.5rem", "1.25rem", "1.0625rem", "1rem", "1rem"]
-chartCategoricalColors = ["#1C1B1A", "#C8102E", "#E07A8A", "#8F8A84"]
-# Avisos informativos en pizarra (neutro) en vez del azul de Streamlit
-blueColor = "#4A6B85"
-blueBackgroundColor = "#EEF2F5"
-blueTextColor = "#2F4A5E"
+headingFontSizes = ["1.75rem", "1.25rem", "1.0625rem", "1rem", "0.9375rem", "0.9375rem"]
+chartCategoricalColors = ["#24456E", "#C8102E", "#E58A97", "#A3AAB6"]
+blueColor = "#24456E"
+blueBackgroundColor = "#EAF0F7"
+blueTextColor = "#1B3556"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+borderColor = "#DCDFE4"
 
 [client]
 toolbarMode = "minimal"

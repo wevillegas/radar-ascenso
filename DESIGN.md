@@ -1,41 +1,46 @@
 # Diseño
 
-Una planilla de scouting de cuerpo técnico: fondo claro, mucho orden y números grandes y angostos, como en un tablero de estadio. Es una herramienta de trabajo, así que el diseño no se luce: ayuda a leer.
+Software de scouting profesional, a la altura de Wyscout o StatsBomb IQ: fondo gris claro, paneles blancos con línea fina, filtros fijos al costado, la tabla de jugadores primero y gráficos chicos y precisos. Nada decorativo: el diseño ayuda a leer.
 
 ## Regla principal
-**Un color, un significado.** Rojo = San Martín (o la acción principal de la pantalla). Tinta = el candidato. Gris = el resto. Ningún dato depende solo del color: cada barra lleva su número, las rayas de San Martín son además más altas y el presupuesto excedido se ve rayado.
+**Un color, un significado.** Azul = el candidato. Rojo = San Martín (o la acción principal de la pantalla). Gris = el resto. Ningún dato depende solo del color: cada barra lleva su número, San Martín además tiene otra forma (cuadrados en los mapas, rayas más altas en la ubicación de la nota) y las notas sombreadas siempre tienen el número escrito.
 
 ## Colores
 | Token | Hex | Uso |
 |---|---|---|
-| Tinta | `#1C1B1A` | Texto, candidato en los gráficos |
-| Grafito | `#57534E` | Texto secundario y textos chicos (7,6:1) |
-| Superficie | `#F6F5F3` | Paneles y bloque de la nota |
-| Línea | `#E3E0DB` | Bordes |
-| Rojo | `#C8102E` | San Martín, botón principal (5,9:1) |
-| Rojo medio | `#E07A8A` | Segundo jugador de San Martín al comparar |
-| Gris dato | `#8F8A84` | Otros clubes (3,4:1, solo en gráficos) |
-| Pizarra | `#4A6B85` | Segundo candidato al comparar, avisos informativos |
+| Tinta | `#161A21` | Texto |
+| Grafito | `#59606C` | Texto secundario, rótulos y ejes |
+| Fondo | `#F3F4F6` | Fondo de la app |
+| Panel | `#FFFFFF` | Paneles, barra lateral, barra superior |
+| Línea | `#DCDFE4` / `#E6E8EC` | Bordes y grilla |
+| Azul | `#24456E` | Candidato, barras de minutos, enlaces |
+| Azul claro | `#7F9BC0` | Segundo candidato al comparar |
+| Rojo | `#C8102E` | San Martín, botón principal |
+| Rojo medio | `#E58A97` | Segundo jugador de San Martín al comparar |
+| Gris dato | `#9AA1AD` | Otros clubes (solo en gráficos) |
+| Riel | `#EEF0F3` | Fondo de las barras hasta 100 |
 
 Están en tres lugares que tienen que coincidir: `.streamlit/config.toml` (tema), `estilo.css` (`:root`) y `pantallas/comun.py` (gráficos).
 
 ## Tipografía
-- **Archivo** para texto, tablas y botones, con cifras tabulares.
-- **Archivo Narrow** para títulos y números grandes: la nota, los hallazgos y las métricas.
-- Títulos: 2,5 / 1,5 / 1,25 rem. Un título principal (h1) por pantalla, secciones en h2 y subsecciones en h3.
+- **Barlow** para texto, tablas, gráficos y botones, con cifras tabulares.
+- **Barlow Semi Condensed** para títulos.
+- Títulos chicos y firmes: 1,75 / 1,25 / 1,06 rem. Base de 15 px.
 
 ## Componentes propios
-- **Bloque de la nota** (`.nota-bloque`, `.nota-chica`): número grande con su temporada y su escala.
-- **Fila de hallazgo** (`.hallazgo`): cifra, frase y la base sobre la que se calculó.
+- **Fila de datos** (`fila_datos()`, `.datos`): rótulo, valor y la base sobre la que se calculó, separados por líneas finas.
+- **Paneles** (`st.container(border=True, key="panel-…")`): blancos sobre el fondo gris.
+- **Nota en tablas** (`tabla_notas()`): con coma y fondo azul más intenso cuanto más alta.
+- **Mapa del puesto**: todos los del puesto por nota y minutos; los diez de la tabla en rombos azules, San Martín en cuadrados rojos.
 - **Ubicación de la nota**: una raya por jugador del puesto; San Martín en rojo y más alto; el candidato es el rombo.
-- **Barra de presupuesto** (`.presupuesto`): llena en tinta y rayada cuando te pasás.
+- **Reparto del presupuesto**: una barra con un tramo por jugador y una línea punteada en el presupuesto.
 
 ## Gráficos
-Barras horizontales con el valor escrito, sin ejes ni grilla, con una escala de 0 a 100 en todos. Cada leyenda dice sobre cuántos casos se calculó. Debajo de cada gráfico hay un texto oculto con los valores, para lectores de pantalla. Todo pasa por `barras()` en `pantallas/comun.py`.
+Barras horizontales finas con el valor escrito, escala de 0 a 100 en todos y riel de fondo cuando hay una sola serie. Mapas de puntos con grilla fina y rótulos chicos en gris (`ejes()`). Cada leyenda dice sobre cuántos casos se calculó. Debajo de cada gráfico hay un texto oculto con los valores, para lectores de pantalla.
 
 ## Accesibilidad y celular
 - Objetivos táctiles de 44 px como mínimo en botones, opciones y menú.
-- Foco visible en rojo al navegar con el teclado.
-- Renglones de 72 caracteres como máximo.
-- En el celular las columnas se apilan; en las tablas, lo más importante va primero.
+- Foco visible al navegar con el teclado.
+- Renglones de 80 caracteres como máximo.
+- En el celular los filtros quedan en el botón » de arriba (y la pantalla lo dice), las columnas se apilan y la fila de datos pasa a dos columnas.
 - Sin animaciones.

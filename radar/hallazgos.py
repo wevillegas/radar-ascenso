@@ -11,6 +11,13 @@ def titulares_por_edad(refuerzos):
     return (refuerzos["participacion"] >= 0.5).groupby(tramos, observed=True).mean()
 
 
+def temporadas_seguidas(jugadores):
+    """Misma persona en dos temporadas seguidas, las dos con minutos suficientes: columnas nota_antes y nota."""
+    limpios = jugadores[jugadores["dudoso"] == 0]
+    return limpios.merge(limpios.assign(temporada=limpios["temporada"] + 1)[["jugador_id", "temporada", "nota"]],
+                         on=["jugador_id", "temporada"], suffixes=("", "_antes"))
+
+
 def calcular(jugadores, fichajes, san_martin):
     """jugadores: salida de informe.completar (con nota y dudoso). fichajes: tabla fichaje."""
     con_datos = fichajes[fichajes["participacion"].notna()]
@@ -18,10 +25,7 @@ def calcular(jugadores, fichajes, san_martin):
     resto = con_datos[con_datos["club_id"] != san_martin]
     por_edad = titulares_por_edad(resto)
 
-    # Misma persona en dos temporadas seguidas, las dos con minutos suficientes
-    limpios = jugadores[jugadores["dudoso"] == 0]
-    seguidos = limpios.merge(limpios.assign(temporada=limpios["temporada"] + 1)[["jugador_id", "temporada", "nota"]],
-                             on=["jugador_id", "temporada"], suffixes=("", "_antes"))
+    seguidos = temporadas_seguidas(jugadores)
 
     cobertura_sm = jugadores.loc[jugadores["club_id"] == san_martin].groupby("temporada")["cobertura"].first()
     return {

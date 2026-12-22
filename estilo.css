@@ -1,110 +1,80 @@
-/* Lo que el tema de .streamlit/config.toml no cubre. Colores: los mismos del tema. */
+/* Software de scouting. Solo lo que el tema de .streamlit/config.toml no cubre. */
 :root {
-  --tinta: #1C1B1A;
-  --grafito: #57534E;
-  --linea: #E3E0DB;
-  --superficie: #F6F5F3;
+  --tinta: #161A21;
+  --grafito: #59606C;
+  --linea: #DCDFE4;
+  --linea-suave: #E6E8EC;
+  --fondo: #F3F4F6;
+  --azul: #24456E;
   --rojo: #C8102E;
 }
 
-/* Cifras alineadas en columna en tablas, métricas y textos */
-.stApp { font-variant-numeric: tabular-nums; }
-::selection { background: #F2C4CB; color: var(--tinta); }
+body, .stApp { font-variant-numeric: tabular-nums; }
+::selection { background: #D6E0EE; }
+.block-container { padding-top: 3.75rem; padding-bottom: 3rem; max-width: 1320px; }
 
-/* Portada: bajada y alcance */
-.bajada { font-size: 1.25rem; line-height: 1.5; max-width: 40rem; margin: 0 0 .25rem; color: var(--tinta); }
-.alcance { color: var(--grafito); margin: 0; }
-
-/* Portada: hallazgos, una fila por hallazgo */
-.hallazgo {
-  display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 1.5rem;
-  align-items: start;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--linea);
-}
-.hallazgo:last-child { border-bottom: 1px solid var(--linea); }
-.cifra {
-  font-family: "Archivo Narrow", sans-serif;
-  font-weight: 600;
-  font-size: 3.5rem;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-.cifra.san-martin { color: var(--rojo); }
-.hallazgo p { margin: 0; max-width: 62ch; line-height: 1.5; }
-.hallazgo .dato { font-size: 1.125rem; font-weight: 500; padding-top: .5rem; }
-
-/* Menos aire arriba: Streamlit deja mucho espacio debajo de la barra de navegación */
-.block-container { padding-top: 3.5rem; }
-.hallazgo .base { color: var(--grafito); font-size: .9375rem; margin-top: .375rem; }
-
-/* Recorrido de los datos */
-.recorrido { padding-left: 0 !important; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 0; margin: 0; list-style: none; }
-.recorrido li { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .9375rem; }
-.recorrido span { background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px; padding: .375rem .75rem; }
-.recorrido li:not(:last-child)::after { content: "→"; color: var(--grafito); }
-
-/* Ficha: la nota manda */
-.nota-bloque {
-  display: flex; flex-direction: column; justify-content: center;
-  background: var(--superficie); border: 1px solid var(--linea); border-radius: 6px;
-  padding: 1.25rem 1.25rem 1rem; min-height: 9rem;
-}
-.nota-valor {
-  font-family: "Archivo Narrow", sans-serif; font-weight: 700;
-  font-size: 5rem; line-height: .9; letter-spacing: -0.03em; color: var(--tinta);
-}
-.nota-pie { color: var(--grafito); font-size: .9375rem; margin-top: .5rem; line-height: 1.35; }
-
-/* Comparación: la misma nota, más chica */
-.nota-chica { display: flex; align-items: center; gap: .875rem; padding: .25rem 0 .5rem; }
-.nota-chica .nota-valor { font-size: 3rem; }
-.nota-chica .nota-pie { margin-top: 0; }
-
-.nota-chica .nombre { color: var(--tinta); font-size: 1rem; }
-
-/* Lista corta: cuánto del presupuesto se usa. Excedido: rayado además de lleno, para no depender del color */
-.presupuesto { height: .75rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; margin-top: .5rem; }
-.presupuesto-usado { height: 100%; background: var(--tinta); }
-.presupuesto-usado.excedido { background: repeating-linear-gradient(135deg, var(--tinta) 0 6px, var(--grafito) 6px 12px); }
-.presupuesto-texto { color: var(--grafito); font-size: .9375rem; margin: .375rem 0 0; }
-
-@media (max-width: 640px) {
-  .nota-bloque { min-height: 0; flex-direction: row; align-items: center; gap: 1rem; }
-  .nota-bloque .nota-valor { font-size: 3.75rem; }
-  .nota-bloque .nota-pie { margin-top: 0; }
-  .hallazgo { grid-template-columns: 1fr; gap: .5rem; }
-  .cifra { font-size: 2.75rem; }
-  .bajada { font-size: 1.125rem; }
-}
-
-/* Los números grandes de las métricas, con la misma letra que la nota */
-[data-testid="stMetricValue"] { font-family: "Archivo Narrow", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
-
-/* Textos chicos: grafito sólido (7,6:1) en vez del gris con transparencia de Streamlit (4,5:1) */
-[data-testid="stCaptionContainer"] { opacity: 1; color: var(--grafito); }
-
-/* Renglones legibles: unos 70 caracteres como máximo */
-[data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 72ch; }
-
-/* Foco visible al navegar con el teclado, también en el menú de arriba */
-a:focus-visible, button:focus-visible, [data-testid="stTopNavLink"]:focus-visible {
-  outline: 2px solid var(--rojo); outline-offset: 2px;
-}
-
-/* Objetivos táctiles de 44 px: botones, botones de opción y el menú */
-[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-secondary"],
-[data-testid="stButtonGroup"] button, [data-testid="stPageLink"] a { min-height: 2.75rem; }
+/* Barra superior blanca con línea, como una aplicación */
+header[data-testid="stHeader"] { background: #FFFFFF; border-bottom: 1px solid var(--linea); }
 [data-testid="stTopNavLink"] { min-height: 2.75rem; display: flex; align-items: center; }
 
-/* Texto solo para lectores de pantalla (los valores de cada gráfico) */
-.solo-lector {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
+/* Títulos de herramienta: chicos, firmes, sin aire de más */
+h1, h2, h3 { letter-spacing: -0.005em; line-height: 1.25 !important; }
+h1 { padding-bottom: .25rem !important; }
 
-/* Títulos largos que ocupan dos renglones: un poco más de interlineado */
-h2, h3 { line-height: 1.3 !important; }
+/* Paneles blancos sobre el fondo gris */
+[class*="st-key-panel-"] { background: #FFFFFF; }
+
+/* Textos chicos legibles y renglones de 80 caracteres como máximo */
+[data-testid="stCaptionContainer"] { opacity: 1; color: var(--grafito); }
+[data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 80ch; }
+
+/* Objetivos táctiles de 44 px y foco visible con teclado */
+[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-secondary"],
+[data-testid="stButtonGroup"] button, [data-testid="stPageLink"] a { min-height: 2.75rem; }
+a:focus-visible, button:focus-visible, [data-testid="stTopNavLink"]:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+/* Barra lateral de filtros */
+[data-testid="stSidebar"] { border-right: 1px solid var(--linea); }
+
+/* Fila de datos: rótulo arriba, valor, base abajo. Separados por líneas finas, como un panel de estadísticas */
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); margin: 0 !important; padding: 0 !important; border: 1px solid var(--linea); border-radius: 4px; background: #FFFFFF; }
+.datos div { padding: .75rem 1rem; border-left: 1px solid var(--linea-suave); }
+.datos div:first-child { border-left: 0; }
+.datos dt { font-size: .8125rem; color: var(--grafito); margin: 0; }
+.datos dd { font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin: .125rem 0 0; color: var(--tinta); }
+.datos div > span { display: block; font-size: .8125rem; color: var(--grafito); margin-top: .125rem; }
+.datos dt, .datos dd { padding: 0 !important; }
+.datos .san-martin { color: var(--rojo); }
+
+/* Métricas nativas con el mismo peso que la fila de datos */
+[data-testid="stMetricValue"] { font-size: 1.75rem !important; font-weight: 600; }
+[data-testid="stMetricLabel"] p { color: var(--grafito); }
+
+/* Cabecera del perfil del jugador */
+.perfil-meta { padding-left: 0 !important; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; color: var(--grafito); font-size: .9375rem; }
+.perfil-meta strong { color: var(--tinta); font-weight: 600; }
+
+/* Hallazgos de la portada */
+.hallazgo-cifra { font-size: 2rem; font-weight: 700; line-height: 1.1; margin: 0; color: var(--tinta); }
+.hallazgo-cifra.san-martin { color: var(--rojo); }
+.hallazgo-texto { margin: .25rem 0 0; font-size: .9375rem; line-height: 1.45; }
+.hallazgo-base { margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--grafito); }
+.bajada { font-size: 1.0625rem; line-height: 1.5; max-width: 62ch; margin: 0; color: var(--grafito); }
+
+/* Recorrido de los datos */
+.recorrido { padding-left: 0 !important; display: flex; flex-wrap: wrap; gap: .375rem; align-items: center; margin: 0; list-style: none; }
+.recorrido li { display: flex; align-items: center; gap: .375rem; margin: 0; font-size: .875rem; }
+.recorrido span { background: var(--fondo); border: 1px solid var(--linea); border-radius: 4px; padding: .25rem .625rem; }
+.recorrido li:not(:last-child)::after { content: "→"; color: var(--grafito); }
+
+.presupuesto-texto { color: var(--grafito); font-size: .875rem; margin: .25rem 0 0; }
+
+/* Texto solo para lectores de pantalla */
+.solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .block-container { padding-top: 3.25rem; }
+  .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .datos div:nth-child(odd) { border-left: 0; }
+  .datos div:nth-child(n+3) { border-top: 1px solid var(--linea-suave); }
+}

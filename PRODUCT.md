@@ -17,3 +17,5 @@
 - Son pocos casos para sacar conclusiones firmes sobre San Martín.
 
 **Anti-referencias:** Streamlit por defecto, tableros de apuestas, estética "gamer", escudos o logos de clubes.
+
+**Compromiso de marca (decidido por el usuario, 22/12/2026):** se tiene que ver como software profesional de scouting, a la altura de Wyscout o StatsBomb IQ: fondo claro, filtros fijos al costado, la tabla de jugadores primero, gráficos chicos y precisos. Nada que parezca hecho por IA: ni minimalismo gris vacío, ni fondo oscuro con neón, ni tarjetas decorativas.
