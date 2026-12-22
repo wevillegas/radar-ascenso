@@ -25,23 +25,23 @@ def pagina():
     if c2.button("Ver cómo ficha San Martín", width="stretch"):
         st.switch_page(PAGINAS["fichajes"])
 
-    st.subheader("Qué encontramos")
+    st.header("Qué encontramos")
     st.html(
         hallazgo(porcentaje(h["titulares_sm"]),
                  f"de los refuerzos de San Martín jugó la mitad de los minutos o más. En los otros clubes, el {porcentaje(h['titulares_resto'])}.",
                  f"{h['titulares_sm_n']} de {h['con_datos_sm']} refuerzos con datos. Son pocos casos: la diferencia puede ser en parte casualidad.",
                  san_martin=True)
         + hallazgo(porcentaje(h["titulares_mayores"]),
-                   f"de los refuerzos de 29 años o más jugó la mitad de los minutos. Entre los menores de 26, el {porcentaje(h['titulares_jovenes'])}.",
+                   f"de los refuerzos de {hallazgos.TRAMOS[2]} años o más jugó la mitad de los minutos. Entre los menores de {hallazgos.TRAMOS[1]}, el {porcentaje(h['titulares_jovenes'])}.",
                    f"Refuerzos de los otros clubes, {miles(h['con_datos_resto'])} con datos.")
         + hallazgo(informe.coma(h["correlacion"], 2),
                    "es la relación entre la nota de un año y la del siguiente: casi ninguna. Fichar por una sola buena temporada es arriesgado.",
-                   f"Correlación en {h['correlacion_n']} jugadores con 900 minutos o más en dos años seguidos. 1 sería una relación perfecta; 0, ninguna.")
+                   f"Correlación en {h['correlacion_n']} jugadores con {config.MINUTOS_MINIMOS} minutos o más en dos años seguidos. 1 sería una relación perfecta; 0, ninguna.")
     )
 
     izq, der = st.columns(2, gap="large")
     with izq:
-        st.subheader("Antes de usarlo")
+        st.header("Antes de usarlo")
         faltan = h["peor_cobertura_sm"]
         dato_api = (f"De San Martín {faltan[1]} tiene cargados el {porcentaje(faltan[0])} de los titulares." if faltan else "")
         st.markdown(f"""
@@ -51,7 +51,7 @@ def pagina():
 - **Son pocos casos.** Las comparaciones de San Martín se apoyan en {h['con_datos_sm']} refuerzos.
 """)
     with der:
-        st.subheader("Cómo está hecho")
+        st.header("Cómo está hecho")
         st.html('<ol class="recorrido"><li><span>CSV de API-Football</span></li><li><span>Limpieza en pandas</span></li>'
                 '<li><span>Base SQL</span></li><li><span>Nota de 1 a 10</span></li><li><span>Este tablero</span></li></ol>')
         st.markdown("Python, pandas, SQL (SQLite o PostgreSQL), Streamlit y Plotly. "

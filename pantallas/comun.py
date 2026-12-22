@@ -56,6 +56,10 @@ def barras(categorias, series, sufijo="%", maximo=100):
     fig.update_yaxes(autorange="reversed", ticklabelstandoff=8, tickfont=dict(color=GRAFITO))
     alto = 50 + len(categorias) * (26 + 20 * len(series))
     st.plotly_chart(limpiar(fig, alto), width="stretch", config={"displayModeBar": False})
+    # Los mismos valores en texto, para lectores de pantalla (el gráfico es una imagen para ellos)
+    texto = " ".join(f"{c}: " + ", ".join(f"{nombre} {v:.0f}{sufijo}" for nombre, v, _ in ((n, vals[i], col) for n, vals, col in series)) + "."
+                     for i, c in enumerate(categorias))
+    st.html(f'<p class="solo-lector">{texto}</p>')
 
 
 def miles(n):

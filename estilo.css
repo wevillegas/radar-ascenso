@@ -83,3 +83,28 @@
 
 /* Los números grandes de las métricas, con la misma letra que la nota */
 [data-testid="stMetricValue"] { font-family: "Archivo Narrow", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Textos chicos: grafito sólido (7,6:1) en vez del gris con transparencia de Streamlit (4,5:1) */
+[data-testid="stCaptionContainer"] { opacity: 1; color: var(--grafito); }
+
+/* Renglones legibles: unos 70 caracteres como máximo */
+[data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 72ch; }
+
+/* Foco visible al navegar con el teclado, también en el menú de arriba */
+a:focus-visible, button:focus-visible, [data-testid="stTopNavLink"]:focus-visible {
+  outline: 2px solid var(--rojo); outline-offset: 2px;
+}
+
+/* Objetivos táctiles de 44 px: botones, botones de opción y el menú */
+[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-secondary"],
+[data-testid="stButtonGroup"] button, [data-testid="stPageLink"] a { min-height: 2.75rem; }
+[data-testid="stTopNavLink"] { min-height: 2.75rem; display: flex; align-items: center; }
+
+/* Texto solo para lectores de pantalla (los valores de cada gráfico) */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Títulos largos que ocupan dos renglones: un poco más de interlineado */
+h2, h3 { line-height: 1.3 !important; }
