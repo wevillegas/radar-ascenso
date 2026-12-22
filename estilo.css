@@ -64,6 +64,14 @@
 .nota-chica .nota-valor { font-size: 3rem; }
 .nota-chica .nota-pie { margin-top: 0; }
 
+.nota-chica .nombre { color: var(--tinta); font-size: 1rem; }
+
+/* Lista corta: cuánto del presupuesto se usa. Excedido: rayado además de lleno, para no depender del color */
+.presupuesto { height: .75rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; margin-top: .5rem; }
+.presupuesto-usado { height: 100%; background: var(--tinta); }
+.presupuesto-usado.excedido { background: repeating-linear-gradient(135deg, var(--tinta) 0 6px, var(--grafito) 6px 12px); }
+.presupuesto-texto { color: var(--grafito); font-size: .9375rem; margin: .375rem 0 0; }
+
 @media (max-width: 640px) {
   .nota-bloque { min-height: 0; flex-direction: row; align-items: center; gap: 1rem; }
   .nota-bloque .nota-valor { font-size: 3.75rem; }
@@ -72,3 +80,6 @@
   .cifra { font-size: 2.75rem; }
   .bajada { font-size: 1.125rem; }
 }
+
+/* Los números grandes de las métricas, con la misma letra que la nota */
+[data-testid="stMetricValue"] { font-family: "Archivo Narrow", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
