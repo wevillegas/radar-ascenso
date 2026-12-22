@@ -1,0 +1,9 @@
+# Datos de API-Football: las condiciones de uso no permiten redistribuirlos
+datos/entrada/*
+!datos/entrada/.gitkeep
+*.db
+.env
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+.venv/
