@@ -24,7 +24,7 @@ def pagina():
     st.title("Cómo ficha San Martín")
     st.markdown(f"Refuerzos de los mercados de verano de {enumerar(temporadas)}, comparados con los otros clubes de la Primera Nacional.")
 
-    fila_datos([("Refuerzos de San Martín", h["refuerzos_sm"], f"{h['refuerzos_sm'] - h['con_datos_sm']} sin datos en la API"),
+    fila_datos([("Refuerzos de San Martín", h["refuerzos_sm"], f"{h['refuerzos_sm'] - h['con_datos_sm']} sin minutos en la API"),
                 ("Jugaron la mitad o más", f'<span class="san-martin">{porcentaje(h["titulares_sm"])}</span>', f"{h['titulares_sm_n']} de {h['con_datos_sm']} con datos"),
                 ("En los otros clubes", porcentaje(h["titulares_resto"]), f"De {miles(h['con_datos_resto'])} con datos")])
     st.caption(":material/info: Son pocos refuerzos de San Martín: la diferencia con los otros clubes puede ser en parte casualidad.")
@@ -34,15 +34,20 @@ def pagina():
     izq, der = st.columns(2, gap="medium")
     with izq.container(border=True, key="panel-fichajes-1", height="stretch"):
         st.subheader("Cuánto jugaron")
-        orden = evaluacion.ETIQUETAS[:-1]
+        orden = evaluacion.CON_MINUTOS
         barras(orden, [(f"{nombre} ({miles(len(d))})", [(d["etiqueta"] == e).mean() * 100 for e in orden], color)
                        for nombre, d, color in (("San Martín", propios, ROJO), ("Otros clubes", resto, GRIS))])
-        st.caption(ETIQUETAS_TEXTO + " Solo los que tienen datos en la API.")
+        st.caption(ETIQUETAS_TEXTO + " Solo los que tienen minutos en la API.")
     with der.container(border=True, key="panel-fichajes-2", height="stretch"):
         st.subheader("De dónde vienen")
-        barras(ORIGENES, [(f"San Martín ({f['propio'].sum()})", [(f.loc[f["propio"], "origen"] == o).mean() * 100 for o in ORIGENES], ROJO),
-                          (f"Otros clubes ({miles((~f['propio']).sum())})", [(f.loc[~f["propio"], "origen"] == o).mean() * 100 for o in ORIGENES], GRIS)])
-        st.caption("Categoría en la que jugaba el club de origen el año anterior al pase.")
+        # Solo los mercados con categorías del año anterior cargadas: sin ellas casi todos saldrían «sin identificar»
+        o = f[f["origen"].notna()]
+        con_origen = sorted(int(t) for t in o["temporada"].unique())
+        sin_origen = [t for t in temporadas if t not in con_origen]
+        barras(ORIGENES, [(f"San Martín ({o['propio'].sum()})", [(o.loc[o["propio"], "origen"] == x).mean() * 100 for x in ORIGENES], ROJO),
+                          (f"Otros clubes ({miles((~o['propio']).sum())})", [(o.loc[~o["propio"], "origen"] == x).mean() * 100 for x in ORIGENES], GRIS)])
+        st.caption(f"Categoría en la que jugaba el club de origen el año anterior al pase. Mercados de {enumerar(con_origen)}"
+                   + (f": no hay categorías de {enumerar([t - 1 for t in sin_origen])} para ubicar a los de {enumerar(sin_origen)}." if sin_origen else "."))
 
     izq, der = st.columns(2, gap="medium")
     with izq.container(border=True, key="panel-fichajes-3", height="stretch"):
@@ -67,12 +72,13 @@ def pagina():
     lista["orden"] = lista["etiqueta"].map({e: i for i, e in enumerate(evaluacion.ETIQUETAS)})
     lista = lista.sort_values(["orden", "participacion"], ascending=[True, False])
     cuadro = pd.DataFrame({"Jugador": lista["nombre"], "Cuánto jugó": lista["etiqueta"], "% de minutos": lista["participacion"].map(porcentaje),
-                           "Goles": lista["goles"].map(lambda v: numero(v, 0)), "Edad": lista["edad"].map(lambda v: numero(v, 0)),
+                           "Partidos": lista["partidos"].map(lambda v: numero(v, 0)), "Goles": lista["goles"].map(lambda v: numero(v, 0)), "Edad": lista["edad"].map(lambda v: numero(v, 0)),
                            "Viene de": lista["club_origen"], "Categoría de origen": lista["origen"]}).reset_index(drop=True)
     st.dataframe(tabla(cuadro), hide_index=True, height="content",
                  column_config={"Jugador": st.column_config.TextColumn(),
-                                "Cuánto jugó": st.column_config.TextColumn(help=ETIQUETAS_TEXTO + " Sin datos: la API no tiene sus minutos en el club."),
-                                "% de minutos": st.column_config.TextColumn(help="Parte de los minutos de su equipo que jugó. Raya: sin datos en la API.")})
+                                "Cuánto jugó": st.column_config.TextColumn(help=ETIQUETAS_TEXTO + f" {evaluacion.SIN_MINUTOS}: la API trae sus partidos y goles, pero no sus minutos; no se estiman. "
+                                                                    f"{evaluacion.SIN_DATOS}: la API no lo tiene en el club, o su dato mezcla a dos personas."),
+                                "% de minutos": st.column_config.TextColumn(help="Parte de los minutos de su equipo que jugó. Raya: la API no trae sus minutos.")})
 
     faltan = h["peor_cobertura_sm"]
     with st.container(border=True, key="panel-fichajes-5"):
@@ -80,7 +86,7 @@ def pagina():
         st.markdown("- Las etiquetas miden solo minutos: dicen si jugó, no si jugó bien.\n"
                     "- Son pocos refuerzos: la diferencia con los otros clubes puede ser en parte casualidad.\n"
                     + (f"- De San Martín en {faltan[1]} está cargado el {porcentaje(faltan[0])} de los titulares. " if faltan else "- ")
-                    + "«Sin datos» no quiere decir que no haya jugado.")
+                    + f"«{evaluacion.SIN_DATOS}» y «{evaluacion.SIN_MINUTOS}» no quieren decir que no haya jugado, y no cuentan en los porcentajes.")
 
 
 def nube(propios, resto):

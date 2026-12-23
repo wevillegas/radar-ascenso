@@ -76,14 +76,15 @@ CREATE TABLE fichaje (
     nombre        TEXT NOT NULL,
     club_id       INTEGER NOT NULL REFERENCES club (club_id),
     club_origen   TEXT,
-    origen        TEXT NOT NULL,     -- categoría en la que estaba el club de origen
+    origen        TEXT,              -- categoría en la que estaba el club de origen; vacío si no hay categorías de ese año
     a_prestamo    INTEGER NOT NULL,
     edad          REAL,
     posicion      TEXT,
-    participacion REAL,              -- vacío = la API no tiene datos suyos en el club
+    participacion REAL,              -- vacío = la API no tiene sus minutos en el club (no se estiman)
+    partidos      INTEGER,
     goles         INTEGER,
     minutos_anterior REAL,           -- participación del año anterior en la categoría; vacío si no jugó o el dato es dudoso
-    etiqueta      TEXT NOT NULL,     -- Se afianzó, Alternó, Jugó poco o Sin datos (según minutos)
+    etiqueta      TEXT NOT NULL,     -- Se afianzó, Alternó, Jugó poco, Sin minutos o Sin datos
     PRIMARY KEY (temporada, jugador_id, club_id)
 );
 

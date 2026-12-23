@@ -97,6 +97,12 @@ def test_etiqueta_fichaje(participacion, esperado):
     assert evaluacion.etiqueta_fichaje(participacion) == esperado
 
 
+def test_sin_minutos_no_se_estiman():
+    assert evaluacion.etiqueta_fichaje(None, 35) == "Sin minutos"     # tiene partidos, pero no minutos
+    assert evaluacion.etiqueta_fichaje(None, 0) == "Sin datos"
+    assert evaluacion.etiqueta_fichaje(0.6, 35) == "Se afianzó"       # si hay minutos, mandan los minutos
+
+
 def test_casos_parecidos():
     f = pd.DataFrame(dict(minutos_anterior=[0.10, 0.349, 0.35, 0.649, 0.65, 0.90, 0.90, None, 0.5],
                           participacion=[0.60, 0.10, 0.50, 0.49, 0.80, 0.70, 0.20, 0.90, None]))
@@ -104,25 +110,31 @@ def test_casos_parecidos():
     assert c["casos"].tolist() == [2, 2, 3]                          # sin año anterior o sin datos en el club nuevo no cuentan
     assert c["jugaron"].tolist() == [1, 1, 2]                        # 0,50 cuenta como la mitad de los minutos
     assert c.loc["65% o más", "parte"] == pytest.approx(2 / 3)
+    assert evaluacion.mercados_casos(f.assign(temporada=[2022] * 7 + [2023, 2024])) == [2022]   # solo los años que entran
 
 
 def test_origen():
-    categorias = {(2022, 5): "Primera"}
+    categorias = {(2022, 5): "Primera", (2023, 7): "Primera"}
     assert fichajes.origen(5, 2023, categorias, {}) == "Primera"
     assert fichajes.origen(5, 2024, categorias, {}) == "Otras o sin identificar"    # cuenta la categoría del año anterior
     assert fichajes.origen(9, 2023, categorias, {9: "Chile"}) == "Exterior"
     assert fichajes.origen(None, 2023, categorias, {}) == "Sin identificar"
+    assert fichajes.origen(5, 2022, categorias, {}) is None          # no hay categorías de 2021: no se adivina
 
 
 def test_buscar_fichajes():
     pases = pd.DataFrame([pase(1), pase(1, "2023-01-15"),              # el mismo pase cargado dos veces
                           pase(2, tipo="Return from loan"), pase(3, "2023-07-10"), pase(4, llega=99), pase(5), pase(6)])
-    act = pd.DataFrame([dict(jugador_id=1, club_id=10, temporada=2023, posicion="Defensor", participacion=0.8, goles=1)])
+    act = pd.DataFrame([dict(jugador_id=1, club_id=10, temporada=2023, posicion="Defensor", participacion=0.8, partidos=30, goles=1),
+                        dict(jugador_id=6, club_id=10, temporada=2023, posicion="Defensor", participacion=0.4, partidos=20, goles=0)])
+    sin_minutos = pd.DataFrame([dict(jugador_id=5, club_id=10, temporada=2023, partidos=35, goles=15)])
     anteriores = pd.DataFrame([dict(jugador_id=1, temporada=2022, participacion=0.7, dudoso=0), dict(jugador_id=6, temporada=2022, participacion=0.9, dudoso=1)])
-    f = fichajes.buscar(pases, act, anteriores, pd.Series({1: "1998-01-01"}), {(2022, 50): "Primera"}, {}).set_index("jugador_id")
+    f = fichajes.buscar(pases, act, anteriores, pd.Series({1: "1998-01-01"}), {(2022, 50): "Primera"}, {},
+                         sin_minutos, dudosos={(6, 2023)}).set_index("jugador_id")
     assert sorted(f.index) == [1, 5, 6]
     assert f.loc[1, "etiqueta"] == "Se afianzó" and f.loc[1, "origen"] == "Primera" and f.loc[1, "minutos_anterior"] == 0.7
-    assert f.loc[5, "etiqueta"] == "Sin datos"
+    assert f.loc[5, "etiqueta"] == "Sin minutos" and f.loc[5, "partidos"] == 35 and f.loc[5, "goles"] == 15 and pd.isna(f.loc[5, "participacion"])
+    assert f.loc[6, "etiqueta"] == "Sin datos" and pd.isna(f.loc[6, "participacion"])   # dudoso: sus minutos mezclan a dos personas
     assert pd.isna(f.loc[6, "minutos_anterior"])                     # el año anterior dudoso no cuenta
 
 

@@ -1,7 +1,7 @@
 """Portada: qué es, los datos de la base, tres hallazgos con su gráfico y por dónde empezar. Todos los números salen de la base."""
 import streamlit as st
 
-from radar import config, hallazgos
+from radar import config, evaluacion, hallazgos
 from pantallas.comun import AZUL, GRIS, PAGINAS, ROJO, barras, cargar, enumerar, fila_datos, miles, porcentaje
 
 
@@ -46,7 +46,8 @@ def pagina():
                 f'en su club nuevo. Los que venían de jugar {casos.index[0].lower()}, el {porcentaje(bajo["parte"])}.</p>')
         barras([f"{t} ({n:.0f})" for t, n in zip(casos.index, casos["casos"])],
                [("Jugaron la mitad o más", list(casos["parte"] * 100), [GRIS] * (len(casos) - 1) + [AZUL])], leyenda=False)
-        st.html(f'<p class="hallazgo-base">Refuerzos que el año anterior jugaron en la categoría, por sus minutos de ese año; entre paréntesis, '
+        st.html(f'<p class="hallazgo-base">Refuerzos de los mercados de {enumerar(evaluacion.mercados_casos(fichajes))} que el año anterior '
+                f'jugaron en la categoría, por sus minutos de ese año; entre paréntesis, '
                 f'los casos. Habla de grupos, no de un jugador, y mide si jugaron, no si jugaron bien.</p>')
 
     izq, der = st.columns([3, 2])

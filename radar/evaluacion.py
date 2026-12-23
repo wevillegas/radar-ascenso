@@ -16,8 +16,11 @@ FALTAN_DATOS = "Faltan datos"
 RECOMENDACIONES = [IR_A_VERLO, SEGUIRLO, FALTAN_DATOS]      # en este orden se listan
 
 # Fichajes: cuánto jugó en su club nuevo
-SE_AFIANZO, ALTERNO, JUGO_POCO, SIN_DATOS = "Se afianzó", "Alternó", "Jugó poco", "Sin datos"
-ETIQUETAS = [SE_AFIANZO, ALTERNO, JUGO_POCO, SIN_DATOS]
+SE_AFIANZO, ALTERNO, JUGO_POCO = "Se afianzó", "Alternó", "Jugó poco"
+SIN_MINUTOS = "Sin minutos"   # la API trae sus partidos y goles, pero no sus minutos
+SIN_DATOS = "Sin datos"       # la API no lo tiene en el club, o su dato mezcla a dos personas
+CON_MINUTOS = [SE_AFIANZO, ALTERNO, JUGO_POCO]
+ETIQUETAS = CON_MINUTOS + [SIN_MINUTOS, SIN_DATOS]
 MINUTOS_AFIANZADO = 0.50
 MINUTOS_ALTERNO = 0.35
 
@@ -60,10 +63,10 @@ def recomendar(j):
     return (IR_A_VERLO, a_favor) if not en_contra else (SEGUIRLO, en_contra + a_favor)
 
 
-def etiqueta_fichaje(participacion):
-    """Cómo le fue a un refuerzo en su club nuevo, solo por los minutos que jugó."""
+def etiqueta_fichaje(participacion, partidos=None):
+    """Cómo le fue a un refuerzo en su club nuevo, solo por los minutos que jugó. Sin minutos no se estima nada."""
     if pd.isna(participacion):
-        return SIN_DATOS
+        return SIN_MINUTOS if partidos is not None and partidos > 0 else SIN_DATOS
     if participacion >= MINUTOS_AFIANZADO:
         return SE_AFIANZO
     if participacion >= MINUTOS_ALTERNO:
@@ -85,3 +88,9 @@ def casos_parecidos(fichajes):
     t = jugaron.groupby(tramo, observed=False).agg(jugaron="sum", casos="count")
     t["parte"] = t["jugaron"] / t["casos"]
     return t
+
+
+def mercados_casos(fichajes):
+    """Mercados de verano que entran en los casos parecidos (los que tienen minutos del año anterior)."""
+    f = fichajes[fichajes["participacion"].notna() & fichajes["minutos_anterior"].notna()]
+    return sorted(int(t) for t in f["temporada"].unique())

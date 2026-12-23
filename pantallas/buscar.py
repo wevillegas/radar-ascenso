@@ -7,7 +7,7 @@ import streamlit as st
 
 from radar import config, evaluacion, informe
 from pantallas.comun import (AZUL, AZUL_CLARO, GRAFITO, GRIS, LINEA, PAGINAS, PLURALES, ROJO, ROJO_MEDIO, barras, cargar, ejes, fila_datos,
-                             limpiar, numero, porcentaje, recomendacion, tabla)
+                             enumerar, limpiar, numero, porcentaje, recomendacion, tabla)
 
 PUESTOS = ["Defensor", "Mediocampista", "Delantero", "Arquero"]
 ORDENES = ["Recomendación", "Minutos jugados", "Goles"]
@@ -188,7 +188,8 @@ def casos(j, fichajes):
     c = evaluacion.casos_parecidos(fichajes)
     suyo = evaluacion.tramo_anterior(j["participacion"])
     fila = c.loc[suyo]
-    st.markdown(f"Entre los refuerzos que venían de jugar **{suyo.lower()} de los minutos** en la categoría, "
+    st.markdown(f"Entre los refuerzos de los mercados de {enumerar(evaluacion.mercados_casos(fichajes))} que venían de jugar "
+                f"**{suyo.lower()} de los minutos** en la categoría, "
                 f"**{fila['jugaron']:.0f} de {fila['casos']:.0f} ({porcentaje(fila['parte'])})** jugaron la mitad o más en su club nuevo.")
     barras([f"{t} ({n:.0f})" for t, n in zip(c.index, c["casos"])],
            [("Jugaron la mitad o más", list(c["parte"] * 100), [AZUL if t == suyo else GRIS for t in c.index])], leyenda=False)

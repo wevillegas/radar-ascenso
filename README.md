@@ -12,12 +12,12 @@ Sistema de scouting de la Primera Nacional argentina, pensado para San Martín d
 
 ## Qué encontramos
 
-Refuerzos de los mercados de verano de 2023 y 2024 (1.313 en toda la categoría, 37 de San Martín):
+Refuerzos de los mercados de verano de 2022, 2023 y 2024 (1.883 en toda la categoría, 50 de San Martín):
 
-- **Solo el 35% de los refuerzos** de los otros clubes juega la mitad de los minutos o más. En San Martín, el 24% (8 de 33 con datos). Con tan pocos casos, la diferencia puede ser en parte casualidad.
-- **Los de 29 años o más juegan más** que los menores de 26: 43% contra 26%.
-- **San Martín trae del exterior el doble que el resto** (22% contra 10%). Esos refuerzos rinden parecido a los demás.
-- **Los que venían jugando mucho siguen jugando.** De los refuerzos que el año anterior jugaron el 65% de los minutos o más, el 64% (35 de 55) jugó la mitad o más en su club nuevo. Si venían de jugar menos del 35%, el 29% (32 de 112).
+- **Solo el 35% de los refuerzos** de los otros clubes juega la mitad de los minutos o más (de 1.613 con minutos). En San Martín, el 29% (13 de 45). Con tan pocos casos, la diferencia puede ser en parte casualidad.
+- **Los de 29 años o más juegan más** que los menores de 26: 42% contra 27%.
+- **San Martín trae del exterior el doble que el resto** (22% contra 10%, mercados de 2023 y 2024: no hay categorías de 2021 para ubicar a los de 2022).
+- **Los que venían jugando mucho siguen jugando.** De los refuerzos que el año anterior jugaron el 65% de los minutos o más, el 62% (74 de 120) jugó la mitad o más en su club nuevo. Si venían de jugar menos del 35%, el 28% (64 de 227). Mercados de 2023 y 2024.
 
 ## La recomendación
 
