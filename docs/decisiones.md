@@ -26,6 +26,16 @@ Cualquiera puede comprobar un motivo mirando los números de la ficha.
 
 Cada celda: cuántos jugaron la mitad de los minutos o más en su club nuevo, sobre cuántos casos hay. El grupo del medio cambia bastante de un año al otro: con estos tamaños, las diferencias chicas no significan mucho.
 
+**7b. Validación: ¿los recomendados juegan más?** Para cada refuerzo con minutos se busca la recomendación que tenía el año anterior al pase, si ese año aparecía en el buscador (900 minutos o más). Después se mira qué parte jugó la mitad de los minutos o más en su club nuevo (`hallazgos.validar`).
+
+| Recomendación del año anterior | 2023 | 2024 | Juntos |
+|---|---|---|---|
+| Ir a verlo primero | 27 de 44 (61%) | 25 de 39 (64%) | 52 de 83 (63%) |
+| Seguirlo | 49 de 117 (42%) | 51 de 136 (38%) | 100 de 253 (40%) |
+| Faltan datos | 21 de 35 (60%) | 1 de 7 (14%) | 22 de 42 (52%) |
+
+Las reglas se fijaron antes de sumar 2022. Los fichajes de 2023 usan la recomendación de 2022, que nunca se miró al elegir los umbrales: sirven como prueba con datos no usados, y dan casi lo mismo que 2024. Mide si jugaron, no si jugaron bien: un titular puede jugar mucho y rendir poco. «Faltan datos» no es un grupo parejo (depende de qué club tenía huecos en la API), por eso cambia tanto entre años.
+
 **8. Qué cuenta como refuerzo.** Llegadas entre diciembre y marzo, sin vueltas de préstamo. Si el mismo pase está cargado dos veces, se cuenta una.
 
 **9. Etiquetas de los fichajes, solo por minutos.** Se afianzó: jugó el 50% de los minutos o más. Alternó: del 35 al 50%. Jugó poco: menos del 35%. Sin minutos: la API trae sus partidos y goles en el club, pero no sus minutos (Dening y Bucca en San Martín 2023); se muestran sus partidos y goles, los minutos no se estiman y no cuentan en los porcentajes. Sin datos: la API no lo tiene en el club, o el jugador está marcado como dudoso porque sus minutos mezclan a dos personas (M. García 2024). Dicen si jugó, no si jugó bien.
@@ -33,6 +43,8 @@ Cada celda: cuántos jugaron la mitad de los minutos o más en su club nuevo, so
 **10. La categoría de origen es la del año anterior al pase.** Un club que ascendió en diciembre todavía cuenta como de Primera Nacional. No hay categorías de 2021, así que los refuerzos de 2022 quedan sin categoría de origen y «De dónde vienen» usa solo 2023 y 2024.
 
 **11. No se usan opiniones personales.** Todo sale de los datos.
+
+**11b. Datos de ejemplo inventados.** `python -m radar.ejemplo` genera tres temporadas, 12 clubes y unos 250 jugadores ficticios con semilla fija, con el mismo formato que los CSV de la API. No sale nada de la API: así cualquiera puede probar el tablero sin clave, y los datos reales siguen sin subirse. Se cargan en `radar_ejemplo.db` y la app los avisa arriba.
 
 **12. Los sueldos los carga el usuario.** No son públicos, y un número inventado se tomaría como cierto.
 

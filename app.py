@@ -5,14 +5,21 @@ Uso:  streamlit run app.py
 import streamlit as st
 
 from pantallas import buscar, comun, fichajes, inicio, lista
+from radar import config
 
 st.set_page_config(page_title="Radar del Ascenso", page_icon=":material/radar:", layout="wide")
 st.html(comun.ESTILO)
 
+# Sin DATABASE_URL ni radar.db, usa los datos inventados: el aviso queda arriba en todas las pantallas
+if config.usar_ejemplo():
+    config.DATABASE_URL = config.EJEMPLO_URL
+    st.warning("**Datos de ejemplo inventados.** Jugadores, clubes y números no son reales: sirven para probar el tablero. "
+               "Para usar los datos de la API, mirá «Cómo usarlo» en el README.", icon=":material/science:")
+
 try:
     comun.cargar()
 except Exception as error:
-    st.error("No pude leer la base de datos. Ejecutá primero `python -m radar`.")
+    st.error("No pude leer la base de datos. Ejecutá primero `python -m radar` (o `python -m radar --ejemplo` para probarlo con datos inventados).")
     st.caption(str(error)[:300])
     st.stop()
 

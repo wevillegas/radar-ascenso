@@ -1,0 +1,91 @@
+player_id,player_name,fecha,tipo,club_salida_id,club_salida,club_llegada_id,club_llegada
+800191,Octavio Funes,2022-01-23,Transfer,90009.0,Central Laguna Verde,90008.0,Defensores del Lago
+800169,Lautaro Ibarra,2022-01-13,Transfer,90008.0,Defensores del Lago,90009.0,Central Laguna Verde
+800166,Bruno Zárate,2022-01-06,Free,90007.0,Ferro del Sur,90006.0,Juventud Palmira
+800145,Gael Bazán,2022-01-13,Free,90006.0,Juventud Palmira,90007.0,Ferro del Sur
+800193,Dante Navarro,2022-01-18,Loan,90009.0,Central Laguna Verde,90010.0,Talleres Piedra Blanca
+800218,Lisandro Danza,2022-01-20,Loan,90010.0,Talleres Piedra Blanca,90009.0,Central Laguna Verde
+800150,Benicio Paz,2022-01-27,Loan,90007.0,Ferro del Sur,90006.0,Juventud Palmira
+800133,Valentín Villafañe,2022-01-14,Loan,90006.0,Juventud Palmira,90007.0,Ferro del Sur
+800010,Lisandro Zárate,2022-01-11,Transfer,485.0,San Martin Tucuman,90004.0,Unión del Valle
+800100,Mateo Navarro,2022-01-25,Transfer,90004.0,Unión del Valle,485.0,San Martin Tucuman
+800075,Joaquín Navarro,2022-01-19,Transfer,90003.0,Cerro Azul,90004.0,Unión del Valle
+800010,Lisandro Zárate,2022-01-23,Transfer,90004.0,Unión del Valle,90003.0,Cerro Azul
+800161,Elías Urquiza,2022-01-11,Transfer,90007.0,Ferro del Sur,90004.0,Unión del Valle
+800094,Santino Ibarra,2022-01-24,Transfer,90004.0,Unión del Valle,90007.0,Ferro del Sur
+800136,Dante Paz,2022-01-15,Transfer,90006.0,Juventud Palmira,90008.0,Defensores del Lago
+800180,Tobías Bazán,2022-01-26,Transfer,90008.0,Defensores del Lago,90006.0,Juventud Palmira
+800206,Santino Juárez,2022-01-19,Transfer,90009.0,Central Laguna Verde,485.0,San Martin Tucuman
+800020,Bruno Funes,2022-01-12,Transfer,485.0,San Martin Tucuman,90009.0,Central Laguna Verde
+800042,Iván Ibarra,2022-01-11,Free,90001.0,Atlético Ribera,90006.0,Juventud Palmira
+800144,Lisandro Roldán,2022-01-10,Free,90006.0,Juventud Palmira,90001.0,Atlético Ribera
+800097,Valentín Tello,2022-01-09,Transfer,90004.0,Unión del Valle,90010.0,Talleres Piedra Blanca
+800225,Lautaro Sosa,2022-01-21,Transfer,90010.0,Talleres Piedra Blanca,90004.0,Unión del Valle
+800157,Dante Echenique,2022-01-12,Loan,90007.0,Ferro del Sur,90004.0,Unión del Valle
+800099,Ciro Paz,2022-01-20,Loan,90004.0,Unión del Valle,90007.0,Ferro del Sur
+800232,Thiago Ibarra,2022-01-22,Transfer,90011.0,Social Quebrada Honda,485.0,San Martin Tucuman
+800001,Lisandro Danza,2022-01-08,Transfer,485.0,San Martin Tucuman,90011.0,Social Quebrada Honda
+800101,Tobías Danza,2022-01-27,Transfer,90004.0,Unión del Valle,90010.0,Talleres Piedra Blanca
+800229,Lisandro Gaitán,2022-01-12,Transfer,90010.0,Talleres Piedra Blanca,90004.0,Unión del Valle
+800184,Joaquín Gaitán,2022-01-22,Free,90008.0,Defensores del Lago,90006.0,Juventud Palmira
+800137,Dante Tello,2022-01-27,Free,90006.0,Juventud Palmira,90008.0,Defensores del Lago
+800212,Fausto Danza,2023-01-24,Free,90010.0,Talleres Piedra Blanca,90001.0,Atlético Ribera
+800023,Ciro Villafañe,2023-01-19,Free,90001.0,Atlético Ribera,90010.0,Talleres Piedra Blanca
+800143,Elías Herrera,2023-01-11,Free,90006.0,Juventud Palmira,90009.0,Central Laguna Verde
+800210,Octavio Quinteros,2023-01-09,Free,90009.0,Central Laguna Verde,90006.0,Juventud Palmira
+800106,Bruno Gaitán,2023-01-18,Transfer,90005.0,Sportivo Las Acacias,90002.0,Deportivo Los Molles
+800043,Ramiro Ibarra,2023-01-22,Transfer,90002.0,Deportivo Los Molles,90005.0,Sportivo Las Acacias
+800119,Iván Quinteros,2023-01-16,Transfer,90005.0,Sportivo Las Acacias,90008.0,Defensores del Lago
+800181,Ciro Navarro,2023-01-13,Transfer,90008.0,Defensores del Lago,90005.0,Sportivo Las Acacias
+800019,Gael Cabral,2023-01-08,Transfer,485.0,San Martin Tucuman,90008.0,Defensores del Lago
+800187,Lautaro Maidana,2023-01-12,Transfer,90008.0,Defensores del Lago,485.0,San Martin Tucuman
+800086,Ciro Echenique,2023-01-27,Transfer,90004.0,Unión del Valle,485.0,San Martin Tucuman
+800002,Iván Paz,2023-01-05,Transfer,485.0,San Martin Tucuman,90004.0,Unión del Valle
+800207,Ciro Villafañe,2023-01-15,Free,90009.0,Central Laguna Verde,90010.0,Talleres Piedra Blanca
+800231,Valentín Roldán,2023-01-09,Free,90010.0,Talleres Piedra Blanca,90009.0,Central Laguna Verde
+800221,Elías Roldán,2023-01-17,Transfer,90010.0,Talleres Piedra Blanca,90007.0,Ferro del Sur
+800158,Lisandro Arrieta,2023-01-15,Transfer,90007.0,Ferro del Sur,90010.0,Talleres Piedra Blanca
+800012,Benicio Arrieta,2023-01-18,Free,485.0,San Martin Tucuman,90003.0,Cerro Azul
+800079,Tobías Roldán,2023-01-19,Free,90003.0,Cerro Azul,485.0,San Martin Tucuman
+800149,Benicio Navarro,2023-01-14,Free,90007.0,Ferro del Sur,90003.0,Cerro Azul
+800065,Lisandro Juárez,2023-01-19,Free,90003.0,Cerro Azul,90007.0,Ferro del Sur
+800048,Iván Arrieta,2023-01-14,Transfer,90002.0,Deportivo Los Molles,90007.0,Ferro del Sur
+800152,Fausto Paz,2023-01-09,Transfer,90007.0,Ferro del Sur,90002.0,Deportivo Los Molles
+800097,Valentín Tello,2023-01-14,Transfer,90010.0,Talleres Piedra Blanca,90004.0,Unión del Valle
+800095,Iván Sosa,2023-01-24,Transfer,90004.0,Unión del Valle,90010.0,Talleres Piedra Blanca
+800035,Benicio Maidana,2023-01-10,Transfer,90001.0,Atlético Ribera,90003.0,Cerro Azul
+800073,Gael Cabral,2023-01-12,Transfer,90003.0,Cerro Azul,90001.0,Atlético Ribera
+800141,Agustín Ojeda,2023-01-09,Loan,90006.0,Juventud Palmira,90004.0,Unión del Valle
+800097,Valentín Tello,2023-01-18,Loan,90004.0,Unión del Valle,90006.0,Juventud Palmira
+800169,Lautaro Ibarra,2023-01-07,Transfer,90009.0,Central Laguna Verde,90004.0,Unión del Valle
+800002,Iván Paz,2023-01-08,Transfer,90004.0,Unión del Valle,90009.0,Central Laguna Verde
+800002,Iván Paz,2024-01-11,Free,90009.0,Central Laguna Verde,90008.0,Defensores del Lago
+800191,Octavio Funes,2024-01-20,Free,90008.0,Defensores del Lago,90009.0,Central Laguna Verde
+800120,Tobías Villafañe,2024-01-10,Free,90005.0,Sportivo Las Acacias,90002.0,Deportivo Los Molles
+800053,Elías Tello,2024-01-18,Free,90002.0,Deportivo Los Molles,90005.0,Sportivo Las Acacias
+800107,Gael Cabral,2024-01-22,Transfer,90005.0,Sportivo Las Acacias,90007.0,Ferro del Sur
+800148,Mateo Roldán,2024-01-12,Transfer,90007.0,Ferro del Sur,90005.0,Sportivo Las Acacias
+800249,Benicio Navarro,2024-01-14,Loan,90011.0,Social Quebrada Honda,90002.0,Deportivo Los Molles
+800060,Bruno Ibarra,2024-01-14,Loan,90002.0,Deportivo Los Molles,90011.0,Social Quebrada Honda
+800170,Thiago Bazán,2024-01-19,Transfer,90008.0,Defensores del Lago,485.0,San Martin Tucuman
+800232,Thiago Ibarra,2024-01-17,Transfer,485.0,San Martin Tucuman,90008.0,Defensores del Lago
+800230,Tobías Tello,2024-01-23,Free,90010.0,Talleres Piedra Blanca,90004.0,Unión del Valle
+800229,Lisandro Gaitán,2024-01-25,Free,90004.0,Unión del Valle,90010.0,Talleres Piedra Blanca
+800233,Gael Gaitán,2024-01-14,Free,90011.0,Social Quebrada Honda,90006.0,Juventud Palmira
+800128,Fausto Urquiza,2024-01-22,Free,90006.0,Juventud Palmira,90011.0,Social Quebrada Honda
+800019,Gael Cabral,2024-01-14,Transfer,90008.0,Defensores del Lago,90011.0,Social Quebrada Honda
+800060,Bruno Ibarra,2024-01-26,Transfer,90011.0,Social Quebrada Honda,90008.0,Defensores del Lago
+800133,Valentín Villafañe,2024-01-08,Transfer,90007.0,Ferro del Sur,90008.0,Defensores del Lago
+800177,Santino Sosa,2024-01-24,Transfer,90008.0,Defensores del Lago,90007.0,Ferro del Sur
+800065,Lisandro Juárez,2024-01-08,Transfer,90007.0,Ferro del Sur,90008.0,Defensores del Lago
+800002,Iván Paz,2024-01-15,Transfer,90008.0,Defensores del Lago,90007.0,Ferro del Sur
+800102,Joaquín Ledesma,2024-01-07,Transfer,90004.0,Unión del Valle,90002.0,Deportivo Los Molles
+800061,Gael Echenique,2024-01-24,Transfer,90002.0,Deportivo Los Molles,90004.0,Unión del Valle
+800086,Ciro Echenique,2024-01-05,Transfer,485.0,San Martin Tucuman,90007.0,Ferro del Sur
+800002,Iván Paz,2024-01-10,Transfer,90007.0,Ferro del Sur,485.0,San Martin Tucuman
+800004,Thiago Roldán,2024-01-25,Transfer,485.0,San Martin Tucuman,90005.0,Sportivo Las Acacias
+800113,Fausto Ojeda,2024-01-18,Transfer,90005.0,Sportivo Las Acacias,485.0,San Martin Tucuman
+800133,Valentín Villafañe,2024-01-24,Transfer,90008.0,Defensores del Lago,90011.0,Social Quebrada Honda
+800235,Fausto Funes,2024-01-08,Transfer,90011.0,Social Quebrada Honda,90008.0,Defensores del Lago
+800212,Fausto Danza,2024-01-25,Loan,90001.0,Atlético Ribera,90005.0,Sportivo Las Acacias
+800043,Ramiro Ibarra,2024-01-20,Loan,90005.0,Sportivo Las Acacias,90001.0,Atlético Ribera

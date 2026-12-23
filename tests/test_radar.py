@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from sqlalchemy import create_engine
 
-from radar import comparacion, evaluacion, fichajes, hallazgos, informe
+from radar import comparacion, config, evaluacion, fichajes, hallazgos, informe
 from radar.carga import guardar, preparar
 
 
@@ -159,3 +159,42 @@ def test_hallazgos():
     assert h["titulares_jovenes"] == 0.5 and h["titulares_mayores"] == 1.0
     assert h["casos"]["casos"].tolist() == [1, 0, 2] and h["casos"]["jugaron"].tolist() == [0, 0, 2]
     assert h["peor_cobertura_sm"] == (0.86, 2023)
+
+
+def test_validar_recomendacion():
+    jug = pd.DataFrame([dict(jugador_id=1, temporada=2022, recomendacion="Ir a verlo primero"),
+                        dict(jugador_id=2, temporada=2022, recomendacion="Ir a verlo primero"),
+                        dict(jugador_id=3, temporada=2022, recomendacion="Seguirlo"),
+                        dict(jugador_id=4, temporada=2023, recomendacion="Seguirlo")])     # año equivocado: no cuenta
+    fich = pd.DataFrame(dict(jugador_id=[1, 2, 3, 4, 5, 3], temporada=[2023, 2023, 2023, 2023, 2023, 2024],
+                             participacion=[0.50, 0.49, 0.80, 0.90, 0.90, None]))           # 5 no estaba en el buscador; el último no tiene minutos
+    total, por_temporada = hallazgos.validar(jug, fich)
+    assert total.loc["Ir a verlo primero", "jugaron"] == 1 and total.loc["Ir a verlo primero", "casos"] == 2   # 0,50 cuenta como la mitad
+    assert total.loc["Seguirlo", "casos"] == 1 and total.loc["Faltan datos", "casos"] == 0
+    assert por_temporada["temporada"].tolist() == [2023, 2023]
+
+
+def test_datos_de_ejemplo():
+    import numpy as np
+    from radar import carga, ejemplo
+    jugadores, partidos, pases = ejemplo.generar(np.random.default_rng(ejemplo.SEMILLA))
+    otra_vez = ejemplo.generar(np.random.default_rng(ejemplo.SEMILLA))[0]
+    pd.testing.assert_frame_equal(jugadores, otra_vez)                          # semilla fija: siempre lo mismo
+    reales = pd.read_csv(ejemplo.CARPETA / "jugadores_temporada.csv", nrows=0).columns.tolist()
+    assert jugadores.columns.tolist() == reales                                 # mismo formato que los CSV de la API
+    assert sorted(jugadores["temporada"].unique()) == config.TEMPORADAS and jugadores["club_id"].nunique() == 12
+    assert 200 <= jugadores["player_id"].nunique() <= 300 and config.SAN_MARTIN in set(jugadores["club_id"])
+    assert set(jugadores["player_id"]).isdisjoint(carga.correcciones("dudoso")["jugador_id"])   # no choca con jugadores reales corregidos
+    tablas = carga.preparar(jugadores, partidos, pases)                         # el mismo camino que los datos reales
+    assert len(tablas["actuacion"]) > 0 and len(tablas["partido"]) == len(partidos) and len(tablas["pase"]) == len(pases)
+
+
+def test_app_usa_ejemplo_solo_sin_base(monkeypatch, tmp_path):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setattr(config, "RAIZ", tmp_path)
+    assert config.usar_ejemplo()                                                # sin radar.db: datos de ejemplo
+    (tmp_path / "radar.db").touch()
+    assert not config.usar_ejemplo()                                            # con radar.db: los reales
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    (tmp_path / "radar.db").unlink()
+    assert not config.usar_ejemplo()                                            # DATABASE_URL manda

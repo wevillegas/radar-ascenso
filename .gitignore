@@ -8,3 +8,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 .playwright-mcp/
+# Datos de ejemplo inventados (python -m radar.ejemplo): se suben solo los tres CSV
+datos/ejemplo/*
+!datos/ejemplo/jugadores_temporada.csv
+!datos/ejemplo/partidos.csv
+!datos/ejemplo/apifootball_transfers.csv

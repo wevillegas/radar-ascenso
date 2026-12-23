@@ -7,6 +7,14 @@ ENTRADA = Path(os.getenv("RADAR_ENTRADA", RAIZ / "datos" / "entrada"))
 REFERENCIA = RAIZ / "datos" / "referencia"
 # Sin configurar nada usa SQLite. Para PostgreSQL: DATABASE_URL=postgresql+psycopg2://usuario:clave@host/base
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{RAIZ / 'radar.db'}")
+# Datos inventados para probarlo sin clave de la API (python -m radar --ejemplo). Nunca pisan radar.db
+EJEMPLO = RAIZ / "datos" / "ejemplo"
+EJEMPLO_URL = f"sqlite:///{RAIZ / 'radar_ejemplo.db'}"
+
+
+def usar_ejemplo():
+    """La app usa los datos de ejemplo solo si no hay DATABASE_URL ni radar.db."""
+    return "DATABASE_URL" not in os.environ and not (RAIZ / "radar.db").exists()
 
 LIGA = 129               # Primera Nacional en API-Football
 TEMPORADAS = [2022, 2023, 2024]  # las que están completas

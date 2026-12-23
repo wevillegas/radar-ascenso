@@ -18,6 +18,7 @@ Refuerzos de los mercados de verano de 2022, 2023 y 2024 (1.883 en toda la categ
 - **Los de 29 años o más juegan más** que los menores de 26: 42% contra 27%.
 - **San Martín trae del exterior el doble que el resto** (22% contra 10%, mercados de 2023 y 2024: no hay categorías de 2021 para ubicar a los de 2022).
 - **Los que venían jugando mucho siguen jugando.** De los refuerzos que el año anterior jugaron el 65% de los minutos o más, el 62% (74 de 120) jugó la mitad o más en su club nuevo. Si venían de jugar menos del 35%, el 28% (64 de 227). Mercados de 2023 y 2024.
+- **La recomendación del año anterior se nota en los minutos.** De los refuerzos que el año antes del pase decían «Ir a verlo primero», el 63% (52 de 83) jugó la mitad de los minutos o más en su club nuevo; de los que decían «Seguirlo», el 40% (100 de 253). En 2023, con reglas fijadas antes de sumar los datos de 2022: 61% (27 de 44) contra 42% (49 de 117). Mide si jugaron, no si jugaron bien.
 
 ## La recomendación
 
@@ -51,10 +52,28 @@ API-Football → notebooks/ → radar/carga.py → base de datos → radar/compa
 | `sql/esquema.sql` | Tablas y vistas (acumulados por club y por jugador) |
 | `radar/` | Limpieza y carga, comparación con los del puesto, reglas de la recomendación, fichajes y textos de la ficha |
 | `datos/referencia/` | Categoría y país de los clubes, y errores de la API corregidos a mano |
+| `datos/ejemplo/` | Datos inventados para probarlo sin clave (`python -m radar.ejemplo`) |
 | `app.py`, `pantallas/` | Dashboard en Streamlit: Inicio, Buscar, Lista corta y Fichajes |
 | `tests/` | Pruebas con datos inventados, corren solas en GitHub Actions |
 
 Python · pandas · SQL (PostgreSQL o SQLite) · Streamlit · Plotly · pytest
+
+## Probalo en 2 minutos
+
+Sin clave de la API, con datos de ejemplo inventados (jugadores y clubes ficticios, salvo San Martín):
+
+```
+git clone https://github.com/wevillegas/radar-ascenso.git
+cd radar-ascenso
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m radar --ejemplo
+.venv\Scripts\python -m streamlit run app.py
+```
+
+En Mac o Linux: `python3 -m venv .venv` y `.venv/bin/python` en lugar de `.venv\Scripts\python`.
+
+El tablero muestra arriba el aviso «Datos de ejemplo inventados». Los datos están en `datos/ejemplo/` y se generan con `python -m radar.ejemplo` (semilla fija: siempre salen iguales). Se cargan en `radar_ejemplo.db`, aparte de la base real.
 
 ## Cómo usarlo
 
@@ -72,7 +91,7 @@ Python · pandas · SQL (PostgreSQL o SQLite) · Streamlit · Plotly · pytest
    .venv\Scripts\python -m streamlit run app.py
    ```
 
-Sin configurar nada usa SQLite. Para PostgreSQL, definí la variable `DATABASE_URL` (`postgresql+psycopg2://usuario:clave@host/base`).
+Sin configurar nada usa SQLite (`radar.db`; si no existe, la app abre `radar_ejemplo.db`). Para PostgreSQL, definí la variable `DATABASE_URL` (`postgresql+psycopg2://usuario:clave@host/base`).
 
 Los datos de API-Football no están en el repositorio porque sus condiciones de uso no permiten redistribuirlos.
 

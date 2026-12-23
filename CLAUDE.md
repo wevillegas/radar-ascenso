@@ -3,6 +3,7 @@
 Scouting de la Primera Nacional argentina para que San Martín de Tucumán decida a quién fichar. Proyecto de CV: lo miran un reclutador (un minuto) y un director deportivo (quiere encontrar jugadores rápido).
 
 Recorrido: CSV en `datos/entrada` → `python -m radar` → `radar.db` → `app.py` (Streamlit + Plotly).
+Datos de ejemplo inventados: `python -m radar --ejemplo` → `radar_ejemplo.db` (la app lo usa si no hay `radar.db` ni DATABASE_URL).
 Pantallas en `pantallas/`: Inicio, Buscar (con la ficha), Lista corta, Fichajes. `app.py` solo arma la navegación.
 
 ## Entorno (Windows)

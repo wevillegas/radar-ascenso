@@ -50,6 +50,22 @@ def pagina():
                 f'jugaron en la categoría, por sus minutos de ese año; entre paréntesis, '
                 f'los casos. Habla de grupos, no de un jugador, y mide si jugaron, no si jugaron bien.</p>')
 
+    with st.container(border=True, key="panel-inicio-validacion"):
+        total, _ = hallazgos.validar(datos, fichajes)
+        total = total[total["casos"] > 0]     # un grupo sin casos no se dibuja
+        ir, seguir = total.loc[evaluacion.IR_A_VERLO], total.loc[evaluacion.SEGUIRLO]
+        st.subheader("¿Sirve la recomendación?")
+        izq, der = st.columns([2, 3], gap="medium", vertical_alignment="center")
+        izq.html(f'<p class="hallazgo-cifra">{porcentaje(ir["parte"])}</p>'
+                 f'<p class="hallazgo-texto">de los refuerzos que el año anterior al pase decían «{evaluacion.IR_A_VERLO}» jugó la mitad '
+                 f'de los minutos o más en su club nuevo. De los que decían «{evaluacion.SEGUIRLO}», el {porcentaje(seguir["parte"])}.</p>')
+        with der:
+            barras([f"{r} ({n:.0f})" for r, n in zip(total.index, total["casos"])],
+                   [("Jugaron la mitad o más", list(total["parte"] * 100), [AZUL if r == evaluacion.IR_A_VERLO else GRIS for r in total.index])],
+                   leyenda=False)
+        st.html('<p class="hallazgo-base">Refuerzos con minutos que el año anterior aparecían en el buscador; entre paréntesis, los casos. '
+                'Mide si jugaron, no si jugaron bien.</p>')
+
     izq, der = st.columns([3, 2])
     with izq.container(border=True, key="panel-inicio-4", height="stretch"):
         st.subheader("Antes de usarlo")

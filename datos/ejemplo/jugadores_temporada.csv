@@ -1,0 +1,755 @@
+player_id,nombre,nombre_completo,fecha_nacimiento,lugar_nacimiento,pais_nacimiento,nacionalidad,altura,temporada,liga_id,liga,club_id,club,posicion,partidos,titular,minutos,puntaje,goles,asistencias,goles_recibidos,remates,pases_clave,quites,amarillas,rojas
+800001,L. Danza,Lisandro Danza,1992-06-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,14.0,8.0,856.0,,0.0,,,,,,0.0,0.0
+800002,I. Paz,Iván Paz,1992-09-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,17.0,13.0,1272.0,,0.0,,,,,,2.0,0.0
+800003,S. Danza,Santino Danza,1987-04-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,16.0,13.0,1167.0,,0.0,,,,,,2.0,1.0
+800004,T. Roldán,Thiago Roldán,2003-08-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,19.0,15.0,1349.0,,0.0,,,,,,4.0,0.0
+800005,C. Maidana,Ciro Maidana,1998-06-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,14.0,10.0,903.0,,0.0,,,,,,3.0,1.0
+800006,G. Danza,Gael Danza,1991-11-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,14.0,12.0,1023.0,,0.0,,,,,,5.0,0.0
+800007,B. Juárez,Bruno Juárez,2001-01-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,17.0,13.0,1152.0,,0.0,,,,,,5.0,0.0
+800008,J. Zárate,Joaquín Zárate,1992-06-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,12.0,1008.0,,0.0,,,,,,1.0,0.0
+800009,G. Juárez,Gael Juárez,2004-03-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,13.0,1117.0,,0.0,,,,,,3.0,0.0
+800010,L. Zárate,Lisandro Zárate,2001-03-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,16.0,14.0,1311.0,,2.0,,,,,,1.0,1.0
+800011,L. Villafañe,Lautaro Villafañe,1997-06-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,11.0,4.0,512.0,,0.0,,,,,,1.0,0.0
+800012,B. Arrieta,Benicio Arrieta,1992-05-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,14.0,13.0,1040.0,,0.0,,,,,,0.0,0.0
+800013,B. Funes,Bruno Funes,1994-03-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,9.0,7.0,657.0,,0.0,,,,,,1.0,0.0
+800014,L. Ledesma,Lautaro Ledesma,1997-02-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,11.0,8.0,725.0,,1.0,,,,,,2.0,0.0
+800015,T. Navarro,Thiago Navarro,1986-05-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,20.0,18.0,1584.0,,6.0,,,,,,3.0,1.0
+800016,J. Roldán,Joaquín Roldán,1995-01-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,14.0,9.0,824.0,,1.0,,,,,,3.0,0.0
+800017,T. Navarro,Tobías Navarro,2001-01-02,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,13.0,12.0,1024.0,,0.0,,,,,,2.0,0.0
+800018,T. Urquiza,Tobías Urquiza,1995-09-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,20.0,18.0,1643.0,,7.0,,,,,,2.0,1.0
+800019,G. Cabral,Gael Cabral,1994-12-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,14.0,12.0,1082.0,,1.0,,,,,,0.0,0.0
+800020,B. Funes,Bruno Funes,1992-09-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,16.0,11.0,1032.0,,0.0,,,,,,0.0,0.0
+800021,I. Navarro,Iván Navarro,1989-10-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,8.0,4.0,399.0,,1.0,,,,,,0.0,0.0
+800022,T. Villafañe,Thiago Villafañe,2002-04-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,11.0,7.0,731.0,,0.0,,,,,,0.0,0.0
+800023,C. Villafañe,Ciro Villafañe,1986-04-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,16.0,15.0,1365.0,,0.0,,,,,,0.0,0.0
+800024,F. Cabral,Fausto Cabral,1998-02-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,15.0,12.0,1056.0,,0.0,,,,,,2.0,1.0
+800025,I. Arrieta,Iván Arrieta,2003-06-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,18.0,18.0,1432.0,,4.0,,,,,,1.0,0.0
+800026,O. Ledesma,Octavio Ledesma,1996-04-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,18.0,13.0,1131.0,,1.0,,,,,,5.0,0.0
+800027,D. Echenique,Dante Echenique,1990-10-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,16.0,12.0,1079.0,,0.0,,,,,,2.0,0.0
+800028,O. Bazán,Octavio Bazán,1998-10-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,19.0,18.0,1549.0,,0.0,,,,,,5.0,0.0
+800029,T. Funes,Thiago Funes,1999-10-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,5.0,4.0,373.0,,0.0,,,,,,0.0,0.0
+800030,C. Sosa,Ciro Sosa,1997-02-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Defender,16.0,11.0,993.0,,0.0,,,,,,3.0,0.0
+800031,G. Bazán,Gael Bazán,1997-11-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,16.0,11.0,1098.0,,0.0,,,,,,3.0,0.0
+800032,O. Villafañe,Octavio Villafañe,1992-08-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,14.0,9.0,831.0,,0.0,,,,,,4.0,0.0
+800033,N. Paz,Nahuel Paz,1994-04-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,10.0,8.0,751.0,,1.0,,,,,,1.0,1.0
+800034,A. Juárez,Agustín Juárez,1987-06-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,9.0,5.0,468.0,,0.0,,,,,,2.0,0.0
+800035,B. Maidana,Benicio Maidana,2004-11-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,13.0,5.0,628.0,,1.0,,,,,,1.0,0.0
+800036,I. Sosa,Iván Sosa,1992-01-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,16.0,11.0,1040.0,,0.0,,,,,,4.0,1.0
+800037,L. Paz,Lautaro Paz,1990-06-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,18.0,17.0,1444.0,,3.0,,,,,,4.0,2.0
+800038,N. Echenique,Nahuel Echenique,2004-07-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,18.0,18.0,1511.0,,4.0,,,,,,0.0,0.0
+800039,L. Urquiza,Lautaro Urquiza,1994-08-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,21.0,20.0,1755.0,,5.0,,,,,,1.0,0.0
+800040,S. Villafañe,Santino Villafañe,2002-09-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,11.0,5.0,469.0,,1.0,,,,,,0.0,0.0
+800041,O. Ojeda,Octavio Ojeda,1988-02-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,10.0,8.0,775.0,,0.0,,,,,,0.0,0.0
+800042,I. Ibarra,Iván Ibarra,2004-01-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,16.0,13.0,1102.0,,3.0,,,,,,1.0,0.0
+800043,R. Ibarra,Ramiro Ibarra,2000-04-02,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,10.0,6.0,645.0,,0.0,,,,,,0.0,0.0
+800044,B. Herrera,Benicio Herrera,1992-04-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,19.0,16.0,1512.0,,0.0,,,,,,0.0,0.0
+800045,R. Paz,Ramiro Paz,1990-10-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,13.0,9.0,786.0,,0.0,,,,,,3.0,0.0
+800046,J. Cabral,Joaquín Cabral,1989-11-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,15.0,9.0,886.0,,0.0,,,,,,6.0,1.0
+800047,F. Juárez,Fausto Juárez,1995-10-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,9.0,7.0,653.0,,0.0,,,,,,4.0,0.0
+800048,I. Arrieta,Iván Arrieta,1986-07-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,16.0,15.0,1327.0,,1.0,,,,,,3.0,1.0
+800049,N. Cabral,Nahuel Cabral,1992-03-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,13.0,13.0,1137.0,,1.0,,,,,,1.0,0.0
+800050,G. Juárez,Gael Juárez,1996-01-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,20.0,20.0,1682.0,,0.0,,,,,,5.0,0.0
+800051,N. Bazán,Nahuel Bazán,1991-03-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,17.0,15.0,1285.0,,0.0,,,,,,1.0,0.0
+800052,V. Villafañe,Valentín Villafañe,1991-03-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,15.0,13.0,1149.0,,1.0,,,,,,4.0,0.0
+800053,E. Tello,Elías Tello,1999-04-23,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,18.0,12.0,1133.0,,3.0,,,,,,2.0,1.0
+800054,O. Ledesma,Octavio Ledesma,2000-03-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,18.0,12.0,1055.0,,1.0,,,,,,2.0,0.0
+800055,J. Herrera,Joaquín Herrera,2004-07-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,8.0,4.0,432.0,,1.0,,,,,,0.0,0.0
+800056,L. Roldán,Lautaro Roldán,1996-01-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,11.0,9.0,819.0,,1.0,,,,,,2.0,0.0
+800057,J. Urquiza,Joaquín Urquiza,2002-04-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,12.0,9.0,817.0,,1.0,,,,,,2.0,0.0
+800058,I. Tello,Iván Tello,2000-01-06,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,13.0,7.0,734.0,,0.0,,,,,,2.0,0.0
+800059,L. Roldán,Lisandro Roldán,1998-10-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,16.0,12.0,1112.0,,0.0,,,,,,3.0,0.0
+800060,B. Ibarra,Bruno Ibarra,1990-03-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,18.0,16.0,1288.0,,4.0,,,,,,2.0,1.0
+800061,G. Echenique,Gael Echenique,1990-04-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,9.0,7.0,623.0,,2.0,,,,,,1.0,0.0
+800062,J. Quinteros,Joaquín Quinteros,1986-05-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,18.0,13.0,1127.0,,5.0,,,,,,1.0,1.0
+800063,I. Villafañe,Iván Villafañe,2000-03-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,20.0,18.0,1578.0,,3.0,,,,,,2.0,0.0
+800064,J. Ojeda,Joaquín Ojeda,1995-12-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,10.0,7.0,692.0,,0.0,,,,,,0.0,0.0
+800065,L. Juárez,Lisandro Juárez,1995-07-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,17.0,15.0,1391.0,,0.0,,,,,,0.0,0.0
+800066,T. Danza,Thiago Danza,1996-08-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,16.0,13.0,1211.0,,0.0,,,,,,4.0,0.0
+800067,A. Echenique,Agustín Echenique,1996-07-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,14.0,10.0,971.0,,0.0,,,,,,0.0,1.0
+800068,L. Maidana,Lautaro Maidana,1993-09-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,16.0,11.0,972.0,,0.0,,,,,,3.0,0.0
+800069,S. Ibarra,Santino Ibarra,1997-10-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,14.0,14.0,1249.0,,2.0,,,,,,3.0,0.0
+800070,B. Tello,Benicio Tello,2004-07-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,13.0,11.0,948.0,,0.0,,,,,,3.0,0.0
+800071,I. Arrieta,Iván Arrieta,1992-01-24,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,20.0,19.0,1598.0,,1.0,,,,,,2.0,0.0
+800072,C. Funes,Ciro Funes,1990-01-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Defender,12.0,10.0,861.0,,0.0,,,,,,0.0,0.0
+800073,G. Cabral,Gael Cabral,1990-08-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,17.0,13.0,1104.0,,2.0,,,,,,2.0,1.0
+800074,S. Arrieta,Santino Arrieta,1992-06-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,15.0,11.0,1012.0,,3.0,,,,,,4.0,0.0
+800075,J. Navarro,Joaquín Navarro,2002-07-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,14.0,12.0,1056.0,,3.0,,,,,,0.0,0.0
+800076,J. Juárez,Joaquín Juárez,2000-10-06,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,12.0,7.0,698.0,,2.0,,,,,,2.0,0.0
+800077,T. Maidana,Tobías Maidana,2002-11-02,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,7.0,1.0,223.0,,0.0,,,,,,0.0,1.0
+800078,M. Cabral,Mateo Cabral,1986-07-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,15.0,12.0,984.0,,2.0,,,,,,3.0,0.0
+800079,T. Roldán,Tobías Roldán,1996-08-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,15.0,8.0,816.0,,2.0,,,,,,1.0,0.0
+800080,A. Ojeda,Agustín Ojeda,1988-12-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Attacker,15.0,12.0,1044.0,,2.0,,,,,,1.0,1.0
+800081,J. Roldán,Joaquín Roldán,1994-02-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Attacker,13.0,10.0,930.0,,3.0,,,,,,0.0,0.0
+800082,R. Danza,Ramiro Danza,2002-10-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Attacker,19.0,15.0,1319.0,,2.0,,,,,,2.0,0.0
+800083,F. Zárate,Fausto Zárate,1999-10-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Attacker,16.0,15.0,1237.0,,5.0,,,,,,1.0,0.0
+800084,J. Ledesma,Joaquín Ledesma,1992-03-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90003,Cerro Azul,Attacker,16.0,14.0,1209.0,,0.0,,,,,,1.0,0.0
+800085,C. Roldán,Ciro Roldán,1987-02-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,19.0,19.0,1710.0,,0.0,,,,,,0.0,1.0
+800086,C. Echenique,Ciro Echenique,1995-12-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,3.0,3.0,270.0,,0.0,,,,,,0.0,1.0
+800087,L. Herrera,Lautaro Herrera,1999-07-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,15.0,11.0,1019.0,,1.0,,,,,,2.0,0.0
+800088,D. Gaitán,Dante Gaitán,1992-07-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,15.0,9.0,893.0,,0.0,,,,,,3.0,0.0
+800089,B. Ledesma,Benicio Ledesma,1992-03-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,16.0,14.0,1224.0,,1.0,,,,,,1.0,0.0
+800090,V. Zárate,Valentín Zárate,1995-08-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,12.0,7.0,653.0,,0.0,,,,,,3.0,0.0
+800091,D. Echenique,Dante Echenique,2000-07-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,18.0,15.0,1213.0,,0.0,,,,,,3.0,0.0
+800092,B. Cabral,Bruno Cabral,1987-09-24,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,15.0,13.0,1190.0,,0.0,,,,,,3.0,0.0
+800093,F. Ibarra,Fausto Ibarra,1999-07-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Defender,20.0,19.0,1636.0,,2.0,,,,,,3.0,1.0
+800094,S. Ibarra,Santino Ibarra,1991-03-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,10.0,7.0,649.0,,0.0,,,,,,0.0,0.0
+800095,I. Sosa,Iván Sosa,2001-11-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,17.0,13.0,1183.0,,0.0,,,,,,5.0,0.0
+800096,I. Navarro,Iván Navarro,1998-10-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,9.0,6.0,513.0,,1.0,,,,,,3.0,0.0
+800097,V. Tello,Valentín Tello,2002-12-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,11.0,5.0,480.0,,0.0,,,,,,1.0,0.0
+800098,B. Ibarra,Benicio Ibarra,2003-10-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,13.0,11.0,966.0,,1.0,,,,,,2.0,0.0
+800099,C. Paz,Ciro Paz,2000-07-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,10.0,3.0,407.0,,1.0,,,,,,1.0,0.0
+800100,M. Navarro,Mateo Navarro,1989-08-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,12.0,7.0,638.0,,1.0,,,,,,0.0,0.0
+800101,T. Danza,Tobías Danza,1988-01-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,15.0,9.0,915.0,,1.0,,,,,,3.0,0.0
+800102,J. Ledesma,Joaquín Ledesma,1986-08-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Attacker,14.0,10.0,930.0,,1.0,,,,,,0.0,0.0
+800103,G. Ledesma,Gael Ledesma,1991-07-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Attacker,15.0,13.0,1113.0,,3.0,,,,,,1.0,0.0
+800104,R. Funes,Ramiro Funes,1989-11-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Attacker,19.0,16.0,1456.0,,5.0,,,,,,1.0,0.0
+800105,I. Villafañe,Iván Villafañe,1997-11-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Attacker,20.0,16.0,1404.0,,6.0,,,,,,1.0,0.0
+800106,B. Gaitán,Bruno Gaitán,2004-11-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,12.0,11.0,1006.0,,0.0,,,,,,0.0,0.0
+800107,G. Cabral,Gael Cabral,1993-06-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,12.0,11.0,1006.0,,0.0,,,,,,0.0,0.0
+800108,T. Villafañe,Thiago Villafañe,1988-03-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,15.0,11.0,1031.0,,1.0,,,,,,2.0,0.0
+800109,V. Funes,Valentín Funes,1989-01-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,12.0,8.0,743.0,,0.0,,,,,,1.0,1.0
+800110,M. Zárate,Mateo Zárate,1994-03-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,16.0,11.0,1008.0,,0.0,,,,,,3.0,0.0
+800111,J. Gaitán,Joaquín Gaitán,1990-12-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,11.0,10.0,873.0,,0.0,,,,,,2.0,0.0
+800112,N. Navarro,Nahuel Navarro,1988-01-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,17.0,16.0,1316.0,,0.0,,,,,,3.0,0.0
+800113,F. Ojeda,Fausto Ojeda,1987-08-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,17.0,16.0,1403.0,,1.0,,,,,,4.0,0.0
+800114,R. Danza,Ramiro Danza,1991-07-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,19.0,16.0,1353.0,,0.0,,,,,,2.0,0.0
+800115,S. Ojeda,Santino Ojeda,1998-04-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,9.0,1.0,254.0,,0.0,,,,,,1.0,0.0
+800116,I. Villafañe,Iván Villafañe,1986-05-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,12.0,8.0,742.0,,0.0,,,,,,2.0,0.0
+800117,E. Gaitán,Elías Gaitán,1998-01-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,15.0,13.0,1174.0,,0.0,,,,,,3.0,0.0
+800118,S. Tello,Santino Tello,1990-02-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,20.0,19.0,1552.0,,4.0,,,,,,3.0,0.0
+800119,I. Quinteros,Iván Quinteros,1993-01-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,11.0,6.0,622.0,,1.0,,,,,,3.0,0.0
+800120,T. Villafañe,Tobías Villafañe,1996-05-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,8.0,1.0,207.0,,1.0,,,,,,0.0,0.0
+800121,L. Arrieta,Lautaro Arrieta,2001-08-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,20.0,18.0,1599.0,,1.0,,,,,,3.0,0.0
+800122,V. Urquiza,Valentín Urquiza,1991-07-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,16.0,15.0,1263.0,,4.0,,,,,,0.0,0.0
+800123,S. Bazán,Santino Bazán,1989-11-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,14.0,10.0,986.0,,4.0,,,,,,1.0,0.0
+800124,O. Quinteros,Octavio Quinteros,1987-01-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,17.0,14.0,1252.0,,7.0,,,,,,2.0,0.0
+800125,J. Cabral,Joaquín Cabral,2003-10-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,15.0,11.0,973.0,,2.0,,,,,,1.0,0.0
+800126,G. Paz,Gael Paz,1993-06-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,20.0,16.0,1417.0,,1.0,,,,,,1.0,0.0
+800127,N. Ledesma,Nahuel Ledesma,1987-06-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,16.0,14.0,1315.0,,0.0,,,,,,0.0,1.0
+800128,F. Urquiza,Fausto Urquiza,1989-10-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,13.0,8.0,814.0,,0.0,,,,,,1.0,0.0
+800129,T. Ojeda,Thiago Ojeda,1992-12-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,21.0,21.0,1768.0,,4.0,,,,,,3.0,1.0
+800130,B. Urquiza,Bruno Urquiza,1989-04-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,17.0,13.0,1186.0,,0.0,,,,,,1.0,0.0
+800131,L. Cabral,Lautaro Cabral,2004-09-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,15.0,15.0,1253.0,,2.0,,,,,,1.0,0.0
+800132,E. Urquiza,Elías Urquiza,1987-06-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,21.0,19.0,1574.0,,3.0,,,,,,5.0,0.0
+800133,V. Villafañe,Valentín Villafañe,1993-03-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,15.0,12.0,1085.0,,2.0,,,,,,1.0,0.0
+800134,C. Herrera,Ciro Herrera,1993-08-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,10.0,3.0,388.0,,0.0,,,,,,4.0,1.0
+800135,D. Ibarra,Dante Ibarra,1994-09-23,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,13.0,10.0,900.0,,1.0,,,,,,2.0,1.0
+800136,D. Paz,Dante Paz,2002-10-24,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,12.0,8.0,784.0,,1.0,,,,,,3.0,0.0
+800137,D. Tello,Dante Tello,2002-04-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,14.0,10.0,946.0,,1.0,,,,,,4.0,0.0
+800138,V. Bazán,Valentín Bazán,1990-02-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,18.0,12.0,1127.0,,2.0,,,,,,3.0,1.0
+800139,T. Ledesma,Thiago Ledesma,1986-12-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,14.0,11.0,1019.0,,0.0,,,,,,1.0,0.0
+800140,A. Funes,Agustín Funes,1995-01-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,9.0,3.0,301.0,,1.0,,,,,,3.0,0.0
+800141,A. Ojeda,Agustín Ojeda,1989-10-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,14.0,14.0,1213.0,,1.0,,,,,,2.0,0.0
+800142,R. Zárate,Ramiro Zárate,2001-08-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,12.0,10.0,891.0,,2.0,,,,,,2.0,0.0
+800143,E. Herrera,Elías Herrera,1992-02-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,15.0,12.0,1138.0,,2.0,,,,,,3.0,0.0
+800144,L. Roldán,Lisandro Roldán,1991-12-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,18.0,15.0,1301.0,,2.0,,,,,,1.0,0.0
+800145,G. Bazán,Gael Bazán,1992-05-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,16.0,15.0,1308.0,,2.0,,,,,,0.0,0.0
+800146,C. Navarro,Ciro Navarro,1994-03-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,16.0,15.0,1308.0,,2.0,,,,,,1.0,0.0
+800147,G. Ledesma,Gael Ledesma,1991-03-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,13.0,11.0,994.0,,0.0,,,,,,1.0,0.0
+800148,M. Roldán,Mateo Roldán,2004-04-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Goalkeeper,12.0,5.0,602.0,,0.0,,,,,,0.0,0.0
+800149,B. Navarro,Benicio Navarro,1994-09-23,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Goalkeeper,19.0,17.0,1553.0,,0.0,,,,,,0.0,0.0
+800150,B. Paz,Benicio Paz,2003-04-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Defender,12.0,7.0,673.0,,0.0,,,,,,3.0,0.0
+800151,B. Paz,Benicio Paz,1993-12-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,20.0,20.0,1635.0,,0.0,,,,,,6.0,0.0
+800152,F. Paz,Fausto Paz,2003-05-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,18.0,14.0,1216.0,,0.0,,,,,,2.0,0.0
+800153,T. Danza,Tobías Danza,1988-10-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,12.0,9.0,769.0,,0.0,,,,,,1.0,0.0
+800154,D. Funes,Dante Funes,1996-01-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,11.0,9.0,743.0,,0.0,,,,,,0.0,0.0
+800155,G. Ojeda,Gael Ojeda,1992-11-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,13.0,9.0,868.0,,0.0,,,,,,0.0,0.0
+800156,T. Juárez,Tobías Juárez,1987-02-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Defender,17.0,15.0,1272.0,,0.0,,,,,,3.0,0.0
+800157,D. Echenique,Dante Echenique,2004-07-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,12.0,5.0,520.0,,1.0,,,,,,1.0,1.0
+800158,L. Arrieta,Lisandro Arrieta,2002-01-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,17.0,14.0,1275.0,,0.0,,,,,,1.0,1.0
+800159,T. Tello,Thiago Tello,2003-11-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,11.0,10.0,898.0,,1.0,,,,,,1.0,0.0
+800160,N. Herrera,Nahuel Herrera,1990-06-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,15.0,7.0,710.0,,0.0,,,,,,3.0,0.0
+800161,E. Urquiza,Elías Urquiza,1997-03-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,16.0,11.0,1040.0,,2.0,,,,,,2.0,0.0
+800162,S. Tello,Santino Tello,1993-01-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,18.0,16.0,1413.0,,3.0,,,,,,4.0,0.0
+800163,L. Paz,Lisandro Paz,1990-12-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,15.0,9.0,908.0,,3.0,,,,,,4.0,0.0
+800164,S. Ibarra,Santino Ibarra,2004-07-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,11.0,11.0,947.0,,1.0,,,,,,0.0,0.0
+800165,O. Gaitán,Octavio Gaitán,1991-07-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,9.0,3.0,389.0,,1.0,,,,,,1.0,1.0
+800166,B. Zárate,Bruno Zárate,1989-04-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,18.0,15.0,1244.0,,3.0,,,,,,2.0,0.0
+800167,M. Arrieta,Mateo Arrieta,1989-05-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,18.0,16.0,1422.0,,2.0,,,,,,0.0,0.0
+800168,N. Urquiza,Nahuel Urquiza,1988-03-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,21.0,21.0,1711.0,,16.0,,,,,,1.0,0.0
+800169,L. Ibarra,Lautaro Ibarra,2003-08-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,11.0,10.0,913.0,,0.0,,,,,,0.0,0.0
+800170,T. Bazán,Thiago Bazán,1989-10-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,12.0,6.0,658.0,,0.0,,,,,,0.0,0.0
+800171,E. Sosa,Elías Sosa,1991-12-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,16.0,12.0,1062.0,,0.0,,,,,,2.0,0.0
+800172,B. Sosa,Bruno Sosa,1996-07-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,18.0,15.0,1327.0,,0.0,,,,,,2.0,0.0
+800173,V. Ibarra,Valentín Ibarra,1989-07-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,20.0,19.0,1634.0,,1.0,,,,,,3.0,1.0
+800174,B. Arrieta,Benicio Arrieta,1990-03-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,11.0,6.0,613.0,,0.0,,,,,,2.0,0.0
+800175,D. Urquiza,Dante Urquiza,1997-10-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,10.0,4.0,478.0,,0.0,,,,,,1.0,0.0
+800176,R. Sosa,Ramiro Sosa,2002-02-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,17.0,16.0,1320.0,,2.0,,,,,,4.0,0.0
+800177,S. Sosa,Santino Sosa,1999-01-06,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Defender,20.0,16.0,1322.0,,0.0,,,,,,4.0,0.0
+800178,S. Paz,Santino Paz,2001-04-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,15.0,12.0,1041.0,,0.0,,,,,,2.0,0.0
+800179,O. Roldán,Octavio Roldán,1989-04-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,17.0,15.0,1338.0,,2.0,,,,,,2.0,0.0
+800180,T. Bazán,Tobías Bazán,2004-08-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,8.0,4.0,443.0,,0.0,,,,,,1.0,0.0
+800181,C. Navarro,Ciro Navarro,1987-08-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,9.0,3.0,392.0,,0.0,,,,,,2.0,0.0
+800182,T. Juárez,Thiago Juárez,2003-01-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,6.0,1.0,220.0,,1.0,,,,,,1.0,0.0
+800183,N. Danza,Nahuel Danza,1986-10-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,17.0,17.0,1463.0,,6.0,,,,,,3.0,0.0
+800184,J. Gaitán,Joaquín Gaitán,1990-07-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,17.0,12.0,1129.0,,4.0,,,,,,1.0,0.0
+800185,B. Navarro,Bruno Navarro,1999-05-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,18.0,17.0,1393.0,,5.0,,,,,,0.0,0.0
+800186,T. Ledesma,Tobías Ledesma,1988-06-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,8.0,5.0,496.0,,1.0,,,,,,0.0,0.0
+800187,L. Maidana,Lautaro Maidana,1995-11-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,17.0,17.0,1459.0,,4.0,,,,,,1.0,0.0
+800188,E. Villafañe,Elías Villafañe,2003-01-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,18.0,14.0,1196.0,,1.0,,,,,,1.0,0.0
+800189,D. Urquiza,Dante Urquiza,1994-09-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,15.0,13.0,1152.0,,5.0,,,,,,2.0,0.0
+800190,M. Bazán,Mateo Bazán,1991-11-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,16.0,12.0,1174.0,,0.0,,,,,,0.0,0.0
+800191,O. Funes,Octavio Funes,1997-12-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,18.0,16.0,1486.0,,0.0,,,,,,0.0,1.0
+800192,F. Tello,Fausto Tello,2004-05-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,11.0,1062.0,,0.0,,,,,,0.0,0.0
+800193,D. Navarro,Dante Navarro,1991-01-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,14.0,12.0,1073.0,,0.0,,,,,,2.0,1.0
+800194,I. Paz,Iván Paz,1993-12-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,19.0,18.0,1485.0,,0.0,,,,,,3.0,0.0
+800195,I. Funes,Iván Funes,2000-10-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,9.0,3.0,402.0,,1.0,,,,,,1.0,0.0
+800196,N. Maidana,Nahuel Maidana,1996-06-24,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,14.0,1199.0,,1.0,,,,,,5.0,0.0
+800197,A. Juárez,Agustín Juárez,1993-12-02,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,13.0,1083.0,,0.0,,,,,,5.0,0.0
+800198,B. Ledesma,Bruno Ledesma,1997-08-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,20.0,14.0,1357.0,,1.0,,,,,,4.0,1.0
+800199,F. Roldán,Fausto Roldán,1989-10-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,13.0,5.0,637.0,,1.0,,,,,,1.0,0.0
+800200,M. Villafañe,Mateo Villafañe,1999-04-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,15.0,14.0,1176.0,,1.0,,,,,,2.0,1.0
+800201,L. Arrieta,Lisandro Arrieta,2001-06-20,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,16.0,16.0,1383.0,,1.0,,,,,,2.0,0.0
+800202,F. Danza,Fausto Danza,1990-09-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,12.0,7.0,608.0,,1.0,,,,,,2.0,0.0
+800203,T. Maidana,Thiago Maidana,1998-01-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,13.0,8.0,748.0,,1.0,,,,,,2.0,0.0
+800204,T. Cabral,Thiago Cabral,1986-06-01,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,11.0,9.0,792.0,,1.0,,,,,,1.0,0.0
+800205,C. Maidana,Ciro Maidana,1986-08-23,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,14.0,7.0,733.0,,1.0,,,,,,1.0,0.0
+800206,S. Juárez,Santino Juárez,1987-07-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,21.0,20.0,1717.0,,7.0,,,,,,0.0,1.0
+800207,C. Villafañe,Ciro Villafañe,1988-10-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,10.0,3.0,374.0,,0.0,,,,,,4.0,0.0
+800208,V. Funes,Valentín Funes,2004-01-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,20.0,20.0,1686.0,,7.0,,,,,,1.0,0.0
+800209,F. Maidana,Fausto Maidana,1987-08-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,17.0,14.0,1160.0,,3.0,,,,,,1.0,0.0
+800210,O. Quinteros,Octavio Quinteros,1986-09-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,18.0,18.0,1450.0,,5.0,,,,,,3.0,0.0
+800211,B. Gaitán,Bruno Gaitán,1993-12-19,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,8.0,4.0,460.0,,0.0,,,,,,0.0,2.0
+800212,F. Danza,Fausto Danza,2001-04-21,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,19.0,18.0,1632.0,,0.0,,,,,,1.0,0.0
+800213,C. Bazán,Ciro Bazán,1998-07-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,17.0,15.0,1341.0,,0.0,,,,,,4.0,1.0
+800214,V. Zárate,Valentín Zárate,1988-06-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,13.0,11.0,918.0,,0.0,,,,,,4.0,0.0
+800215,T. Quinteros,Thiago Quinteros,2000-11-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,19.0,16.0,1370.0,,0.0,,,,,,1.0,1.0
+800216,E. Ojeda,Elías Ojeda,1987-10-22,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,16.0,7.0,827.0,,0.0,,,,,,2.0,1.0
+800217,L. Tello,Lautaro Tello,1992-10-04,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,17.0,14.0,1190.0,,0.0,,,,,,1.0,0.0
+800218,L. Danza,Lisandro Danza,2003-09-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,16.0,15.0,1326.0,,0.0,,,,,,3.0,0.0
+800219,N. Villafañe,Nahuel Villafañe,1987-03-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,16.0,13.0,1206.0,,1.0,,,,,,0.0,0.0
+800220,B. Maidana,Benicio Maidana,1986-02-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,17.0,13.0,1223.0,,3.0,,,,,,1.0,1.0
+800221,E. Roldán,Elías Roldán,1997-06-06,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,11.0,6.0,622.0,,0.0,,,,,,2.0,1.0
+800222,F. Juárez,Fausto Juárez,1996-12-16,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,2.0,0.0,51.0,,0.0,,,,,,1.0,0.0
+800223,J. Roldán,Joaquín Roldán,1996-08-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,19.0,18.0,1464.0,,1.0,,,,,,2.0,0.0
+800224,S. Ibarra,Santino Ibarra,2002-11-09,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,14.0,14.0,1204.0,,1.0,,,,,,3.0,0.0
+800225,L. Sosa,Lautaro Sosa,2003-12-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,13.0,8.0,826.0,,0.0,,,,,,1.0,0.0
+800226,A. Herrera,Agustín Herrera,1995-08-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,12.0,10.0,800.0,,0.0,,,,,,1.0,0.0
+800227,G. Ledesma,Gael Ledesma,2000-12-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,13.0,7.0,698.0,,0.0,,,,,,1.0,0.0
+800228,S. Bazán,Santino Bazán,1993-04-07,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,13.0,9.0,843.0,,0.0,,,,,,1.0,0.0
+800229,L. Gaitán,Lisandro Gaitán,1987-09-14,,Argentina,Argentina,,2022,129.0,Primera Nacional,90004,Unión del Valle,Attacker,13.0,11.0,965.0,,1.0,,,,,,0.0,0.0
+800230,T. Tello,Tobías Tello,1993-09-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,21.0,21.0,1704.0,,7.0,,,,,,1.0,0.0
+800231,V. Roldán,Valentín Roldán,2003-11-26,,Argentina,Argentina,,2022,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,21.0,20.0,1759.0,,3.0,,,,,,2.0,0.0
+800232,T. Ibarra,Thiago Ibarra,1991-03-28,,Argentina,Argentina,,2022,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,14.0,9.0,944.0,,0.0,,,,,,0.0,0.0
+800233,G. Gaitán,Gael Gaitán,1993-02-23,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,16.0,14.0,1310.0,,0.0,,,,,,1.0,0.0
+800234,T. Ojeda,Tobías Ojeda,2001-11-27,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,15.0,11.0,998.0,,0.0,,,,,,6.0,0.0
+800235,F. Funes,Fausto Funes,1998-03-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,14.0,9.0,860.0,,0.0,,,,,,3.0,0.0
+800236,T. Gaitán,Tobías Gaitán,1986-07-10,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,20.0,17.0,1530.0,,0.0,,,,,,5.0,0.0
+800237,N. Paz,Nahuel Paz,1998-04-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,18.0,16.0,1433.0,,1.0,,,,,,2.0,0.0
+800238,T. Herrera,Thiago Herrera,1994-10-06,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,13.0,13.0,1008.0,,0.0,,,,,,1.0,0.0
+800239,I. Bazán,Iván Bazán,2001-11-05,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,12.0,10.0,825.0,,0.0,,,,,,3.0,0.0
+800240,A. Zárate,Agustín Zárate,1998-10-17,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,16.0,12.0,1092.0,,1.0,,,,,,7.0,0.0
+800241,T. Ledesma,Tobías Ledesma,2000-03-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,12.0,8.0,746.0,,0.0,,,,,,2.0,0.0
+800242,R. Danza,Ramiro Danza,2002-06-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,18.0,14.0,1263.0,,2.0,,,,,,1.0,0.0
+800243,O. Tello,Octavio Tello,1999-08-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,13.0,10.0,933.0,,2.0,,,,,,7.0,1.0
+800244,T. Herrera,Thiago Herrera,1994-12-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,15.0,10.0,916.0,,1.0,,,,,,0.0,0.0
+800245,S. Navarro,Santino Navarro,1988-09-12,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,13.0,9.0,868.0,,1.0,,,,,,3.0,0.0
+800246,G. Roldán,Gael Roldán,1993-12-18,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,12.0,12.0,1000.0,,0.0,,,,,,2.0,0.0
+800247,G. Cabral,Gael Cabral,1991-09-11,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,9.0,3.0,323.0,,0.0,,,,,,3.0,0.0
+800248,C. Paz,Ciro Paz,2000-10-03,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,12.0,5.0,616.0,,3.0,,,,,,3.0,0.0
+800249,B. Navarro,Benicio Navarro,2001-08-13,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,16.0,15.0,1296.0,,5.0,,,,,,4.0,0.0
+800250,O. Roldán,Octavio Roldán,1987-11-15,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,11.0,11.0,968.0,,0.0,,,,,,2.0,0.0
+800251,A. Arrieta,Agustín Arrieta,1996-03-08,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,17.0,16.0,1331.0,,2.0,,,,,,1.0,1.0
+800252,L. Danza,Lautaro Danza,1994-09-25,,Argentina,Argentina,,2022,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,22.0,19.0,1608.0,,5.0,,,,,,0.0,0.0
+800001,L. Danza,Lisandro Danza,1992-06-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,13.0,10.0,961.0,,0.0,,,,,,0.0,1.0
+800002,I. Paz,Iván Paz,1992-09-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,11.0,7.0,714.0,,0.0,,,,,,0.0,0.0
+800003,S. Danza,Santino Danza,1987-04-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,12.0,1096.0,,0.0,,,,,,4.0,0.0
+800004,T. Roldán,Thiago Roldán,2003-08-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,16.0,14.0,1230.0,,0.0,,,,,,3.0,0.0
+800005,C. Maidana,Ciro Maidana,1998-06-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,11.0,1016.0,,0.0,,,,,,2.0,0.0
+800006,G. Danza,Gael Danza,1991-11-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,13.0,10.0,939.0,,0.0,,,,,,3.0,0.0
+800007,B. Juárez,Bruno Juárez,2001-01-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,12.0,1068.0,,0.0,,,,,,5.0,0.0
+800008,J. Zárate,Joaquín Zárate,1992-06-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,15.0,12.0,1039.0,,0.0,,,,,,1.0,0.0
+800009,G. Juárez,Gael Juárez,2004-03-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Defender,18.0,17.0,1400.0,,0.0,,,,,,1.0,0.0
+800010,L. Zárate,Lisandro Zárate,2001-03-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,16.0,14.0,1157.0,,5.0,,,,,,3.0,0.0
+800011,L. Villafañe,Lautaro Villafañe,1997-06-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,7.0,1.0,215.0,,0.0,,,,,,1.0,0.0
+800012,B. Arrieta,Benicio Arrieta,1992-05-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,13.0,8.0,740.0,,2.0,,,,,,3.0,0.0
+800013,B. Funes,Bruno Funes,1994-03-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,12.0,5.0,588.0,,2.0,,,,,,1.0,0.0
+800014,L. Ledesma,Lautaro Ledesma,1997-02-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,14.0,13.0,1094.0,,0.0,,,,,,2.0,0.0
+800015,T. Navarro,Thiago Navarro,1986-05-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,22.0,20.0,1707.0,,3.0,,,,,,4.0,0.0
+800016,J. Roldán,Joaquín Roldán,1995-01-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,13.0,10.0,885.0,,0.0,,,,,,2.0,0.0
+800017,T. Navarro,Tobías Navarro,2001-01-02,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,11.0,9.0,817.0,,1.0,,,,,,0.0,0.0
+800018,T. Urquiza,Tobías Urquiza,1995-09-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,20.0,17.0,1521.0,,4.0,,,,,,3.0,0.0
+800019,G. Cabral,Gael Cabral,1994-12-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,14.0,11.0,1082.0,,0.0,,,,,,1.0,0.0
+800020,B. Funes,Bruno Funes,1992-09-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,13.0,7.0,684.0,,1.0,,,,,,1.0,0.0
+800021,I. Navarro,Iván Navarro,1989-10-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,13.0,10.0,941.0,,0.0,,,,,,2.0,0.0
+800022,T. Villafañe,Thiago Villafañe,2002-04-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,8.0,2.0,305.0,,0.0,,,,,,0.0,0.0
+800023,C. Villafañe,Ciro Villafañe,1986-04-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,13.0,8.0,840.0,,0.0,,,,,,0.0,0.0
+800024,F. Cabral,Fausto Cabral,1998-02-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,13.0,13.0,949.0,,0.0,,,,,,2.0,0.0
+800025,I. Arrieta,Iván Arrieta,2003-06-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,20.0,19.0,1647.0,,1.0,,,,,,3.0,1.0
+800026,O. Ledesma,Octavio Ledesma,1996-04-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,19.0,15.0,1305.0,,0.0,,,,,,0.0,0.0
+800027,D. Echenique,Dante Echenique,1990-10-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,12.0,8.0,780.0,,0.0,,,,,,4.0,0.0
+800028,O. Bazán,Octavio Bazán,1998-10-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,16.0,15.0,1340.0,,1.0,,,,,,2.0,0.0
+800029,T. Funes,Thiago Funes,1999-10-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,14.0,9.0,895.0,,0.0,,,,,,3.0,0.0
+800030,C. Sosa,Ciro Sosa,1997-02-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Defender,12.0,9.0,818.0,,0.0,,,,,,1.0,0.0
+800031,G. Bazán,Gael Bazán,1997-11-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,15.0,5.0,638.0,,1.0,,,,,,4.0,0.0
+800032,O. Villafañe,Octavio Villafañe,1992-08-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,9.0,8.0,702.0,,1.0,,,,,,1.0,0.0
+800033,N. Paz,Nahuel Paz,1994-04-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,14.0,9.0,822.0,,1.0,,,,,,2.0,0.0
+800034,A. Juárez,Agustín Juárez,1987-06-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,9.0,7.0,626.0,,1.0,,,,,,1.0,0.0
+800035,B. Maidana,Benicio Maidana,2004-11-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,10.0,8.0,686.0,,0.0,,,,,,1.0,1.0
+800036,I. Sosa,Iván Sosa,1992-01-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,12.0,12.0,977.0,,2.0,,,,,,2.0,0.0
+800037,L. Paz,Lautaro Paz,1990-06-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,20.0,17.0,1458.0,,2.0,,,,,,5.0,1.0
+800038,N. Echenique,Nahuel Echenique,2004-07-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,21.0,18.0,1567.0,,3.0,,,,,,2.0,0.0
+800039,L. Urquiza,Lautaro Urquiza,1994-08-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,21.0,21.0,1747.0,,8.0,,,,,,5.0,0.0
+800040,S. Villafañe,Santino Villafañe,2002-09-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,12.0,8.0,726.0,,0.0,,,,,,1.0,0.0
+800041,O. Ojeda,Octavio Ojeda,1988-02-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,10.0,3.0,404.0,,0.0,,,,,,0.0,1.0
+800042,I. Ibarra,Iván Ibarra,2004-01-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,17.0,12.0,1016.0,,1.0,,,,,,1.0,0.0
+800043,R. Ibarra,Ramiro Ibarra,2000-04-02,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,10.0,4.0,523.0,,0.0,,,,,,0.0,0.0
+800044,B. Herrera,Benicio Herrera,1992-04-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,10.0,8.0,767.0,,0.0,,,,,,0.0,0.0
+800045,R. Paz,Ramiro Paz,1990-10-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,17.0,11.0,1042.0,,0.0,,,,,,3.0,2.0
+800046,J. Cabral,Joaquín Cabral,1989-11-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,12.0,11.0,964.0,,0.0,,,,,,3.0,0.0
+800047,F. Juárez,Fausto Juárez,1995-10-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,15.0,8.0,850.0,,0.0,,,,,,4.0,0.0
+800048,I. Arrieta,Iván Arrieta,1986-07-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,16.0,15.0,1294.0,,2.0,,,,,,4.0,0.0
+800049,N. Cabral,Nahuel Cabral,1992-03-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,13.0,13.0,1051.0,,1.0,,,,,,4.0,0.0
+800050,G. Juárez,Gael Juárez,1996-01-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,17.0,16.0,1364.0,,0.0,,,,,,4.0,0.0
+800051,N. Bazán,Nahuel Bazán,1991-03-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,17.0,16.0,1282.0,,0.0,,,,,,6.0,1.0
+800052,V. Villafañe,Valentín Villafañe,1991-03-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,14.0,13.0,1156.0,,0.0,,,,,,2.0,0.0
+800053,E. Tello,Elías Tello,1999-04-23,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,15.0,12.0,1145.0,,1.0,,,,,,1.0,1.0
+800054,O. Ledesma,Octavio Ledesma,2000-03-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,11.0,8.0,738.0,,0.0,,,,,,2.0,1.0
+800055,J. Herrera,Joaquín Herrera,2004-07-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,15.0,10.0,943.0,,0.0,,,,,,1.0,0.0
+800056,L. Roldán,Lautaro Roldán,1996-01-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,10.0,7.0,662.0,,0.0,,,,,,1.0,0.0
+800057,J. Urquiza,Joaquín Urquiza,2002-04-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,12.0,10.0,861.0,,0.0,,,,,,3.0,0.0
+800058,I. Tello,Iván Tello,2000-01-06,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,12.0,6.0,624.0,,1.0,,,,,,1.0,0.0
+800059,L. Roldán,Lisandro Roldán,1998-10-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,17.0,14.0,1216.0,,4.0,,,,,,3.0,0.0
+800060,B. Ibarra,Bruno Ibarra,1990-03-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,18.0,15.0,1308.0,,4.0,,,,,,1.0,0.0
+800061,G. Echenique,Gael Echenique,1990-04-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,14.0,11.0,966.0,,0.0,,,,,,2.0,0.0
+800062,J. Quinteros,Joaquín Quinteros,1986-05-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,17.0,10.0,888.0,,2.0,,,,,,2.0,0.0
+800063,I. Villafañe,Iván Villafañe,2000-03-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,19.0,16.0,1465.0,,5.0,,,,,,1.0,0.0
+800064,J. Ojeda,Joaquín Ojeda,1995-12-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,12.0,4.0,520.0,,0.0,,,,,,2.0,0.0
+800066,T. Danza,Thiago Danza,1996-08-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,16.0,15.0,1253.0,,1.0,,,,,,2.0,1.0
+800067,A. Echenique,Agustín Echenique,1996-07-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,15.0,11.0,1062.0,,0.0,,,,,,1.0,0.0
+800068,L. Maidana,Lautaro Maidana,1993-09-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,13.0,11.0,961.0,,0.0,,,,,,1.0,0.0
+800069,S. Ibarra,Santino Ibarra,1997-10-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,15.0,13.0,1147.0,,0.0,,,,,,2.0,0.0
+800070,B. Tello,Benicio Tello,2004-07-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,16.0,9.0,908.0,,0.0,,,,,,7.0,0.0
+800071,I. Arrieta,Iván Arrieta,1992-01-24,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,20.0,20.0,1659.0,,1.0,,,,,,4.0,0.0
+800072,C. Funes,Ciro Funes,1990-01-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Defender,12.0,9.0,753.0,,0.0,,,,,,2.0,0.0
+800073,G. Cabral,Gael Cabral,1990-08-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,13.0,8.0,802.0,,0.0,,,,,,2.0,0.0
+800074,S. Arrieta,Santino Arrieta,1992-06-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,14.0,12.0,1070.0,,0.0,,,,,,3.0,0.0
+800075,J. Navarro,Joaquín Navarro,2002-07-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,15.0,12.0,1084.0,,1.0,,,,,,2.0,0.0
+800076,J. Juárez,Joaquín Juárez,2000-10-06,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,13.0,10.0,903.0,,1.0,,,,,,2.0,0.0
+800077,T. Maidana,Tobías Maidana,2002-11-02,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,10.0,3.0,422.0,,3.0,,,,,,2.0,0.0
+800078,M. Cabral,Mateo Cabral,1986-07-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,14.0,11.0,966.0,,2.0,,,,,,2.0,0.0
+800079,T. Roldán,Tobías Roldán,1996-08-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,17.0,13.0,1074.0,,1.0,,,,,,4.0,0.0
+800080,A. Ojeda,Agustín Ojeda,1988-12-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Attacker,9.0,8.0,750.0,,0.0,,,,,,1.0,0.0
+800081,J. Roldán,Joaquín Roldán,1994-02-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Attacker,15.0,13.0,1079.0,,2.0,,,,,,3.0,0.0
+800082,R. Danza,Ramiro Danza,2002-10-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Attacker,20.0,18.0,1523.0,,1.0,,,,,,2.0,0.0
+800083,F. Zárate,Fausto Zárate,1999-10-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Attacker,18.0,14.0,1331.0,,4.0,,,,,,3.0,0.0
+800084,J. Ledesma,Joaquín Ledesma,1992-03-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Attacker,17.0,13.0,1225.0,,2.0,,,,,,3.0,0.0
+800085,C. Roldán,Ciro Roldán,1987-02-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,19.0,17.0,1592.0,,0.0,,,,,,1.0,0.0
+800086,C. Echenique,Ciro Echenique,1995-12-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,13.0,12.0,1108.0,,0.0,,,,,,0.0,0.0
+800087,L. Herrera,Lautaro Herrera,1999-07-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,13.0,7.0,742.0,,1.0,,,,,,0.0,0.0
+800088,D. Gaitán,Dante Gaitán,1992-07-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,11.0,8.0,699.0,,2.0,,,,,,2.0,0.0
+800089,B. Ledesma,Benicio Ledesma,1992-03-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,14.0,9.0,826.0,,0.0,,,,,,1.0,0.0
+800090,V. Zárate,Valentín Zárate,1995-08-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,18.0,14.0,1242.0,,2.0,,,,,,3.0,0.0
+800091,D. Echenique,Dante Echenique,2000-07-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,18.0,16.0,1365.0,,0.0,,,,,,1.0,0.0
+800092,B. Cabral,Bruno Cabral,1987-09-24,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,20.0,17.0,1475.0,,1.0,,,,,,6.0,1.0
+800093,F. Ibarra,Fausto Ibarra,1999-07-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Defender,18.0,17.0,1467.0,,2.0,,,,,,2.0,0.0
+800094,S. Ibarra,Santino Ibarra,1991-03-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,12.0,3.0,443.0,,0.0,,,,,,0.0,0.0
+800095,I. Sosa,Iván Sosa,2001-11-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,11.0,7.0,586.0,,1.0,,,,,,2.0,0.0
+800096,I. Navarro,Iván Navarro,1998-10-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,11.0,9.0,796.0,,0.0,,,,,,1.0,1.0
+800097,V. Tello,Valentín Tello,2002-12-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,13.0,9.0,851.0,,1.0,,,,,,2.0,0.0
+800098,B. Ibarra,Benicio Ibarra,2003-10-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,16.0,8.0,869.0,,1.0,,,,,,4.0,0.0
+800099,C. Paz,Ciro Paz,2000-07-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,13.0,6.0,656.0,,0.0,,,,,,2.0,0.0
+800100,M. Navarro,Mateo Navarro,1989-08-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,10.0,4.0,440.0,,1.0,,,,,,1.0,0.0
+800101,T. Danza,Tobías Danza,1988-01-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,11.0,8.0,757.0,,1.0,,,,,,0.0,0.0
+800102,J. Ledesma,Joaquín Ledesma,1986-08-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Attacker,19.0,18.0,1584.0,,4.0,,,,,,1.0,0.0
+800103,G. Ledesma,Gael Ledesma,1991-07-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Attacker,12.0,9.0,863.0,,2.0,,,,,,0.0,0.0
+800104,R. Funes,Ramiro Funes,1989-11-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Attacker,16.0,15.0,1278.0,,5.0,,,,,,0.0,0.0
+800105,I. Villafañe,Iván Villafañe,1997-11-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Attacker,19.0,17.0,1441.0,,0.0,,,,,,1.0,0.0
+800106,B. Gaitán,Bruno Gaitán,2004-11-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,14.0,14.0,1260.0,,0.0,,,,,,0.0,0.0
+800107,G. Cabral,Gael Cabral,1993-06-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,19.0,18.0,1641.0,,0.0,,,,,,1.0,0.0
+800108,T. Villafañe,Thiago Villafañe,1988-03-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,17.0,16.0,1398.0,,0.0,,,,,,2.0,0.0
+800109,V. Funes,Valentín Funes,1989-01-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,13.0,11.0,912.0,,0.0,,,,,,1.0,0.0
+800110,M. Zárate,Mateo Zárate,1994-03-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,15.0,11.0,992.0,,0.0,,,,,,0.0,0.0
+800111,J. Gaitán,Joaquín Gaitán,1990-12-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,9.0,6.0,535.0,,0.0,,,,,,1.0,0.0
+800112,N. Navarro,Nahuel Navarro,1988-01-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,18.0,12.0,1084.0,,0.0,,,,,,2.0,0.0
+800113,F. Ojeda,Fausto Ojeda,1987-08-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,16.0,13.0,1154.0,,0.0,,,,,,3.0,0.0
+800114,R. Danza,Ramiro Danza,1991-07-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,20.0,19.0,1677.0,,0.0,,,,,,5.0,0.0
+800115,S. Ojeda,Santino Ojeda,1998-04-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,10.0,2.0,333.0,,0.0,,,,,,2.0,0.0
+800116,I. Villafañe,Iván Villafañe,1986-05-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,6.0,2.0,277.0,,0.0,,,,,,0.0,0.0
+800117,E. Gaitán,Elías Gaitán,1998-01-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,16.0,15.0,1259.0,,4.0,,,,,,1.0,0.0
+800118,S. Tello,Santino Tello,1990-02-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,16.0,16.0,1429.0,,1.0,,,,,,1.0,0.0
+800119,I. Quinteros,Iván Quinteros,1993-01-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,10.0,7.0,652.0,,0.0,,,,,,2.0,0.0
+800120,T. Villafañe,Tobías Villafañe,1996-05-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,11.0,4.0,462.0,,0.0,,,,,,1.0,0.0
+800121,L. Arrieta,Lautaro Arrieta,2001-08-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,18.0,16.0,1423.0,,0.0,,,,,,2.0,0.0
+800122,V. Urquiza,Valentín Urquiza,1991-07-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,17.0,16.0,1344.0,,3.0,,,,,,2.0,0.0
+800123,S. Bazán,Santino Bazán,1989-11-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,18.0,10.0,1026.0,,1.0,,,,,,0.0,0.0
+800124,O. Quinteros,Octavio Quinteros,1987-01-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,18.0,18.0,1474.0,,7.0,,,,,,5.0,0.0
+800125,J. Cabral,Joaquín Cabral,2003-10-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,11.0,8.0,711.0,,3.0,,,,,,1.0,0.0
+800126,G. Paz,Gael Paz,1993-06-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,15.0,14.0,1220.0,,3.0,,,,,,3.0,1.0
+800127,N. Ledesma,Nahuel Ledesma,1987-06-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,18.0,11.0,1173.0,,0.0,,,,,,0.0,0.0
+800128,F. Urquiza,Fausto Urquiza,1989-10-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,13.0,11.0,1023.0,,0.0,,,,,,0.0,0.0
+800129,T. Ojeda,Thiago Ojeda,1992-12-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,21.0,21.0,1730.0,,4.0,,,,,,4.0,0.0
+800130,B. Urquiza,Bruno Urquiza,1989-04-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,15.0,15.0,1253.0,,0.0,,,,,,2.0,0.0
+800131,L. Cabral,Lautaro Cabral,2004-09-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,14.0,10.0,901.0,,1.0,,,,,,1.0,0.0
+800132,E. Urquiza,Elías Urquiza,1987-06-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,19.0,18.0,1472.0,,1.0,,,,,,2.0,0.0
+800133,V. Villafañe,Valentín Villafañe,1993-03-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,13.0,9.0,821.0,,0.0,,,,,,2.0,0.0
+800134,C. Herrera,Ciro Herrera,1993-08-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,6.0,4.0,371.0,,0.0,,,,,,1.0,0.0
+800135,D. Ibarra,Dante Ibarra,1994-09-23,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,15.0,11.0,1031.0,,2.0,,,,,,5.0,0.0
+800136,D. Paz,Dante Paz,2002-10-24,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,16.0,14.0,1186.0,,2.0,,,,,,3.0,0.0
+800137,D. Tello,Dante Tello,2002-04-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,10.0,4.0,423.0,,1.0,,,,,,1.0,0.0
+800138,V. Bazán,Valentín Bazán,1990-02-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,15.0,15.0,1233.0,,3.0,,,,,,0.0,1.0
+800139,T. Ledesma,Thiago Ledesma,1986-12-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,15.0,10.0,956.0,,2.0,,,,,,3.0,0.0
+800140,A. Funes,Agustín Funes,1995-01-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,11.0,7.0,706.0,,0.0,,,,,,3.0,0.0
+800141,A. Ojeda,Agustín Ojeda,1989-10-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,14.0,12.0,1078.0,,3.0,,,,,,1.0,0.0
+800142,R. Zárate,Ramiro Zárate,2001-08-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,15.0,13.0,1173.0,,1.0,,,,,,1.0,0.0
+800143,E. Herrera,Elías Herrera,1992-02-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,14.0,11.0,955.0,,0.0,,,,,,1.0,0.0
+800144,L. Roldán,Lisandro Roldán,1991-12-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,18.0,16.0,1472.0,,2.0,,,,,,1.0,1.0
+800145,G. Bazán,Gael Bazán,1992-05-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,20.0,15.0,1367.0,,7.0,,,,,,3.0,0.0
+800146,C. Navarro,Ciro Navarro,1994-03-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,19.0,16.0,1418.0,,1.0,,,,,,0.0,0.0
+800147,G. Ledesma,Gael Ledesma,1991-03-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,12.0,9.0,838.0,,0.0,,,,,,1.0,0.0
+800148,M. Roldán,Mateo Roldán,2004-04-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Goalkeeper,5.0,4.0,384.0,,0.0,,,,,,0.0,1.0
+800149,B. Navarro,Benicio Navarro,1994-09-23,,Argentina,Argentina,,2023,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,20.0,18.0,1665.0,,0.0,,,,,,0.0,0.0
+800150,B. Paz,Benicio Paz,2003-04-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Defender,14.0,9.0,863.0,,0.0,,,,,,2.0,0.0
+800151,B. Paz,Benicio Paz,1993-12-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,19.0,17.0,1447.0,,2.0,,,,,,4.0,1.0
+800152,F. Paz,Fausto Paz,2003-05-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,19.0,13.0,1228.0,,0.0,,,,,,5.0,0.0
+800153,T. Danza,Tobías Danza,1988-10-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,16.0,16.0,1348.0,,1.0,,,,,,2.0,0.0
+800154,D. Funes,Dante Funes,1996-01-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,13.0,9.0,860.0,,0.0,,,,,,2.0,0.0
+800155,G. Ojeda,Gael Ojeda,1992-11-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,14.0,9.0,866.0,,0.0,,,,,,2.0,0.0
+800156,T. Juárez,Tobías Juárez,1987-02-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Defender,17.0,13.0,1116.0,,1.0,,,,,,2.0,0.0
+800157,D. Echenique,Dante Echenique,2004-07-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,13.0,8.0,716.0,,0.0,,,,,,0.0,0.0
+800158,L. Arrieta,Lisandro Arrieta,2002-01-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,15.0,15.0,1241.0,,2.0,,,,,,2.0,0.0
+800159,T. Tello,Thiago Tello,2003-11-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,15.0,15.0,1198.0,,0.0,,,,,,1.0,0.0
+800160,N. Herrera,Nahuel Herrera,1990-06-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,16.0,8.0,863.0,,1.0,,,,,,2.0,0.0
+800161,E. Urquiza,Elías Urquiza,1997-03-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,12.0,10.0,814.0,,0.0,,,,,,2.0,0.0
+800162,S. Tello,Santino Tello,1993-01-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,18.0,15.0,1395.0,,0.0,,,,,,1.0,1.0
+800163,L. Paz,Lisandro Paz,1990-12-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,14.0,12.0,984.0,,0.0,,,,,,2.0,0.0
+800164,S. Ibarra,Santino Ibarra,2004-07-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,14.0,12.0,1042.0,,1.0,,,,,,0.0,0.0
+800165,O. Gaitán,Octavio Gaitán,1991-07-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,10.0,7.0,652.0,,1.0,,,,,,1.0,0.0
+800166,B. Zárate,Bruno Zárate,1989-04-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,18.0,15.0,1341.0,,2.0,,,,,,0.0,0.0
+800167,M. Arrieta,Mateo Arrieta,1989-05-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,13.0,12.0,1030.0,,1.0,,,,,,1.0,0.0
+800169,L. Ibarra,Lautaro Ibarra,2003-08-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,11.0,5.0,565.0,,0.0,,,,,,1.0,0.0
+800170,T. Bazán,Thiago Bazán,1989-10-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,14.0,12.0,1118.0,,0.0,,,,,,0.0,0.0
+800171,E. Sosa,Elías Sosa,1991-12-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,18.0,16.0,1446.0,,0.0,,,,,,3.0,1.0
+800172,B. Sosa,Bruno Sosa,1996-07-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,17.0,14.0,1204.0,,0.0,,,,,,1.0,1.0
+800173,V. Ibarra,Valentín Ibarra,1989-07-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,14.0,14.0,1235.0,,0.0,,,,,,1.0,0.0
+800174,B. Arrieta,Benicio Arrieta,1990-03-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,16.0,11.0,1017.0,,0.0,,,,,,5.0,0.0
+800175,D. Urquiza,Dante Urquiza,1997-10-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,7.0,3.0,302.0,,0.0,,,,,,2.0,0.0
+800176,R. Sosa,Ramiro Sosa,2002-02-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,19.0,18.0,1421.0,,4.0,,,,,,4.0,0.0
+800177,S. Sosa,Santino Sosa,1999-01-06,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Defender,16.0,12.0,1074.0,,1.0,,,,,,4.0,0.0
+800178,S. Paz,Santino Paz,2001-04-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,13.0,7.0,737.0,,1.0,,,,,,2.0,0.0
+800179,O. Roldán,Octavio Roldán,1989-04-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,19.0,14.0,1235.0,,3.0,,,,,,4.0,0.0
+800180,T. Bazán,Tobías Bazán,2004-08-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,9.0,3.0,415.0,,0.0,,,,,,1.0,0.0
+800181,C. Navarro,Ciro Navarro,1987-08-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,15.0,11.0,906.0,,2.0,,,,,,5.0,0.0
+800182,T. Juárez,Thiago Juárez,2003-01-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,9.0,3.0,358.0,,0.0,,,,,,3.0,0.0
+800183,N. Danza,Nahuel Danza,1986-10-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,20.0,17.0,1521.0,,5.0,,,,,,2.0,0.0
+800184,J. Gaitán,Joaquín Gaitán,1990-07-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,13.0,9.0,840.0,,1.0,,,,,,0.0,0.0
+800185,B. Navarro,Bruno Navarro,1999-05-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,17.0,15.0,1286.0,,2.0,,,,,,2.0,1.0
+800186,T. Ledesma,Tobías Ledesma,1988-06-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,14.0,11.0,983.0,,2.0,,,,,,2.0,0.0
+800187,L. Maidana,Lautaro Maidana,1995-11-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,16.0,10.0,946.0,,1.0,,,,,,2.0,0.0
+800188,E. Villafañe,Elías Villafañe,2003-01-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,16.0,13.0,1206.0,,4.0,,,,,,0.0,1.0
+800189,D. Urquiza,Dante Urquiza,1994-09-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,18.0,16.0,1384.0,,2.0,,,,,,4.0,0.0
+800190,M. Bazán,Mateo Bazán,1991-11-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,17.0,15.0,1396.0,,0.0,,,,,,1.0,0.0
+800191,O. Funes,Octavio Funes,1997-12-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,11.0,10.0,910.0,,0.0,,,,,,0.0,1.0
+800192,F. Tello,Fausto Tello,2004-05-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,13.0,1116.0,,0.0,,,,,,1.0,0.0
+800193,D. Navarro,Dante Navarro,1991-01-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,13.0,12.0,988.0,,1.0,,,,,,3.0,0.0
+800194,I. Paz,Iván Paz,1993-12-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,19.0,18.0,1537.0,,0.0,,,,,,3.0,1.0
+800195,I. Funes,Iván Funes,2000-10-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,8.0,4.0,439.0,,0.0,,,,,,1.0,1.0
+800196,N. Maidana,Nahuel Maidana,1996-06-24,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,12.0,1107.0,,0.0,,,,,,2.0,0.0
+800197,A. Juárez,Agustín Juárez,1993-12-02,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,13.0,9.0,850.0,,0.0,,,,,,4.0,0.0
+800198,B. Ledesma,Bruno Ledesma,1997-08-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,21.0,20.0,1712.0,,1.0,,,,,,2.0,0.0
+800199,F. Roldán,Fausto Roldán,1989-10-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,11.0,3.0,410.0,,1.0,,,,,,4.0,1.0
+800200,M. Villafañe,Mateo Villafañe,1999-04-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,12.0,11.0,956.0,,0.0,,,,,,2.0,0.0
+800201,L. Arrieta,Lisandro Arrieta,2001-06-20,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,19.0,15.0,1322.0,,3.0,,,,,,3.0,1.0
+800202,F. Danza,Fausto Danza,1990-09-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,9.0,4.0,449.0,,0.0,,,,,,1.0,0.0
+800203,T. Maidana,Thiago Maidana,1998-01-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,14.0,7.0,698.0,,1.0,,,,,,1.0,0.0
+800204,T. Cabral,Thiago Cabral,1986-06-01,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,13.0,12.0,1011.0,,3.0,,,,,,1.0,0.0
+800205,C. Maidana,Ciro Maidana,1986-08-23,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,16.0,14.0,1280.0,,1.0,,,,,,2.0,1.0
+800206,S. Juárez,Santino Juárez,1987-07-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,20.0,20.0,1684.0,,6.0,,,,,,0.0,1.0
+800207,C. Villafañe,Ciro Villafañe,1988-10-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,18.0,10.0,1002.0,,1.0,,,,,,0.0,0.0
+800208,V. Funes,Valentín Funes,2004-01-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,21.0,20.0,1712.0,,8.0,,,,,,3.0,0.0
+800209,F. Maidana,Fausto Maidana,1987-08-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,14.0,13.0,1100.0,,3.0,,,,,,1.0,1.0
+800210,O. Quinteros,Octavio Quinteros,1986-09-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,16.0,14.0,1176.0,,4.0,,,,,,2.0,1.0
+800211,B. Gaitán,Bruno Gaitán,1993-12-19,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,18.0,14.0,1360.0,,0.0,,,,,,0.0,0.0
+800212,F. Danza,Fausto Danza,2001-04-21,,Argentina,Argentina,,2023,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,20.0,20.0,1800.0,,0.0,,,,,,0.0,0.0
+800213,C. Bazán,Ciro Bazán,1998-07-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,19.0,17.0,1482.0,,0.0,,,,,,5.0,0.0
+800214,V. Zárate,Valentín Zárate,1988-06-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,17.0,13.0,1203.0,,0.0,,,,,,3.0,0.0
+800215,T. Quinteros,Thiago Quinteros,2000-11-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,15.0,13.0,1045.0,,1.0,,,,,,4.0,0.0
+800216,E. Ojeda,Elías Ojeda,1987-10-22,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,9.0,7.0,628.0,,0.0,,,,,,3.0,0.0
+800217,L. Tello,Lautaro Tello,1992-10-04,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,19.0,14.0,1322.0,,1.0,,,,,,6.0,0.0
+800218,L. Danza,Lisandro Danza,2003-09-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,17.0,12.0,1080.0,,1.0,,,,,,4.0,0.0
+800219,N. Villafañe,Nahuel Villafañe,1987-03-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,14.0,12.0,1043.0,,0.0,,,,,,5.0,0.0
+800220,B. Maidana,Benicio Maidana,1986-02-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,15.0,13.0,1138.0,,2.0,,,,,,4.0,0.0
+800221,E. Roldán,Elías Roldán,1997-06-06,,Argentina,Argentina,,2023,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,9.0,7.0,616.0,,0.0,,,,,,0.0,1.0
+800222,F. Juárez,Fausto Juárez,1996-12-16,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,7.0,3.0,360.0,,0.0,,,,,,0.0,0.0
+800223,J. Roldán,Joaquín Roldán,1996-08-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,19.0,13.0,1196.0,,1.0,,,,,,1.0,0.0
+800224,S. Ibarra,Santino Ibarra,2002-11-09,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,11.0,9.0,790.0,,1.0,,,,,,2.0,0.0
+800225,L. Sosa,Lautaro Sosa,2003-12-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,9.0,7.0,656.0,,2.0,,,,,,1.0,0.0
+800226,A. Herrera,Agustín Herrera,1995-08-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,11.0,6.0,586.0,,0.0,,,,,,1.0,0.0
+800227,G. Ledesma,Gael Ledesma,2000-12-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,18.0,16.0,1460.0,,1.0,,,,,,1.0,1.0
+800228,S. Bazán,Santino Bazán,1993-04-07,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,15.0,12.0,1062.0,,2.0,,,,,,4.0,0.0
+800229,L. Gaitán,Lisandro Gaitán,1987-09-14,,Argentina,Argentina,,2023,129.0,Primera Nacional,90004,Unión del Valle,Attacker,10.0,7.0,628.0,,1.0,,,,,,3.0,0.0
+800230,T. Tello,Tobías Tello,1993-09-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,20.0,20.0,1691.0,,5.0,,,,,,1.0,0.0
+800231,V. Roldán,Valentín Roldán,2003-11-26,,Argentina,Argentina,,2023,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,18.0,15.0,1252.0,,9.0,,,,,,1.0,0.0
+800232,T. Ibarra,Thiago Ibarra,1991-03-28,,Argentina,Argentina,,2023,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,13.0,10.0,972.0,,0.0,,,,,,0.0,0.0
+800233,G. Gaitán,Gael Gaitán,1993-02-23,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,17.0,12.0,1177.0,,0.0,,,,,,0.0,0.0
+800234,T. Ojeda,Tobías Ojeda,2001-11-27,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,16.0,13.0,1247.0,,1.0,,,,,,3.0,0.0
+800235,F. Funes,Fausto Funes,1998-03-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,11.0,7.0,687.0,,0.0,,,,,,3.0,0.0
+800236,T. Gaitán,Tobías Gaitán,1986-07-10,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,17.0,15.0,1347.0,,0.0,,,,,,5.0,0.0
+800237,N. Paz,Nahuel Paz,1998-04-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,16.0,12.0,1135.0,,1.0,,,,,,2.0,0.0
+800238,T. Herrera,Thiago Herrera,1994-10-06,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,18.0,16.0,1384.0,,0.0,,,,,,4.0,1.0
+800239,I. Bazán,Iván Bazán,2001-11-05,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,14.0,9.0,839.0,,1.0,,,,,,1.0,0.0
+800240,A. Zárate,Agustín Zárate,1998-10-17,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,18.0,16.0,1414.0,,1.0,,,,,,2.0,0.0
+800241,T. Ledesma,Tobías Ledesma,2000-03-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,11.0,3.0,434.0,,0.0,,,,,,1.0,1.0
+800242,R. Danza,Ramiro Danza,2002-06-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,17.0,15.0,1310.0,,4.0,,,,,,3.0,0.0
+800243,O. Tello,Octavio Tello,1999-08-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,9.0,6.0,566.0,,0.0,,,,,,2.0,0.0
+800244,T. Herrera,Thiago Herrera,1994-12-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,14.0,11.0,951.0,,1.0,,,,,,1.0,1.0
+800245,S. Navarro,Santino Navarro,1988-09-12,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,14.0,11.0,983.0,,1.0,,,,,,0.0,0.0
+800246,G. Roldán,Gael Roldán,1993-12-18,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,15.0,14.0,1125.0,,3.0,,,,,,2.0,0.0
+800247,G. Cabral,Gael Cabral,1991-09-11,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,9.0,6.0,534.0,,1.0,,,,,,3.0,0.0
+800248,C. Paz,Ciro Paz,2000-10-03,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,15.0,10.0,933.0,,4.0,,,,,,2.0,0.0
+800249,B. Navarro,Benicio Navarro,2001-08-13,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,16.0,16.0,1282.0,,2.0,,,,,,2.0,0.0
+800250,O. Roldán,Octavio Roldán,1987-11-15,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,15.0,9.0,914.0,,3.0,,,,,,1.0,0.0
+800251,A. Arrieta,Agustín Arrieta,1996-03-08,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,17.0,16.0,1279.0,,5.0,,,,,,1.0,0.0
+800252,L. Danza,Lautaro Danza,1994-09-25,,Argentina,Argentina,,2023,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,16.0,15.0,1278.0,,5.0,,,,,,0.0,0.0
+800001,L. Danza,Lisandro Danza,1992-06-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,16.0,11.0,1093.0,,0.0,,,,,,0.0,0.0
+800002,I. Paz,Iván Paz,1992-09-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,16.0,11.0,1067.0,,0.0,,,,,,1.0,0.0
+800003,S. Danza,Santino Danza,1987-04-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,17.0,14.0,1177.0,,0.0,,,,,,5.0,0.0
+800004,T. Roldán,Thiago Roldán,2003-08-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,16.0,13.0,1121.0,,0.0,,,,,,3.0,0.0
+800005,C. Maidana,Ciro Maidana,1998-06-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,11.0,8.0,728.0,,0.0,,,,,,2.0,0.0
+800006,G. Danza,Gael Danza,1991-11-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,11.0,6.0,586.0,,0.0,,,,,,0.0,0.0
+800007,B. Juárez,Bruno Juárez,2001-01-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,17.0,16.0,1306.0,,1.0,,,,,,3.0,0.0
+800008,J. Zárate,Joaquín Zárate,1992-06-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,14.0,9.0,875.0,,1.0,,,,,,1.0,0.0
+800009,G. Juárez,Gael Juárez,2004-03-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,18.0,18.0,1500.0,,0.0,,,,,,2.0,0.0
+800010,L. Zárate,Lisandro Zárate,2001-03-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,19.0,14.0,1225.0,,4.0,,,,,,3.0,1.0
+800011,L. Villafañe,Lautaro Villafañe,1997-06-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,5.0,3.0,304.0,,0.0,,,,,,0.0,0.0
+800012,B. Arrieta,Benicio Arrieta,1992-05-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,13.0,10.0,890.0,,2.0,,,,,,2.0,0.0
+800013,B. Funes,Bruno Funes,1994-03-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,6.0,3.0,299.0,,0.0,,,,,,1.0,1.0
+800014,L. Ledesma,Lautaro Ledesma,1997-02-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,14.0,11.0,997.0,,0.0,,,,,,2.0,0.0
+800015,T. Navarro,Thiago Navarro,1986-05-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,21.0,18.0,1592.0,,8.0,,,,,,4.0,0.0
+800016,J. Roldán,Joaquín Roldán,1995-01-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,12.0,12.0,1006.0,,0.0,,,,,,6.0,1.0
+800017,T. Navarro,Tobías Navarro,2001-01-02,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,17.0,10.0,1098.0,,0.0,,,,,,0.0,0.0
+800018,T. Urquiza,Tobías Urquiza,1995-09-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,19.0,17.0,1462.0,,6.0,,,,,,1.0,0.0
+800019,G. Cabral,Gael Cabral,1994-12-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,14.0,12.0,1030.0,,0.0,,,,,,0.0,0.0
+800020,B. Funes,Bruno Funes,1992-09-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,11.0,7.0,689.0,,0.0,,,,,,0.0,0.0
+800021,I. Navarro,Iván Navarro,1989-10-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,12.0,9.0,869.0,,0.0,,,,,,2.0,1.0
+800022,T. Villafañe,Thiago Villafañe,2002-04-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,16.0,12.0,1155.0,,0.0,,,,,,1.0,0.0
+800023,C. Villafañe,Ciro Villafañe,1986-04-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,14.0,12.0,1128.0,,0.0,,,,,,1.0,0.0
+800024,F. Cabral,Fausto Cabral,1998-02-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,12.0,12.0,1031.0,,0.0,,,,,,0.0,0.0
+800025,I. Arrieta,Iván Arrieta,2003-06-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,21.0,18.0,1547.0,,0.0,,,,,,5.0,0.0
+800026,O. Ledesma,Octavio Ledesma,1996-04-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,14.0,13.0,1134.0,,0.0,,,,,,3.0,0.0
+800027,D. Echenique,Dante Echenique,1990-10-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,13.0,8.0,784.0,,0.0,,,,,,4.0,0.0
+800028,O. Bazán,Octavio Bazán,1998-10-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,15.0,14.0,1182.0,,0.0,,,,,,2.0,0.0
+800029,T. Funes,Thiago Funes,1999-10-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,9.0,7.0,582.0,,0.0,,,,,,1.0,0.0
+800030,C. Sosa,Ciro Sosa,1997-02-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Defender,19.0,16.0,1418.0,,0.0,,,,,,4.0,0.0
+800031,G. Bazán,Gael Bazán,1997-11-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,12.0,6.0,656.0,,0.0,,,,,,3.0,0.0
+800032,O. Villafañe,Octavio Villafañe,1992-08-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,15.0,10.0,994.0,,0.0,,,,,,4.0,0.0
+800033,N. Paz,Nahuel Paz,1994-04-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,14.0,12.0,969.0,,2.0,,,,,,1.0,0.0
+800034,A. Juárez,Agustín Juárez,1987-06-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,13.0,8.0,834.0,,1.0,,,,,,0.0,0.0
+800035,B. Maidana,Benicio Maidana,2004-11-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,15.0,9.0,935.0,,0.0,,,,,,2.0,0.0
+800036,I. Sosa,Iván Sosa,1992-01-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,14.0,12.0,1011.0,,0.0,,,,,,5.0,1.0
+800037,L. Paz,Lautaro Paz,1990-06-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,14.0,9.0,850.0,,1.0,,,,,,4.0,0.0
+800038,N. Echenique,Nahuel Echenique,2004-07-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,17.0,14.0,1188.0,,3.0,,,,,,1.0,0.0
+800039,L. Urquiza,Lautaro Urquiza,1994-08-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,21.0,21.0,1664.0,,5.0,,,,,,3.0,0.0
+800040,S. Villafañe,Santino Villafañe,2002-09-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,15.0,8.0,881.0,,3.0,,,,,,2.0,1.0
+800041,O. Ojeda,Octavio Ojeda,1988-02-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,12.0,7.0,736.0,,0.0,,,,,,0.0,0.0
+800042,I. Ibarra,Iván Ibarra,2004-01-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,12.0,9.0,791.0,,2.0,,,,,,1.0,0.0
+800043,R. Ibarra,Ramiro Ibarra,2000-04-02,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Goalkeeper,11.0,10.0,911.0,,0.0,,,,,,1.0,0.0
+800044,B. Herrera,Benicio Herrera,1992-04-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,16.0,12.0,1161.0,,0.0,,,,,,1.0,0.0
+800045,R. Paz,Ramiro Paz,1990-10-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,14.0,11.0,1013.0,,0.0,,,,,,5.0,0.0
+800046,J. Cabral,Joaquín Cabral,1989-11-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,14.0,12.0,1029.0,,0.0,,,,,,3.0,0.0
+800047,F. Juárez,Fausto Juárez,1995-10-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,12.0,4.0,535.0,,0.0,,,,,,3.0,0.0
+800048,I. Arrieta,Iván Arrieta,1986-07-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,22.0,17.0,1471.0,,0.0,,,,,,2.0,0.0
+800049,N. Cabral,Nahuel Cabral,1992-03-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,18.0,17.0,1345.0,,0.0,,,,,,8.0,0.0
+800050,G. Juárez,Gael Juárez,1996-01-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,14.0,11.0,1042.0,,0.0,,,,,,1.0,0.0
+800051,N. Bazán,Nahuel Bazán,1991-03-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,21.0,21.0,1722.0,,1.0,,,,,,0.0,1.0
+800052,V. Villafañe,Valentín Villafañe,1991-03-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,19.0,16.0,1460.0,,1.0,,,,,,3.0,0.0
+800053,E. Tello,Elías Tello,1999-04-23,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,16.0,14.0,1157.0,,0.0,,,,,,4.0,0.0
+800054,O. Ledesma,Octavio Ledesma,2000-03-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,19.0,18.0,1467.0,,2.0,,,,,,2.0,0.0
+800055,J. Herrera,Joaquín Herrera,2004-07-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,7.0,4.0,441.0,,0.0,,,,,,1.0,1.0
+800056,L. Roldán,Lautaro Roldán,1996-01-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,13.0,8.0,797.0,,1.0,,,,,,2.0,0.0
+800057,J. Urquiza,Joaquín Urquiza,2002-04-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,15.0,10.0,940.0,,1.0,,,,,,2.0,0.0
+800058,I. Tello,Iván Tello,2000-01-06,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,9.0,6.0,618.0,,1.0,,,,,,0.0,0.0
+800059,L. Roldán,Lisandro Roldán,1998-10-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,19.0,15.0,1320.0,,6.0,,,,,,2.0,0.0
+800060,B. Ibarra,Bruno Ibarra,1990-03-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,20.0,16.0,1441.0,,1.0,,,,,,1.0,0.0
+800061,G. Echenique,Gael Echenique,1990-04-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Attacker,11.0,8.0,668.0,,1.0,,,,,,0.0,0.0
+800062,J. Quinteros,Joaquín Quinteros,1986-05-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,13.0,10.0,896.0,,0.0,,,,,,2.0,1.0
+800063,I. Villafañe,Iván Villafañe,2000-03-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,21.0,19.0,1540.0,,4.0,,,,,,2.0,0.0
+800064,J. Ojeda,Joaquín Ojeda,1995-12-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,10.0,7.0,698.0,,0.0,,,,,,0.0,1.0
+800065,L. Juárez,Lisandro Juárez,1995-07-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,19.0,16.0,1531.0,,0.0,,,,,,2.0,1.0
+800066,T. Danza,Thiago Danza,1996-08-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,15.0,14.0,1223.0,,0.0,,,,,,5.0,0.0
+800067,A. Echenique,Agustín Echenique,1996-07-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,17.0,10.0,1022.0,,1.0,,,,,,2.0,0.0
+800068,L. Maidana,Lautaro Maidana,1993-09-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,14.0,11.0,943.0,,0.0,,,,,,2.0,0.0
+800069,S. Ibarra,Santino Ibarra,1997-10-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,18.0,18.0,1568.0,,0.0,,,,,,4.0,1.0
+800070,B. Tello,Benicio Tello,2004-07-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,8.0,5.0,490.0,,0.0,,,,,,2.0,0.0
+800071,I. Arrieta,Iván Arrieta,1992-01-24,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,20.0,20.0,1589.0,,0.0,,,,,,5.0,0.0
+800072,C. Funes,Ciro Funes,1990-01-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Defender,17.0,10.0,993.0,,0.0,,,,,,3.0,0.0
+800073,G. Cabral,Gael Cabral,1990-08-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Midfielder,15.0,9.0,889.0,,1.0,,,,,,2.0,0.0
+800074,S. Arrieta,Santino Arrieta,1992-06-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,12.0,8.0,699.0,,1.0,,,,,,2.0,0.0
+800075,J. Navarro,Joaquín Navarro,2002-07-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,15.0,14.0,1191.0,,2.0,,,,,,1.0,0.0
+800076,J. Juárez,Joaquín Juárez,2000-10-06,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,15.0,12.0,1104.0,,0.0,,,,,,2.0,0.0
+800077,T. Maidana,Tobías Maidana,2002-11-02,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,11.0,4.0,469.0,,0.0,,,,,,0.0,0.0
+800078,M. Cabral,Mateo Cabral,1986-07-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Midfielder,13.0,9.0,825.0,,2.0,,,,,,2.0,1.0
+800079,T. Roldán,Tobías Roldán,1996-08-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,16.0,14.0,1117.0,,1.0,,,,,,2.0,0.0
+800080,A. Ojeda,Agustín Ojeda,1988-12-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Attacker,12.0,8.0,793.0,,1.0,,,,,,0.0,0.0
+800081,J. Roldán,Joaquín Roldán,1994-02-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Attacker,18.0,17.0,1515.0,,1.0,,,,,,2.0,1.0
+800082,R. Danza,Ramiro Danza,2002-10-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Attacker,15.0,14.0,1205.0,,5.0,,,,,,1.0,0.0
+800083,F. Zárate,Fausto Zárate,1999-10-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Attacker,15.0,13.0,1068.0,,3.0,,,,,,2.0,1.0
+800084,J. Ledesma,Joaquín Ledesma,1992-03-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Attacker,15.0,14.0,1154.0,,1.0,,,,,,2.0,1.0
+800085,C. Roldán,Ciro Roldán,1987-02-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,15.0,15.0,1350.0,,0.0,,,,,,0.0,0.0
+800086,C. Echenique,Ciro Echenique,1995-12-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Goalkeeper,6.0,2.0,267.0,,0.0,,,,,,0.0,0.0
+800087,L. Herrera,Lautaro Herrera,1999-07-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,16.0,14.0,1130.0,,1.0,,,,,,4.0,0.0
+800088,D. Gaitán,Dante Gaitán,1992-07-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,13.0,7.0,736.0,,0.0,,,,,,0.0,0.0
+800089,B. Ledesma,Benicio Ledesma,1992-03-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,14.0,12.0,1079.0,,0.0,,,,,,2.0,0.0
+800090,V. Zárate,Valentín Zárate,1995-08-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,14.0,10.0,910.0,,1.0,,,,,,0.0,0.0
+800091,D. Echenique,Dante Echenique,2000-07-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,12.0,8.0,763.0,,0.0,,,,,,1.0,0.0
+800092,B. Cabral,Bruno Cabral,1987-09-24,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,18.0,16.0,1335.0,,3.0,,,,,,5.0,0.0
+800093,F. Ibarra,Fausto Ibarra,1999-07-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Defender,21.0,21.0,1762.0,,0.0,,,,,,4.0,0.0
+800094,S. Ibarra,Santino Ibarra,1991-03-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,13.0,4.0,542.0,,1.0,,,,,,3.0,0.0
+800095,I. Sosa,Iván Sosa,2001-11-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,9.0,3.0,371.0,,0.0,,,,,,1.0,0.0
+800096,I. Navarro,Iván Navarro,1998-10-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,12.0,5.0,519.0,,0.0,,,,,,1.0,0.0
+800097,V. Tello,Valentín Tello,2002-12-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,13.0,12.0,1039.0,,0.0,,,,,,1.0,0.0
+800098,B. Ibarra,Benicio Ibarra,2003-10-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,11.0,9.0,819.0,,1.0,,,,,,0.0,0.0
+800099,C. Paz,Ciro Paz,2000-07-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,9.0,7.0,622.0,,0.0,,,,,,1.0,0.0
+800100,M. Navarro,Mateo Navarro,1989-08-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Midfielder,11.0,5.0,585.0,,1.0,,,,,,2.0,0.0
+800101,T. Danza,Tobías Danza,1988-01-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,15.0,12.0,1065.0,,5.0,,,,,,0.0,0.0
+800102,J. Ledesma,Joaquín Ledesma,1986-08-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,14.0,7.0,712.0,,2.0,,,,,,0.0,0.0
+800103,G. Ledesma,Gael Ledesma,1991-07-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Attacker,17.0,11.0,1037.0,,4.0,,,,,,0.0,0.0
+800104,R. Funes,Ramiro Funes,1989-11-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Attacker,14.0,11.0,971.0,,1.0,,,,,,0.0,0.0
+800105,I. Villafañe,Iván Villafañe,1997-11-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Attacker,17.0,15.0,1297.0,,2.0,,,,,,2.0,1.0
+800106,B. Gaitán,Bruno Gaitán,2004-11-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Goalkeeper,10.0,10.0,900.0,,0.0,,,,,,0.0,1.0
+800107,G. Cabral,Gael Cabral,1993-06-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Goalkeeper,21.0,20.0,1813.0,,0.0,,,,,,2.0,1.0
+800108,T. Villafañe,Thiago Villafañe,1988-03-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,15.0,13.0,1125.0,,0.0,,,,,,2.0,0.0
+800109,V. Funes,Valentín Funes,1989-01-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,16.0,12.0,1125.0,,0.0,,,,,,2.0,0.0
+800110,M. Zárate,Mateo Zárate,1994-03-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,14.0,12.0,1071.0,,0.0,,,,,,3.0,1.0
+800111,J. Gaitán,Joaquín Gaitán,1990-12-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,10.0,6.0,610.0,,0.0,,,,,,3.0,0.0
+800112,N. Navarro,Nahuel Navarro,1988-01-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,13.0,11.0,964.0,,0.0,,,,,,3.0,0.0
+800113,F. Ojeda,Fausto Ojeda,1987-08-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Defender,22.0,17.0,1555.0,,1.0,,,,,,2.0,0.0
+800114,R. Danza,Ramiro Danza,1991-07-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Defender,21.0,21.0,1819.0,,2.0,,,,,,4.0,0.0
+800115,S. Ojeda,Santino Ojeda,1998-04-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,9.0,0.0,185.0,,0.0,,,,,,3.0,0.0
+800116,I. Villafañe,Iván Villafañe,1986-05-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,11.0,7.0,708.0,,0.0,,,,,,5.0,0.0
+800117,E. Gaitán,Elías Gaitán,1998-01-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,18.0,13.0,1147.0,,3.0,,,,,,3.0,0.0
+800118,S. Tello,Santino Tello,1990-02-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,18.0,17.0,1420.0,,1.0,,,,,,1.0,0.0
+800119,I. Quinteros,Iván Quinteros,1993-01-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,9.0,5.0,495.0,,0.0,,,,,,0.0,0.0
+800120,T. Villafañe,Tobías Villafañe,1996-05-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Midfielder,9.0,4.0,439.0,,0.0,,,,,,0.0,0.0
+800121,L. Arrieta,Lautaro Arrieta,2001-08-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,14.0,9.0,859.0,,1.0,,,,,,3.0,0.0
+800122,V. Urquiza,Valentín Urquiza,1991-07-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,21.0,20.0,1712.0,,2.0,,,,,,1.0,0.0
+800123,S. Bazán,Santino Bazán,1989-11-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,9.0,6.0,597.0,,1.0,,,,,,3.0,0.0
+800124,O. Quinteros,Octavio Quinteros,1987-01-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,19.0,18.0,1498.0,,4.0,,,,,,2.0,0.0
+800125,J. Cabral,Joaquín Cabral,2003-10-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,13.0,11.0,949.0,,3.0,,,,,,1.0,0.0
+800126,G. Paz,Gael Paz,1993-06-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Attacker,17.0,11.0,980.0,,3.0,,,,,,0.0,0.0
+800127,N. Ledesma,Nahuel Ledesma,1987-06-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,16.0,10.0,1023.0,,0.0,,,,,,0.0,0.0
+800128,F. Urquiza,Fausto Urquiza,1989-10-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Goalkeeper,16.0,11.0,1139.0,,0.0,,,,,,1.0,0.0
+800129,T. Ojeda,Thiago Ojeda,1992-12-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,21.0,21.0,1784.0,,4.0,,,,,,1.0,0.0
+800130,B. Urquiza,Bruno Urquiza,1989-04-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,19.0,17.0,1391.0,,0.0,,,,,,4.0,0.0
+800131,L. Cabral,Lautaro Cabral,2004-09-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,16.0,13.0,1236.0,,1.0,,,,,,5.0,0.0
+800132,E. Urquiza,Elías Urquiza,1987-06-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,19.0,16.0,1379.0,,4.0,,,,,,4.0,0.0
+800133,V. Villafañe,Valentín Villafañe,1993-03-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,16.0,14.0,1156.0,,1.0,,,,,,2.0,0.0
+800134,C. Herrera,Ciro Herrera,1993-08-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,10.0,7.0,675.0,,1.0,,,,,,4.0,0.0
+800135,D. Ibarra,Dante Ibarra,1994-09-23,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,12.0,7.0,637.0,,0.0,,,,,,2.0,0.0
+800136,D. Paz,Dante Paz,2002-10-24,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,13.0,8.0,744.0,,3.0,,,,,,3.0,0.0
+800137,D. Tello,Dante Tello,2002-04-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,10.0,8.0,723.0,,0.0,,,,,,1.0,0.0
+800138,V. Bazán,Valentín Bazán,1990-02-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,15.0,14.0,1237.0,,1.0,,,,,,0.0,0.0
+800139,T. Ledesma,Thiago Ledesma,1986-12-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,12.0,9.0,828.0,,0.0,,,,,,0.0,0.0
+800140,A. Funes,Agustín Funes,1995-01-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,9.0,4.0,453.0,,0.0,,,,,,3.0,0.0
+800141,A. Ojeda,Agustín Ojeda,1989-10-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,18.0,16.0,1394.0,,1.0,,,,,,3.0,0.0
+800142,R. Zárate,Ramiro Zárate,2001-08-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,15.0,10.0,982.0,,0.0,,,,,,5.0,2.0
+800143,E. Herrera,Elías Herrera,1992-02-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,11.0,7.0,646.0,,1.0,,,,,,1.0,0.0
+800144,L. Roldán,Lisandro Roldán,1991-12-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90001,Atlético Ribera,Attacker,16.0,16.0,1364.0,,5.0,,,,,,3.0,0.0
+800145,G. Bazán,Gael Bazán,1992-05-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,17.0,11.0,1050.0,,3.0,,,,,,1.0,0.0
+800146,C. Navarro,Ciro Navarro,1994-03-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,15.0,10.0,968.0,,2.0,,,,,,1.0,0.0
+800147,G. Ledesma,Gael Ledesma,1991-03-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,15.0,13.0,1087.0,,3.0,,,,,,1.0,0.0
+800148,M. Roldán,Mateo Roldán,2004-04-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,6.0,1.0,209.0,,0.0,,,,,,0.0,0.0
+800149,B. Navarro,Benicio Navarro,1994-09-23,,Argentina,Argentina,,2024,129.0,Primera Nacional,90003,Cerro Azul,Goalkeeper,16.0,15.0,1372.0,,0.0,,,,,,0.0,0.0
+800150,B. Paz,Benicio Paz,2003-04-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Defender,11.0,7.0,675.0,,0.0,,,,,,2.0,0.0
+800151,B. Paz,Benicio Paz,1993-12-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,19.0,17.0,1507.0,,2.0,,,,,,2.0,0.0
+800152,F. Paz,Fausto Paz,2003-05-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Defender,15.0,12.0,1050.0,,0.0,,,,,,1.0,0.0
+800153,T. Danza,Tobías Danza,1988-10-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,14.0,12.0,1081.0,,0.0,,,,,,5.0,0.0
+800154,D. Funes,Dante Funes,1996-01-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,11.0,7.0,676.0,,0.0,,,,,,1.0,0.0
+800155,G. Ojeda,Gael Ojeda,1992-11-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,16.0,11.0,988.0,,1.0,,,,,,2.0,0.0
+800156,T. Juárez,Tobías Juárez,1987-02-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,14.0,12.0,1090.0,,1.0,,,,,,0.0,0.0
+800157,D. Echenique,Dante Echenique,2004-07-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,14.0,7.0,796.0,,0.0,,,,,,1.0,0.0
+800158,L. Arrieta,Lisandro Arrieta,2002-01-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,20.0,18.0,1602.0,,3.0,,,,,,5.0,0.0
+800159,T. Tello,Thiago Tello,2003-11-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,13.0,10.0,898.0,,0.0,,,,,,0.0,0.0
+800160,N. Herrera,Nahuel Herrera,1990-06-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,13.0,9.0,755.0,,2.0,,,,,,2.0,0.0
+800161,E. Urquiza,Elías Urquiza,1997-03-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,16.0,10.0,1018.0,,1.0,,,,,,4.0,0.0
+800162,S. Tello,Santino Tello,1993-01-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,18.0,18.0,1534.0,,2.0,,,,,,5.0,0.0
+800163,L. Paz,Lisandro Paz,1990-12-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,15.0,15.0,1276.0,,1.0,,,,,,3.0,0.0
+800164,S. Ibarra,Santino Ibarra,2004-07-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,15.0,14.0,1186.0,,1.0,,,,,,3.0,0.0
+800165,O. Gaitán,Octavio Gaitán,1991-07-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,12.0,7.0,688.0,,0.0,,,,,,0.0,0.0
+800166,B. Zárate,Bruno Zárate,1989-04-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,18.0,16.0,1388.0,,0.0,,,,,,2.0,0.0
+800167,M. Arrieta,Mateo Arrieta,1989-05-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,15.0,13.0,1065.0,,0.0,,,,,,1.0,0.0
+800168,N. Urquiza,Nahuel Urquiza,1988-03-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Attacker,21.0,21.0,1786.0,,15.0,,,,,,2.0,0.0
+800169,L. Ibarra,Lautaro Ibarra,2003-08-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Goalkeeper,10.0,7.0,720.0,,0.0,,,,,,0.0,0.0
+800170,T. Bazán,Thiago Bazán,1989-10-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Goalkeeper,15.0,11.0,1065.0,,0.0,,,,,,1.0,0.0
+800171,E. Sosa,Elías Sosa,1991-12-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,17.0,16.0,1418.0,,1.0,,,,,,3.0,0.0
+800172,B. Sosa,Bruno Sosa,1996-07-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,16.0,14.0,1274.0,,0.0,,,,,,3.0,0.0
+800173,V. Ibarra,Valentín Ibarra,1989-07-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,17.0,17.0,1435.0,,2.0,,,,,,6.0,0.0
+800174,B. Arrieta,Benicio Arrieta,1990-03-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,19.0,16.0,1406.0,,0.0,,,,,,5.0,0.0
+800175,D. Urquiza,Dante Urquiza,1997-10-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,10.0,3.0,395.0,,0.0,,,,,,3.0,0.0
+800176,R. Sosa,Ramiro Sosa,2002-02-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,18.0,17.0,1438.0,,1.0,,,,,,3.0,0.0
+800177,S. Sosa,Santino Sosa,1999-01-06,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Defender,14.0,12.0,1083.0,,0.0,,,,,,5.0,0.0
+800178,S. Paz,Santino Paz,2001-04-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,14.0,12.0,1057.0,,5.0,,,,,,2.0,0.0
+800179,O. Roldán,Octavio Roldán,1989-04-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,15.0,14.0,1192.0,,3.0,,,,,,3.0,0.0
+800180,T. Bazán,Tobías Bazán,2004-08-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,11.0,5.0,480.0,,0.0,,,,,,3.0,0.0
+800181,C. Navarro,Ciro Navarro,1987-08-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Midfielder,11.0,6.0,634.0,,0.0,,,,,,2.0,0.0
+800182,T. Juárez,Thiago Juárez,2003-01-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,8.0,3.0,342.0,,1.0,,,,,,1.0,0.0
+800183,N. Danza,Nahuel Danza,1986-10-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Midfielder,20.0,16.0,1355.0,,3.0,,,,,,2.0,0.0
+800184,J. Gaitán,Joaquín Gaitán,1990-07-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Midfielder,17.0,12.0,1095.0,,0.0,,,,,,3.0,0.0
+800185,B. Navarro,Bruno Navarro,1999-05-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,18.0,18.0,1490.0,,6.0,,,,,,0.0,0.0
+800186,T. Ledesma,Tobías Ledesma,1988-06-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,9.0,3.0,366.0,,2.0,,,,,,1.0,0.0
+800187,L. Maidana,Lautaro Maidana,1995-11-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,14.0,10.0,886.0,,1.0,,,,,,0.0,1.0
+800188,E. Villafañe,Elías Villafañe,2003-01-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,13.0,9.0,775.0,,2.0,,,,,,1.0,0.0
+800189,D. Urquiza,Dante Urquiza,1994-09-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Attacker,20.0,20.0,1704.0,,2.0,,,,,,2.0,0.0
+800190,M. Bazán,Mateo Bazán,1991-11-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,13.0,12.0,1099.0,,0.0,,,,,,0.0,1.0
+800191,O. Funes,Octavio Funes,1997-12-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Goalkeeper,11.0,10.0,911.0,,0.0,,,,,,1.0,0.0
+800192,F. Tello,Fausto Tello,2004-05-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,13.0,1132.0,,0.0,,,,,,0.0,1.0
+800193,D. Navarro,Dante Navarro,1991-01-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,16.0,15.0,1232.0,,0.0,,,,,,3.0,0.0
+800194,I. Paz,Iván Paz,1993-12-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,14.0,11.0,1002.0,,0.0,,,,,,2.0,0.0
+800195,I. Funes,Iván Funes,2000-10-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,9.0,3.0,328.0,,0.0,,,,,,1.0,0.0
+800196,N. Maidana,Nahuel Maidana,1996-06-24,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,18.0,17.0,1362.0,,0.0,,,,,,6.0,0.0
+800197,A. Juárez,Agustín Juárez,1993-12-02,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,17.0,11.0,1027.0,,1.0,,,,,,7.0,0.0
+800198,B. Ledesma,Bruno Ledesma,1997-08-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,20.0,19.0,1557.0,,0.0,,,,,,4.0,0.0
+800199,F. Roldán,Fausto Roldán,1989-10-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,13.0,5.0,627.0,,0.0,,,,,,3.0,0.0
+800200,M. Villafañe,Mateo Villafañe,1999-04-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,16.0,16.0,1362.0,,1.0,,,,,,3.0,0.0
+800201,L. Arrieta,Lisandro Arrieta,2001-06-20,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,17.0,15.0,1252.0,,2.0,,,,,,4.0,1.0
+800202,F. Danza,Fausto Danza,1990-09-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,14.0,5.0,595.0,,2.0,,,,,,0.0,0.0
+800203,T. Maidana,Thiago Maidana,1998-01-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,13.0,11.0,935.0,,0.0,,,,,,1.0,0.0
+800204,T. Cabral,Thiago Cabral,1986-06-01,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,12.0,9.0,878.0,,3.0,,,,,,2.0,0.0
+800205,C. Maidana,Ciro Maidana,1986-08-23,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Midfielder,10.0,5.0,552.0,,1.0,,,,,,2.0,0.0
+800206,S. Juárez,Santino Juárez,1987-07-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,485,San Martin Tucuman,Attacker,20.0,20.0,1706.0,,8.0,,,,,,0.0,2.0
+800207,C. Villafañe,Ciro Villafañe,1988-10-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,11.0,5.0,616.0,,0.0,,,,,,0.0,0.0
+800208,V. Funes,Valentín Funes,2004-01-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,19.0,18.0,1485.0,,4.0,,,,,,2.0,1.0
+800209,F. Maidana,Fausto Maidana,1987-08-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,17.0,15.0,1308.0,,3.0,,,,,,4.0,0.0
+800210,O. Quinteros,Octavio Quinteros,1986-09-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Attacker,19.0,18.0,1520.0,,4.0,,,,,,0.0,0.0
+800211,B. Gaitán,Bruno Gaitán,1993-12-19,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Goalkeeper,12.0,10.0,949.0,,0.0,,,,,,0.0,0.0
+800212,F. Danza,Fausto Danza,2001-04-21,,Argentina,Argentina,,2024,129.0,Primera Nacional,90005,Sportivo Las Acacias,Goalkeeper,21.0,21.0,1890.0,,0.0,,,,,,1.0,0.0
+800213,C. Bazán,Ciro Bazán,1998-07-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,20.0,19.0,1564.0,,0.0,,,,,,2.0,1.0
+800214,V. Zárate,Valentín Zárate,1988-06-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,16.0,12.0,1135.0,,0.0,,,,,,1.0,0.0
+800215,T. Quinteros,Thiago Quinteros,2000-11-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,15.0,14.0,1189.0,,0.0,,,,,,1.0,1.0
+800216,E. Ojeda,Elías Ojeda,1987-10-22,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,12.0,8.0,828.0,,0.0,,,,,,1.0,0.0
+800217,L. Tello,Lautaro Tello,1992-10-04,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,15.0,12.0,1060.0,,1.0,,,,,,2.0,0.0
+800218,L. Danza,Lisandro Danza,2003-09-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Defender,18.0,14.0,1307.0,,0.0,,,,,,2.0,0.0
+800219,N. Villafañe,Nahuel Villafañe,1987-03-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Defender,10.0,8.0,710.0,,1.0,,,,,,3.0,0.0
+800220,B. Maidana,Benicio Maidana,1986-02-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,16.0,15.0,1301.0,,2.0,,,,,,2.0,0.0
+800221,E. Roldán,Elías Roldán,1997-06-06,,Argentina,Argentina,,2024,129.0,Primera Nacional,90007,Ferro del Sur,Midfielder,10.0,3.0,402.0,,1.0,,,,,,2.0,0.0
+800222,F. Juárez,Fausto Juárez,1996-12-16,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,9.0,2.0,273.0,,0.0,,,,,,0.0,0.0
+800223,J. Roldán,Joaquín Roldán,1996-08-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,19.0,18.0,1444.0,,4.0,,,,,,3.0,1.0
+800224,S. Ibarra,Santino Ibarra,2002-11-09,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,12.0,8.0,722.0,,3.0,,,,,,2.0,0.0
+800225,L. Sosa,Lautaro Sosa,2003-12-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Midfielder,9.0,5.0,517.0,,0.0,,,,,,3.0,0.0
+800226,A. Herrera,Agustín Herrera,1995-08-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Midfielder,9.0,2.0,346.0,,0.0,,,,,,1.0,0.0
+800227,G. Ledesma,Gael Ledesma,2000-12-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,19.0,17.0,1448.0,,4.0,,,,,,5.0,0.0
+800228,S. Bazán,Santino Bazán,1993-04-07,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,19.0,14.0,1259.0,,4.0,,,,,,2.0,0.0
+800229,L. Gaitán,Lisandro Gaitán,1987-09-14,,Argentina,Argentina,,2024,129.0,Primera Nacional,90010,Talleres Piedra Blanca,Attacker,20.0,18.0,1538.0,,3.0,,,,,,2.0,1.0
+800230,T. Tello,Tobías Tello,1993-09-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90004,Unión del Valle,Attacker,21.0,21.0,1768.0,,5.0,,,,,,2.0,0.0
+800231,V. Roldán,Valentín Roldán,2003-11-26,,Argentina,Argentina,,2024,129.0,Primera Nacional,90009,Central Laguna Verde,Attacker,21.0,19.0,1726.0,,10.0,,,,,,1.0,0.0
+800232,T. Ibarra,Thiago Ibarra,1991-03-28,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Goalkeeper,12.0,6.0,677.0,,0.0,,,,,,1.0,0.0
+800233,G. Gaitán,Gael Gaitán,1993-02-23,,Argentina,Argentina,,2024,129.0,Primera Nacional,90006,Juventud Palmira,Goalkeeper,13.0,12.0,1112.0,,0.0,,,,,,1.0,2.0
+800234,T. Ojeda,Tobías Ojeda,2001-11-27,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,16.0,12.0,1092.0,,0.0,,,,,,3.0,0.0
+800235,F. Funes,Fausto Funes,1998-03-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90008,Defensores del Lago,Defender,11.0,5.0,522.0,,0.0,,,,,,4.0,0.0
+800236,T. Gaitán,Tobías Gaitán,1986-07-10,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,17.0,17.0,1427.0,,1.0,,,,,,5.0,0.0
+800237,N. Paz,Nahuel Paz,1998-04-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,17.0,12.0,1065.0,,2.0,,,,,,3.0,0.0
+800238,T. Herrera,Thiago Herrera,1994-10-06,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,13.0,11.0,914.0,,2.0,,,,,,2.0,0.0
+800239,I. Bazán,Iván Bazán,2001-11-05,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,12.0,7.0,669.0,,0.0,,,,,,2.0,0.0
+800240,A. Zárate,Agustín Zárate,1998-10-17,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Defender,17.0,15.0,1367.0,,4.0,,,,,,2.0,0.0
+800241,T. Ledesma,Tobías Ledesma,2000-03-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,13.0,12.0,1053.0,,0.0,,,,,,2.0,0.0
+800242,R. Danza,Ramiro Danza,2002-06-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,20.0,18.0,1566.0,,4.0,,,,,,3.0,0.0
+800243,O. Tello,Octavio Tello,1999-08-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,10.0,3.0,413.0,,0.0,,,,,,2.0,0.0
+800244,T. Herrera,Thiago Herrera,1994-12-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,11.0,9.0,822.0,,1.0,,,,,,1.0,0.0
+800245,S. Navarro,Santino Navarro,1988-09-12,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,13.0,10.0,953.0,,0.0,,,,,,3.0,0.0
+800246,G. Roldán,Gael Roldán,1993-12-18,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,11.0,10.0,872.0,,1.0,,,,,,3.0,0.0
+800247,G. Cabral,Gael Cabral,1991-09-11,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Midfielder,9.0,4.0,430.0,,0.0,,,,,,2.0,0.0
+800248,C. Paz,Ciro Paz,2000-10-03,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,14.0,11.0,949.0,,1.0,,,,,,3.0,0.0
+800249,B. Navarro,Benicio Navarro,2001-08-13,,Argentina,Argentina,,2024,129.0,Primera Nacional,90002,Deportivo Los Molles,Attacker,16.0,15.0,1353.0,,0.0,,,,,,3.0,0.0
+800250,O. Roldán,Octavio Roldán,1987-11-15,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,15.0,11.0,977.0,,2.0,,,,,,1.0,0.0
+800251,A. Arrieta,Agustín Arrieta,1996-03-08,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,17.0,12.0,1076.0,,4.0,,,,,,1.0,0.0
+800252,L. Danza,Lautaro Danza,1994-09-25,,Argentina,Argentina,,2024,129.0,Primera Nacional,90011,Social Quebrada Honda,Attacker,21.0,20.0,1717.0,,12.0,,,,,,3.0,0.0
