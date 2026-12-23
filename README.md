@@ -1,67 +1,84 @@
 # Radar del Ascenso
 
-Sistema de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Dice a quién conviene ir a ver primero, con motivos que se pueden comprobar, arma listas de candidatos por puesto y analiza cuánto jugaron los refuerzos.
+**English** · [Español](README.es.md)
 
-![Pantalla de búsqueda](docs/buscar.png)
+A football scouting system for Argentina's second division (Primera Nacional), built around the needs of one club, San Martín de Tucumán. It tells a sporting director which players to go and watch first, with reasons anyone can check, builds shortlists by position and analyses how much each club's signings actually played.
 
-## Qué se puede hacer
+![Search screen](docs/buscar.png)
 
-- **Buscar** candidatos por puesto y edad, con una recomendación y sus motivos, una ficha de cuatro preguntas y una comparación con los de San Martín.
-- **Armar una lista corta** con sueldos estimados y ver si entra en el presupuesto.
-- **Ver cómo ficha San Martín** frente a los otros clubes: cuánto jugaron sus refuerzos, edades y de dónde trae a los jugadores.
+*The app interface and the code are in Spanish, the language of its intended users.*
 
-## Qué encontramos
+## What it does
 
-Refuerzos de los mercados de verano de 2022, 2023 y 2024 (1.883 en toda la categoría, 50 de San Martín):
+- **Search** candidates by position and age, each with a recommendation and its reasons, a four-question player report and a comparison with San Martín's current players.
+- **Build a shortlist** with your own salary estimates and check it against the budget.
+- **Review San Martín's signings** against other clubs: minutes played, ages and where players come from.
 
-- **Solo el 35% de los refuerzos** de los otros clubes juega la mitad de los minutos o más (de 1.613 con minutos). En San Martín, el 29% (13 de 45). Con tan pocos casos, la diferencia puede ser en parte casualidad.
-- **Los de 29 años o más juegan más** que los menores de 26: 42% contra 27%.
-- **San Martín trae del exterior el doble que el resto** (22% contra 10%, mercados de 2023 y 2024: no hay categorías de 2021 para ubicar a los de 2022).
-- **Los que venían jugando mucho siguen jugando.** De los refuerzos que el año anterior jugaron el 65% de los minutos o más, el 62% (74 de 120) jugó la mitad o más en su club nuevo. Si venían de jugar menos del 35%, el 28% (64 de 227). Mercados de 2023 y 2024.
-- **La recomendación del año anterior se nota en los minutos.** De los refuerzos que el año antes del pase decían «Ir a verlo primero», el 63% (52 de 83) jugó la mitad de los minutos o más en su club nuevo; de los que decían «Seguirlo», el 40% (100 de 253). En 2023, con reglas fijadas antes de sumar los datos de 2022: 61% (27 de 44) contra 42% (49 de 117). Mide si jugaron, no si jugaron bien.
+## Key findings
 
-## La recomendación
+Summer transfer windows of 2022, 2023 and 2024: 1,883 signings across the division, 50 of them by San Martín. A signing "settled in" if he played at least half of his new club's minutes in his first season.
 
-No hay nota. Cada ficha es un informe corto que dice a quién ir a ver primero y por qué. Las reglas están en `radar/evaluacion.py`, en este orden:
+- **Only 35% of signings settle in** at other clubs (1,613 with minutes data). At San Martín it is 29% (13 of 45), a sample small enough that part of the gap may be chance.
+- **Players aged 29 or older played more** than those under 26: 42% vs 27% settled in.
+- **San Martín signs from abroad twice as often** as the rest (22% vs 10%, 2023 and 2024 windows).
+- **Previous playing time matters.** Of players who had played 65% or more of the minutes the year before, 62% (74 of 120) settled in, compared with 28% (64 of 227) of those below 35% (2023 and 2024 windows).
+- **The recommendation holds up.** Of signings rated "go and watch first" the year before their move, 63% (52 of 83) settled in, compared with 40% (100 of 253) of those rated "follow". For 2023, with the rules fixed before the 2022 data was added: 61% (27 of 44) vs 42% (49 of 117).
 
-1. **Faltan datos**: la API tiene un error marcado en el jugador o a su club le faltan más del 5% de los titulares.
-2. **Ir a verlo primero**: jugó el 65% de los minutos o más, no está entre el 15% con más tarjetas de su puesto (no se aplica a arqueros) y, si es delantero, hace más goles cada 90' que la mitad de los delanteros.
-3. **Seguirlo**: el resto. Los motivos dicen qué le faltó.
+All of this measures whether they played, not how well they played.
 
-Cada recomendación trae sus motivos, con números que se pueden comprobar. La edad, el préstamo y los cambios de club son avisos: se muestran, pero no cambian la recomendación.
+## Analysis notebook
 
-La ficha responde cuatro preguntas: ¿qué hizo?, ¿fue titular?, ¿qué pasó con casos parecidos? y ¿qué falta saber?
+[`notebooks/analisis.ipynb`](notebooks/analisis.ipynb) (in Spanish) answers three questions with charts and conclusions:
 
-**Límites**
-- Cuenta cómo le fue al jugador, no cómo le va a ir.
-- La fuente no trae asistencias, pases ni quites en esta categoría: la calidad hay que verla en la cancha.
-- «Casos parecidos» describe a un grupo de refuerzos, no es la probabilidad de un jugador, y mide si jugaron, no si jugaron bien.
-
-Los motivos de cada decisión, y por qué se sacó la nota de 1 a 10, están en [docs/decisiones.md](docs/decisiones.md).
-
-## Cómo está armado
-
-```
-API-Football → notebooks/ → radar/carga.py → base de datos → radar/comparacion.py → radar/fichajes.py → app.py
-                                                 radar/evaluacion.py (reglas)
-```
-
-| Carpeta | Qué tiene |
+| Question | Answer |
 |---|---|
-| `notebooks/` | Descarga desde Google Colab |
-| `sql/esquema.sql` | Tablas y vistas (acumulados por club y por jugador) |
-| `radar/` | Limpieza y carga, comparación con los del puesto, reglas de la recomendación, fichajes y textos de la ficha |
-| `datos/referencia/` | Categoría y país de los clubes, y errores de la API corregidos a mano |
-| `datos/ejemplo/` | Datos inventados para probarlo sin clave (`python -m radar.ejemplo`) |
-| `app.py`, `pantallas/` | Dashboard en Streamlit: Inicio, Buscar, Lista corta y Fichajes |
-| `tests/` | Pruebas con datos inventados, corren solas en GitHub Actions |
+| Does a player who played a lot settle in at his new club? | It helps a lot (62% vs 28%), but it is no guarantee. |
+| Is one previous season enough? | Probably not: in 2024, players with heavy minutes only two years earlier settled in 62% of the time (15 of 24), vs 26% (29 of 110) for those with heavy minutes in neither year. One window only, so a signal to keep testing. |
+| Which level should clubs sign from? | Primera Nacional (39%), top flight (38%) and abroad (34%) are close; other or unidentified origins are lower (25%). |
 
-Python · pandas · SQL (PostgreSQL o SQLite) · Streamlit · Plotly · pytest
+## How the recommendation works
 
-## Probalo en 2 minutos
+There is no score. An earlier 1-to-10 rating was dropped because it barely repeated from one year to the next; each report now says whom to watch first and why. The rules live in [`radar/evaluacion.py`](radar/evaluacion.py) and apply in this order:
 
-Sin clave de la API, con datos de ejemplo inventados (jugadores y clubes ficticios, salvo San Martín):
+1. **Missing data** (*Faltan datos*): the source has a known error for the player, or his club is missing more than 5% of its starting line-ups.
+2. **Go and watch first** (*Ir a verlo primero*): he played 65% or more of the minutes, is not among the 15% most booked in his position (not applied to goalkeepers) and, if a forward, scores per 90 minutes at least as often as the median forward.
+3. **Follow** (*Seguirlo*): everyone else. The reasons say what was missing.
 
+Age, loans and frequent club changes are shown as warnings and do not change the recommendation.
+
+## Limitations
+
+- It describes how a player did, not how he will do.
+- The source has no assists, passes or tackles for this division, so quality has to be judged on the pitch.
+- Injuries, salaries and coaching changes are not in the data.
+- "Similar cases" describes a group of past signings; it is not an individual player's probability.
+
+Design decisions and known data problems are documented in [`docs/decisiones.md`](docs/decisiones.md) (in Spanish).
+
+## Architecture
+
+```
+API-Football → notebooks/ → radar/carga.py → database → radar/comparacion.py → radar/fichajes.py → app.py
+                                              radar/evaluacion.py (rules)
+```
+
+| Path | Contents |
+|---|---|
+| `notebooks/` | Data download (Google Colab) and the signings analysis |
+| `sql/esquema.sql` | Tables and views (totals by club and by player) |
+| `radar/` | Cleaning and loading, position comparison, recommendation rules, signings and report text |
+| `datos/referencia/` | Club divisions and countries, and hand-made corrections of source errors |
+| `datos/ejemplo/` | Made-up data to try the app without an API key |
+| `app.py`, `pantallas/` | Streamlit dashboard: home, search, shortlist and signings |
+| `tests/` | Tests on made-up data, run by GitHub Actions |
+
+**Stack:** Python · pandas · SQL (SQLite or PostgreSQL) · SQLAlchemy · Streamlit · Plotly · pytest · GitHub Actions
+
+## Try it in 2 minutes
+
+No API key needed: it runs on made-up sample data (fictional players and clubs, except San Martín). Requires Python 3.11 or newer.
+
+Windows:
 ```
 git clone https://github.com/wevillegas/radar-ascenso.git
 cd radar-ascenso
@@ -71,30 +88,33 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m streamlit run app.py
 ```
 
-En Mac o Linux: `python3 -m venv .venv` y `.venv/bin/python` en lugar de `.venv\Scripts\python`.
+macOS or Linux:
+```
+git clone https://github.com/wevillegas/radar-ascenso.git
+cd radar-ascenso
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m radar --ejemplo
+.venv/bin/python -m streamlit run app.py
+```
 
-El tablero muestra arriba el aviso «Datos de ejemplo inventados». Los datos están en `datos/ejemplo/` y se generan con `python -m radar.ejemplo` (semilla fija: siempre salen iguales). Se cargan en `radar_ejemplo.db`, aparte de la base real.
+The dashboard shows a banner saying the data is made up. The sample is generated with a fixed seed (`python -m radar.ejemplo`) and loaded into `radar_ejemplo.db`, apart from the real database.
 
-## Cómo usarlo
+Run the tests with `.venv\Scripts\python -m pytest -q` (or `.venv/bin/python -m pytest -q`).
 
-1. Con Python 3.11 o más nuevo, creá un entorno e instalá las dependencias. En Windows:
-   ```
-   py -3.12 -m venv .venv
-   .venv\Scripts\python -m pip install -r requirements.txt
-   ```
-2. Poné estos tres archivos en `datos/entrada/`:
-   - `jugadores_temporada.csv` y `partidos.csv`: salen de `notebooks/descargar_datos_scouting.ipynb`, con una clave gratuita de [API-Football](https://www.api-football.com).
-   - `apifootball_transfers.csv`: sale del notebook de [taller-datos-futbol](https://github.com/wevillegas/taller-datos-futbol).
-3. Cargá los datos y abrí el dashboard:
-   ```
-   .venv\Scripts\python -m radar
-   .venv\Scripts\python -m streamlit run app.py
-   ```
+## Using real data
 
-Sin configurar nada usa SQLite (`radar.db`; si no existe, la app abre `radar_ejemplo.db`). Para PostgreSQL, definí la variable `DATABASE_URL` (`postgresql+psycopg2://usuario:clave@host/base`).
+1. Put these three files in `datos/entrada/`:
+   - `jugadores_temporada.csv` and `partidos.csv`, produced by [`notebooks/descargar_datos_scouting.ipynb`](notebooks/descargar_datos_scouting.ipynb) with a free [API-Football](https://www.api-football.com) key.
+   - `apifootball_transfers.csv`, produced by the notebook in [taller-datos-futbol](https://github.com/wevillegas/taller-datos-futbol).
+2. Load the data with `python -m radar` and start the app with `python -m streamlit run app.py`.
 
-Los datos de API-Football no están en el repositorio porque sus condiciones de uso no permiten redistribuirlos.
+SQLite is used by default (`radar.db`). For PostgreSQL, set `DATABASE_URL` (`postgresql+psycopg2://user:password@host/db`).
 
-## Créditos
+API-Football data is not included in this repository because its terms of use do not allow redistribution.
 
-Proyecto de Wenceslao José Villegas. La tabla de países (`datos/referencia/paises_clubes.csv`) y la descarga de pases vienen del trabajo hecho con Julio Esteban Robinson y Rodrigo Toledo en el Taller de Ciencia de Datos (UNSTA, 2026).
+## Author
+
+**Wenceslao José Villegas** · [Portfolio](https://wevillegas.vercel.app/) · [GitHub](https://github.com/wevillegas)
+
+The club country table (`datos/referencia/paises_clubes.csv`) and the transfer download come from earlier work with Julio Esteban Robinson and Rodrigo Toledo in a university data science course (UNSTA, 2026).
