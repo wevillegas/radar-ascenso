@@ -3,13 +3,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from radar import config, hallazgos
-from radar.fichajes import NIVELES
-from pantallas.comun import GRAFITO, GRIS, ROJO, barras, cargar, ejes, enumerar, fila_datos, limpiar, miles, numero, porcentaje, tabla_notas
+from radar import config, evaluacion, hallazgos
+from pantallas.comun import GRAFITO, GRIS, ROJO, barras, cargar, ejes, enumerar, fila_datos, limpiar, miles, numero, porcentaje, tabla
 
-# ponytail: umbrales repetidos de radar/fichajes.nivel(); unificarlos pide tocar ese archivo (pendiente de decisión)
-NIVELES_TEXTO = ("Muy bueno: nota de 7,5 o más y la mitad de los minutos. Bueno: 6,5 o más. Promedio: de 5 a 6,5. "
-                 "Los tres piden al menos el 35% de los minutos. No funcionó: el resto.")
+# El texto sale de las mismas constantes que usan las reglas: si cambia un umbral, cambia el texto
+ETIQUETAS_TEXTO = (f"{evaluacion.SE_AFIANZO}: jugó el {evaluacion.MINUTOS_AFIANZADO * 100:.0f}% de los minutos o más. "
+                   f"{evaluacion.ALTERNO}: del {evaluacion.MINUTOS_ALTERNO * 100:.0f} al {evaluacion.MINUTOS_AFIANZADO * 100:.0f}%. "
+                   f"{evaluacion.JUGO_POCO}: menos del {evaluacion.MINUTOS_ALTERNO * 100:.0f}%. Miden si jugó, no si jugó bien.")
 ORIGENES = ["Primera", "Primera Nacional", "Exterior", "Otras o sin identificar"]
 
 
@@ -31,16 +31,13 @@ def pagina():
 
     nube(propios, resto)
 
-    otros = f"Otros clubes ({miles(len(resto))})"
     izq, der = st.columns(2, gap="medium")
     with izq.container(border=True, key="panel-fichajes-1", height="stretch"):
-        st.subheader("Nivel de los refuerzos")
-        orden = NIVELES[:-1]
-        # Cada serie dice sobre cuántos se calculó: los que tienen nivel (sin «Sin datos»)
-        partes = [(f"{nombre} ({miles(len(d))})", d, color) for nombre, d, color in
-                  (("San Martín", propios[propios["nivel"] != "Sin datos"], ROJO), ("Otros clubes", resto[resto["nivel"] != "Sin datos"], GRIS))]
-        barras(orden, [(nombre, [(d["nivel"] == n).mean() * 100 for n in orden], color) for nombre, d, color in partes])
-        st.caption(NIVELES_TEXTO + " Solo los que tienen datos en la API.")
+        st.subheader("Cuánto jugaron")
+        orden = evaluacion.ETIQUETAS[:-1]
+        barras(orden, [(f"{nombre} ({miles(len(d))})", [(d["etiqueta"] == e).mean() * 100 for e in orden], color)
+                       for nombre, d, color in (("San Martín", propios, ROJO), ("Otros clubes", resto, GRIS))])
+        st.caption(ETIQUETAS_TEXTO + " Solo los que tienen datos en la API.")
     with der.container(border=True, key="panel-fichajes-2", height="stretch"):
         st.subheader("De dónde vienen")
         barras(ORIGENES, [(f"San Martín ({f['propio'].sum()})", [(f.loc[f["propio"], "origen"] == o).mean() * 100 for o in ORIGENES], ROJO),
@@ -51,57 +48,57 @@ def pagina():
     with izq.container(border=True, key="panel-fichajes-3", height="stretch"):
         st.subheader("A qué edad terminan jugando")
         por_edad = hallazgos.titulares_por_edad(resto) * 100
-        barras(list(por_edad.index), [(otros, list(por_edad), GRIS)])
+        barras(list(por_edad.index), [(f"Otros clubes ({miles(len(resto))})", list(por_edad), GRIS)])
         st.caption("Parte de los refuerzos de los otros clubes que jugó la mitad de los minutos o más, según su edad.")
     with der.container(border=True, key="panel-fichajes-4", height="stretch"):
         st.subheader("Qué dice")
-        (_, d_sm, _), (_, d_otros, _) = partes
-        cuota = lambda d, n: porcentaje((d["nivel"] == n).mean())
-        st.markdown(f"- **San Martín acierta y falla más que el resto.** Tiene más refuerzos «Muy bueno» ({cuota(d_sm, 'Muy bueno')} contra "
-                    f"{cuota(d_otros, 'Muy bueno')}) y también más «No funcionó» ({cuota(d_sm, 'No funcionó')} contra {cuota(d_otros, 'No funcionó')}).\n"
+        cuenta = propios["etiqueta"].value_counts()
+        st.markdown(f"- **De los {len(propios)} refuerzos de San Martín con datos, {cuenta.get(evaluacion.SE_AFIANZO, 0)} se afianzaron, "
+                    f"{cuenta.get(evaluacion.ALTERNO, 0)} alternaron y {cuenta.get(evaluacion.JUGO_POCO, 0)} jugaron poco.** "
+                    f"En los otros clubes se afianzó el {porcentaje((resto['etiqueta'] == evaluacion.SE_AFIANZO).mean())}.\n"
                     f"- **Los más grandes juegan más.** Los de {hallazgos.TRAMOS[2]} años o más llegan a la mitad de los minutos más seguido que los "
                     f"menores de {hallazgos.TRAMOS[1]}: {porcentaje(h['titulares_mayores'])} contra {porcentaje(h['titulares_jovenes'])}.\n"
-                    f"- Con {len(d_sm)} casos, cualquier diferencia de San Martín puede ser en parte casualidad.")
+                    f"- Con {len(propios)} casos, cualquier diferencia de San Martín puede ser en parte casualidad.")
 
     st.header("Los refuerzos de San Martín")
     t = st.segmented_control("Mercado de verano de", sorted(temporadas, reverse=True), default=max(temporadas), required=True,
                              key="f_mercado", persist_state="session")
     lista = f[f["propio"] & (f["temporada"] == t)].copy()
-    lista["orden"] = lista["nivel"].map({n: i for i, n in enumerate(NIVELES)})
+    lista["orden"] = lista["etiqueta"].map({e: i for i, e in enumerate(evaluacion.ETIQUETAS)})
     lista = lista.sort_values(["orden", "participacion"], ascending=[True, False])
-    st.dataframe(tabla_notas(pd.DataFrame({"Jugador": lista["nombre"], "Nivel": lista["nivel"], "Nota": lista["nota"],
-                               "% de minutos": (lista["participacion"] * 100).map(lambda v: numero(v, 0, "%")), "Goles": lista["goles"].map(lambda v: numero(v, 0)),
-                               "Edad": lista["edad"].map(lambda v: "–" if pd.isna(v) else str(int(v))), "Viene de": lista["club_origen"], "Categoría de origen": lista["origen"]}).reset_index(drop=True)),
-                 hide_index=True, height=35 * (len(lista) + 1) + 3,
-                 column_config={"Jugador": st.column_config.TextColumn(pinned=True),
-                                "Nivel": st.column_config.TextColumn(help=NIVELES_TEXTO + " Sin datos: la API no tiene su nota o sus minutos."),
+    cuadro = pd.DataFrame({"Jugador": lista["nombre"], "Cuánto jugó": lista["etiqueta"], "% de minutos": lista["participacion"].map(porcentaje),
+                           "Goles": lista["goles"].map(lambda v: numero(v, 0)), "Edad": lista["edad"].map(lambda v: numero(v, 0)),
+                           "Viene de": lista["club_origen"], "Categoría de origen": lista["origen"]}).reset_index(drop=True)
+    st.dataframe(tabla(cuadro), hide_index=True, height="content",
+                 column_config={"Jugador": st.column_config.TextColumn(),
+                                "Cuánto jugó": st.column_config.TextColumn(help=ETIQUETAS_TEXTO + " Sin datos: la API no tiene sus minutos en el club."),
                                 "% de minutos": st.column_config.TextColumn(help="Parte de los minutos de su equipo que jugó. Raya: sin datos en la API.")})
 
     faltan = h["peor_cobertura_sm"]
     with st.container(border=True, key="panel-fichajes-5"):
         st.subheader("Cómo leerlo")
-        st.markdown("- En volantes y defensores la nota depende mucho de los minutos: un jugador flojo que jugó siempre puede quedar alto.\n"
+        st.markdown("- Las etiquetas miden solo minutos: dicen si jugó, no si jugó bien.\n"
                     "- Son pocos refuerzos: la diferencia con los otros clubes puede ser en parte casualidad.\n"
-                    + (f"- A la API le falta cerca del {porcentaje(1 - faltan[0])} de los datos de San Martín {faltan[1]}. " if faltan else "- ")
+                    + (f"- De San Martín en {faltan[1]} está cargado el {porcentaje(faltan[0])} de los titulares. " if faltan else "- ")
                     + "«Sin datos» no quiere decir que no haya jugado.")
 
 
 def nube(propios, resto):
-    """Cada refuerzo con datos: minutos que jugó contra su nota. San Martín en cuadrados rojos, el resto en puntos grises."""
+    """Cada refuerzo con datos: minutos que jugó contra su edad. San Martín en cuadrados rojos, el resto en puntos grises."""
     fig = go.Figure()
     for grupo, nombre, forma, tam, color in ((resto, f"Otros clubes ({miles(len(resto))})", "circle", 5, "#B9C0CB"),
                                              (propios, f"San Martín ({len(propios)})", "square", 9, ROJO)):
-        fig.add_scatter(x=grupo["participacion"] * 100, y=grupo["nota"], mode="markers", name=nombre, text=grupo["nombre"],
+        fig.add_scatter(x=grupo["participacion"] * 100, y=grupo["edad"], mode="markers", name=nombre, text=grupo["nombre"],
                         marker=dict(symbol=forma, size=tam, color=color, line=dict(width=1, color="#FFFFFF")),
-                        hovertemplate="%{text}<br>%{x:.0f}% de minutos, nota %{y:.1f}<extra></extra>")
-    fig.add_vline(x=50, line=dict(color=GRAFITO, dash="dot", width=1))
-    fig.add_annotation(x=50, y=1, yref="paper", xanchor="left", yanchor="top", text=" La mitad de los minutos", showarrow=False, font=dict(color=GRAFITO, size=11))
-    ejes(fig, "% de minutos que jugó en su nuevo club", "Nota")
+                        hovertemplate="%{text}<br>%{x:.0f}% de minutos, %{y:.0f} años<extra></extra>")
+    fig.add_vline(x=evaluacion.MINUTOS_AFIANZADO * 100, line=dict(color=GRAFITO, dash="dot", width=1))
+    fig.add_annotation(x=evaluacion.MINUTOS_AFIANZADO * 100, y=1, yref="paper", xanchor="left", yanchor="top", text=" La mitad de los minutos",
+                       showarrow=False, font=dict(color=GRAFITO, size=11))
+    ejes(fig, "% de minutos que jugó en su nuevo club", "Edad")
     fig.update_xaxes(range=[-2, 102], ticksuffix="%")
-    fig.update_yaxes(range=[int(resto["nota"].min()) - 0.5, 10.2])
     limpiar(fig, 340).update_layout(margin=dict(l=0, r=8, t=30, b=0))
     with st.container(border=True, key="panel-fichajes-6"):
-        st.subheader("Cada refuerzo: cuánto jugó y qué nota sacó")
+        st.subheader("Cada refuerzo: cuánto jugó y qué edad tenía")
         st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
         st.caption("A la derecha de la línea, los que jugaron la mitad de los minutos o más. Los cuadrados rojos son de San Martín: "
-                   f"el {porcentaje((propios['participacion'] < 0.5).mean())} queda a la izquierda.")
+                   f"el {porcentaje((propios['participacion'] < evaluacion.MINUTOS_AFIANZADO).mean())} queda a la izquierda.")

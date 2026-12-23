@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from radar import config, informe
-from pantallas.comun import AZUL, AZUL_CLARO, GRAFITO, LINEA, PAGINAS, TINTA, cargar, fila_datos, limpiar, numero
+from pantallas.comun import AZUL, AZUL_CLARO, GRAFITO, ICONOS, LINEA, PAGINAS, TINTA, cargar, fila_datos, limpiar
 
 
 def pesos(millones):
@@ -40,9 +40,10 @@ def pagina():
         with st.container(border=True, key=f"panel-jugador-{clave[0]}-{clave[1]}"):
             c1, c2 = st.columns([3, 2], gap="medium", vertical_alignment="center")
             with c1:
-                st.markdown(f"**{j['nombre']}**  \n{j['posicion']} en {j['club']}, {clave[1]}. {int(j['edad'])} años.")
-                fila_datos([("Nota", numero(j["nota"]), ""), ("Minutos", f"{j['participacion'] * 100:.0f}%", ""), ("Goles", f"{j['goles']:.0f}", ""),
-                            ("Partidos", f"{j['partidos']:.0f}", "")])
+                st.markdown(f"**{j['nombre']}**  \n{j['posicion']} en {j['club']}, {clave[1]}. {int(j['edad'])} años.  \n"
+                            f"{ICONOS[j['recomendacion']]} {j['recomendacion']}")
+                fila_datos([("Minutos", f"{j['participacion'] * 100:.0f}%", ""), ("Goles", f"{j['goles']:.0f}", ""),
+                            ("Tarjetas", f"{j['amarillas'] + j['rojas']:.0f}", ""), ("Partidos", f"{j['partidos']:.0f}", "")])
             with c2:
                 sueldo = pesos(st.number_input("Sueldo mensual estimado (millones de $)", min_value=0.0, value=lista[clave] / 1_000_000, step=0.5,
                                                format="%.2f", key=clave_sueldo(clave)))
@@ -53,7 +54,7 @@ def pagina():
                 por_partido = sueldo * 12 / j["partidos"]
                 if sueldo:
                     st.caption(f"{informe.pesos(sueldo)} por mes. Si repite los {j['partidos']} partidos de {clave[1]}, cada uno costaría {informe.pesos(por_partido)}.")
-        filas.append({"Jugador": j["nombre"], "Puesto": j["posicion"], "Club": j["club"], "Temporada": clave[1], "Edad": int(j["edad"]), "Nota": j["nota"],
+        filas.append({"Jugador": j["nombre"], "Puesto": j["posicion"], "Club": j["club"], "Temporada": clave[1], "Edad": int(j["edad"]), "Recomendación": j["recomendacion"],
                       "Sueldo mensual estimado": sueldo, "Costo por partido": round(por_partido)})
 
     st.download_button("Descargar la lista (CSV)", pd.DataFrame(filas).to_csv(index=False).encode("utf-8-sig"), "lista_corta.csv", "text/csv",

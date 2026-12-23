@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from radar import informe
+from radar import evaluacion, informe
 from radar.carga import motor
 
 # Un color, un significado: azul = el candidato, rojo = San Martín, gris = el resto
@@ -28,8 +28,8 @@ PAGINAS = {}   # las completa app.py, para poder saltar de una pantalla a otra
 @st.cache_data(ttl=3600)
 def cargar():
     engine = motor()
-    jugadores = pd.read_sql("SELECT v.*, n.nota, n.p_goles, n.p_continuidad, n.p_equipo, n.p_disciplina, n.dudoso FROM v_jugador_temporada v "
-                            "JOIN nota n ON n.jugador_id = v.jugador_id AND n.temporada = v.temporada", engine)
+    jugadores = pd.read_sql("SELECT v.*, c.p_goles, c.p_continuidad, c.p_disciplina, c.dudoso FROM v_jugador_temporada v "
+                            "JOIN comparacion c ON c.jugador_id = v.jugador_id AND c.temporada = v.temporada", engine)
     pases = pd.read_sql("SELECT * FROM pase ORDER BY fecha, pase_id", engine)
     fichajes = pd.read_sql("SELECT f.*, c.nombre AS club FROM fichaje f JOIN club c ON c.club_id = f.club_id", engine)
     return informe.completar(jugadores), pases, fichajes
@@ -43,7 +43,7 @@ def limpiar(fig, alto):
     fig.update_layout(height=alto, margin=dict(l=0, r=36, t=8, b=0), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
                       font=dict(family=FUENTE, size=13, color=TINTA), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal",
                                                                               title=None, font=dict(size=12, color=GRAFITO)),
-                      bargap=0.42, bargroupgap=0.1, hoverlabel=dict(font=dict(family=FUENTE, color=TINTA), bgcolor="#FFFFFF", bordercolor=LINEA))
+                      bargap=0.42, bargroupgap=0.1, separators=",.", hoverlabel=dict(font=dict(family=FUENTE, color=TINTA), bgcolor="#FFFFFF", bordercolor=LINEA))
     return fig
 
 
@@ -85,16 +85,30 @@ def fila_datos(items):
     st.html(f'<dl class="datos">{celdas}</dl>')
 
 
-def sombrear_nota(valor):
-    """Fondo de celda según la nota (más azul, más alta). El número queda escrito y con buen contraste."""
-    if pd.isna(valor):
-        return ""
-    return f"background-color: rgba(47, 100, 170, {max(0.0, (valor - 1) / 9) * 0.3:.2f})"
+# La recomendación nunca va solo con color: siempre está el texto, y en la ficha además un ícono
+ICONOS = {evaluacion.IR_A_VERLO: ":material/visibility:", evaluacion.SEGUIRLO: ":material/bookmark:", evaluacion.FALTAN_DATOS: ":material/help:"}
+COLORES_BADGE = {evaluacion.IR_A_VERLO: "blue", evaluacion.SEGUIRLO: "gray", evaluacion.FALTAN_DATOS: "orange"}
+ESTILO_TABLA = {evaluacion.IR_A_VERLO: "background-color: #DCE6F3; font-weight: 600", evaluacion.SEGUIRLO: "",
+                evaluacion.FALTAN_DATOS: "color: #59606C; font-style: italic"}
 
 
-def tabla_notas(df, columnas=("Nota",)):
-    """Styler con las notas con coma y sombreadas: es lo primero que el ojo busca en la tabla."""
-    return df.style.format(lambda v: numero(v), subset=list(columnas), na_rep="–").map(sombrear_nota, subset=list(columnas))
+def tabla(df, decimales=None):
+    """Styler común: rayas donde falta un dato, el nombre en tinta y la recomendación resaltada (con su texto siempre visible).
+    decimales: {columna: decimales} para los números con coma."""
+    estilo = df.style.format(na_rep="–")
+    for columna, d in (decimales or {}).items():
+        estilo = estilo.format(lambda v, d=d: numero(v, d), subset=[columna])
+    if "Jugador" in df:
+        estilo = estilo.map(lambda _: f"color: {TINTA}", subset=["Jugador"])
+    if "Recomendación" in df:
+        estilo = estilo.map(lambda v: ESTILO_TABLA.get(v, ""), subset=["Recomendación"])
+    return estilo
+
+
+def recomendacion(j):
+    """Título de la recomendación con su ícono, para la ficha."""
+    rec, motivos = evaluacion.recomendar(j)
+    return rec, motivos, f"{ICONOS[rec]} {rec}"
 
 
 def miles(n):
