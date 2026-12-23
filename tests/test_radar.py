@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from sqlalchemy import create_engine
 
-from radar import fichajes, hallazgos, informe, nota
+from radar import comparacion, evaluacion, fichajes, hallazgos, informe
 from radar.carga import guardar, preparar
 
 
@@ -51,35 +51,59 @@ def test_se_aplican_las_correcciones(base):
     assert v.loc[6670, "posicion"] == "Mediocampista"                 # la API lo trae como defensor
 
 
-def test_los_pesos_suman_uno():
-    assert all(sum(p.values()) == pytest.approx(1) for p in nota.PESOS.values())
-
-
-@pytest.fixture
-def notas():
+def test_comparacion_con_los_de_su_puesto():
     n = 11
     jugadores = pd.DataFrame(dict(jugador_id=range(n), temporada=2023, club_id=1, posicion="Delantero", minutos=[900 + 250 * i for i in range(n)],
-                                  titular=[10 + 2 * i for i in range(n)], goles_90=[i / 20 for i in range(n)], tarjetas_90=0.2,
+                                  titular=[10 + 2 * i for i in range(n)], goles_90=[i / 20 for i in range(n)], tarjetas_90=[0.5 - i / 40 for i in range(n)],
                                   participacion=[(900 + 250 * i) / 3420 for i in range(n)]))
-    poco = jugadores.iloc[[-1]].assign(jugador_id=99, minutos=90, titular=1, goles_90=2.0, participacion=90 / 3420)   # dos goles en un partido
-    clubes = pd.DataFrame(dict(temporada=2023, club_id=[1, 2], partidos=38, goles_favor=[50, 30], goles_contra=[30, 50]))
-    return nota.calcular(pd.concat([jugadores, poco]), clubes).set_index("jugador_id")["nota"]
+    clubes = pd.DataFrame(dict(temporada=2023, club_id=[1], partidos=38))
+    c = comparacion.calcular(jugadores, clubes).set_index("jugador_id")
+    for medida in ["p_goles", "p_continuidad", "p_disciplina"]:     # más goles, más minutos y menos tarjetas: más alto
+        assert c[medida].is_monotonic_increasing and c[medida].between(0, 1).all()
+    assert "nota" not in c
 
 
-def test_mejor_rendimiento_mejor_nota(notas):
-    assert notas[list(range(11))].is_monotonic_increasing
-    assert notas.between(1, 10).all()
+def jugador(**otros):
+    base = dict(dudoso=0, cobertura=1.0, club="Club 10", posicion="Delantero", participacion=0.80, p_disciplina=0.50, p_goles=0.60,
+                amarillas=3, rojas=0, goles=10, goles_90=0.4)
+    return pd.Series({**base, **otros})
 
 
-def test_con_pocos_minutos_la_nota_queda_cerca_del_promedio(notas):
-    assert abs(notas[99] - 5.5) < 1 < notas[10] - 5.5
+@pytest.mark.parametrize("cambios, esperado", [
+    ({}, "Ir a verlo primero"),
+    ({"participacion": 0.65}, "Ir a verlo primero"), ({"participacion": 0.649}, "Seguirlo"),          # 65% de los minutos, justo en el límite
+    ({"p_goles": 0.50}, "Ir a verlo primero"), ({"p_goles": 0.49}, "Seguirlo"),                      # mitad de los delanteros
+    ({"p_disciplina": 0.15}, "Seguirlo"), ({"p_disciplina": 0.151}, "Ir a verlo primero"),            # tiene que ser mayor a 0,15
+    ({"cobertura": 0.95}, "Ir a verlo primero"), ({"cobertura": 0.949}, "Faltan datos"),
+    ({"dudoso": 1}, "Faltan datos"),
+    ({"dudoso": 1, "participacion": 0.2}, "Faltan datos"),                                           # los datos se miran primero
+    ({"posicion": "Defensor", "p_goles": 0.0}, "Ir a verlo primero"),                                # los goles solo cuentan en delanteros
+    ({"posicion": "Arquero", "p_disciplina": 0.0}, "Ir a verlo primero"),                            # las tarjetas no cuentan en arqueros
+])
+def test_recomendar(cambios, esperado):
+    recomendacion, motivos = evaluacion.recomendar(jugador(**cambios))
+    assert recomendacion == esperado and motivos                    # siempre con motivos
 
 
-@pytest.mark.parametrize("participacion, puntaje, esperado", [
-    (0.90, 8.4, "Muy bueno"), (0.40, 7.8, "Bueno"), (0.70, 7.0, "Bueno"), (0.60, 6.0, "Promedio"), (0.40, 4.9, "No funcionó"),
-    (0.15, 7.0, "No funcionó"), (0.20, None, "No funcionó"), (0.60, None, "Sin datos"), (None, None, "Sin datos")])
-def test_nivel(participacion, puntaje, esperado):
-    assert fichajes.nivel(participacion, puntaje) == esperado
+def test_motivos_de_seguirlo_dicen_que_falta():
+    _, motivos = evaluacion.recomendar(jugador(participacion=0.5, p_goles=0.2))
+    texto = " ".join(motivos)
+    assert "50%" in texto and "menos del 65%" in texto and "menos que la mitad" in texto
+
+
+@pytest.mark.parametrize("participacion, esperado", [
+    (0.90, "Se afianzó"), (0.50, "Se afianzó"), (0.499, "Alternó"), (0.35, "Alternó"), (0.349, "Jugó poco"), (0.0, "Jugó poco"), (None, "Sin datos")])
+def test_etiqueta_fichaje(participacion, esperado):
+    assert evaluacion.etiqueta_fichaje(participacion) == esperado
+
+
+def test_casos_parecidos():
+    f = pd.DataFrame(dict(minutos_anterior=[0.10, 0.349, 0.35, 0.649, 0.65, 0.90, 0.90, None, 0.5],
+                          participacion=[0.60, 0.10, 0.50, 0.49, 0.80, 0.70, 0.20, 0.90, None]))
+    c = evaluacion.casos_parecidos(f)
+    assert c["casos"].tolist() == [2, 2, 3]                          # sin año anterior o sin datos en el club nuevo no cuentan
+    assert c["jugaron"].tolist() == [1, 1, 2]                        # 0,50 cuenta como la mitad de los minutos
+    assert c.loc["65% o más", "parte"] == pytest.approx(2 / 3)
 
 
 def test_origen():
@@ -92,34 +116,34 @@ def test_origen():
 
 def test_buscar_fichajes():
     pases = pd.DataFrame([pase(1), pase(1, "2023-01-15"),              # el mismo pase cargado dos veces
-                          pase(2, tipo="Return from loan"), pase(3, "2023-07-10"), pase(4, llega=99), pase(5)])
+                          pase(2, tipo="Return from loan"), pase(3, "2023-07-10"), pase(4, llega=99), pase(5), pase(6)])
     act = pd.DataFrame([dict(jugador_id=1, club_id=10, temporada=2023, posicion="Defensor", participacion=0.8, goles=1)])
-    notas = pd.DataFrame([dict(jugador_id=1, club_id=10, temporada=2023, nota=8.0)])
-    f = fichajes.buscar(pases, act, notas, pd.Series({1: "1998-01-01"}), {(2022, 50): "Primera"}, {}).set_index("jugador_id")
-    assert sorted(f.index) == [1, 5]
-    assert f.loc[1, "nivel"] == "Muy bueno" and f.loc[1, "origen"] == "Primera"
-    assert f.loc[5, "nivel"] == "Sin datos"
+    anteriores = pd.DataFrame([dict(jugador_id=1, temporada=2022, participacion=0.7, dudoso=0), dict(jugador_id=6, temporada=2022, participacion=0.9, dudoso=1)])
+    f = fichajes.buscar(pases, act, anteriores, pd.Series({1: "1998-01-01"}), {(2022, 50): "Primera"}, {}).set_index("jugador_id")
+    assert sorted(f.index) == [1, 5, 6]
+    assert f.loc[1, "etiqueta"] == "Se afianzó" and f.loc[1, "origen"] == "Primera" and f.loc[1, "minutos_anterior"] == 0.7
+    assert f.loc[5, "etiqueta"] == "Sin datos"
+    assert pd.isna(f.loc[6, "minutos_anterior"])                     # el año anterior dudoso no cuenta
 
 
-def test_alertas():
-    j = pd.Series(dict(dudoso=1, nota=8.0, nota_anterior=4.5, edad=31.5, participacion=0.4, posicion="Defensor", p_disciplina=0.05, amarillas=12, rojas=2,
-                       cobertura=0.86, club="Club 10"))
-    texto = " ".join(informe.alertas(j, 3, True))
-    for parte in ["error conocido", "préstamo", "año excepcional", "31 años", "menos de la mitad", "12 amarillas", "3 clubes", "faltan datos", "verlo jugar"]:
+def test_avisos():
+    j = pd.Series(dict(edad=31.5, minutos_anterior=None))
+    texto = " ".join(informe.avisos(j, 3, True))
+    for parte in ["préstamo", "3 clubes", "31 años", "una sola temporada", "verlo jugar"]:
         assert parte in texto
+    assert informe.avisos(pd.Series(dict(edad=27, minutos_anterior=0.8)))[-1].startswith("Calidad sin verificar")   # siempre está
 
 
 def test_hallazgos():
     sm = 485
-    jug = pd.DataFrame([dict(jugador_id=i, temporada=t, nota=n, dudoso=d, club_id=sm if i == 1 else 10, cobertura=c)
-                        for i, t, n, d, c in [(1, 2023, 5.0, 0, 0.86), (1, 2024, 6.0, 0, 0.96), (2, 2023, 7.0, 0, 1), (2, 2024, 8.0, 0, 1),
-                                              (3, 2023, 4.0, 1, 1), (3, 2024, 9.0, 1, 1)]])
-    fich = pd.DataFrame([dict(club_id=sm, participacion=0.6, edad=30), dict(club_id=sm, participacion=0.2, edad=24),
-                         dict(club_id=sm, participacion=None, edad=25), dict(club_id=10, participacion=0.9, edad=31),
-                         dict(club_id=10, participacion=0.1, edad=22), dict(club_id=10, participacion=0.7, edad=23)])
+    jug = pd.DataFrame([dict(jugador_id=i, temporada=t, club_id=sm if i == 1 else 10, cobertura=c)
+                        for i, t, c in [(1, 2023, 0.86), (1, 2024, 0.96), (2, 2023, 1), (2, 2024, 1), (3, 2024, 1)]])
+    fich = pd.DataFrame([dict(club_id=sm, participacion=0.6, edad=30, minutos_anterior=0.7), dict(club_id=sm, participacion=0.2, edad=24, minutos_anterior=None),
+                         dict(club_id=sm, participacion=None, edad=25, minutos_anterior=0.2), dict(club_id=10, participacion=0.9, edad=31, minutos_anterior=0.8),
+                         dict(club_id=10, participacion=0.1, edad=22, minutos_anterior=0.1), dict(club_id=10, participacion=0.7, edad=23, minutos_anterior=None)])
     h = hallazgos.calcular(jug, fich, sm)
     assert h["jugadores"] == 3 and h["temporadas"] == [2023, 2024] and h["refuerzos"] == 6 and h["refuerzos_sm"] == 3
     assert h["titulares_sm_n"] == 1 and h["con_datos_sm"] == 2 and h["titulares_sm"] == 0.5
     assert h["titulares_jovenes"] == 0.5 and h["titulares_mayores"] == 1.0
-    assert h["correlacion_n"] == 2 and h["correlacion"] == pytest.approx(1.0)   # el dudoso no cuenta
+    assert h["casos"]["casos"].tolist() == [1, 0, 2] and h["casos"]["jugaron"].tolist() == [0, 0, 2]
     assert h["peor_cobertura_sm"] == (0.86, 2023)

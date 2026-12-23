@@ -3,6 +3,7 @@ DROP VIEW IF EXISTS v_jugador_temporada;
 DROP VIEW IF EXISTS v_club_temporada;
 DROP TABLE IF EXISTS fichaje;
 DROP TABLE IF EXISTS nota;
+DROP TABLE IF EXISTS comparacion;
 DROP TABLE IF EXISTS pase;
 DROP TABLE IF EXISTS partido;
 DROP TABLE IF EXISTS actuacion;
@@ -57,15 +58,13 @@ CREATE TABLE pase (
 );
 CREATE INDEX ix_pase_jugador ON pase (jugador_id, fecha);
 
--- Nota de cada jugador por temporada (la escribe radar/nota.py)
-CREATE TABLE nota (
+-- Cada jugador comparado con los de su puesto y temporada (la escribe radar/comparacion.py)
+CREATE TABLE comparacion (
     jugador_id   INTEGER NOT NULL REFERENCES jugador (jugador_id),
     temporada    INTEGER NOT NULL,
-    nota         REAL NOT NULL,      -- 1 a 10
-    p_goles      REAL,               -- 0 a 1: a qué parte de los de su puesto supera
-    p_continuidad REAL NOT NULL,
-    p_equipo     REAL NOT NULL,
-    p_disciplina REAL NOT NULL,
+    p_goles      REAL,               -- 0 a 1: a qué parte de los de su puesto supera en goles cada 90
+    p_continuidad REAL NOT NULL,     -- en minutos y partidos de titular
+    p_disciplina REAL NOT NULL,      -- en tarjetas (más alto = menos tarjetas)
     dudoso       INTEGER NOT NULL,   -- 1 = dato de la API con un error conocido
     PRIMARY KEY (jugador_id, temporada)
 );
@@ -83,8 +82,8 @@ CREATE TABLE fichaje (
     posicion      TEXT,
     participacion REAL,              -- vacío = la API no tiene datos suyos en el club
     goles         INTEGER,
-    nota          REAL,
-    nivel         TEXT NOT NULL,
+    minutos_anterior REAL,           -- participación del año anterior en la categoría; vacío si no jugó o el dato es dudoso
+    etiqueta      TEXT NOT NULL,     -- Se afianzó, Alternó, Jugó poco o Sin datos (según minutos)
     PRIMARY KEY (temporada, jugador_id, club_id)
 );
 
@@ -112,7 +111,7 @@ JOIN club c ON c.club_id = r.club_id;
 -- Una fila por jugador y temporada. Si jugó en dos clubes se suman, y queda el club donde jugó más.
 CREATE VIEW v_jugador_temporada AS
 WITH por_club AS (
-    SELECT a.*, v.club, v.cobertura, v.goles_contra * 1.0 / v.partidos AS gc_por_partido,
+    SELECT a.*, v.club, v.cobertura, v.goles_favor AS goles_equipo, v.goles_contra * 1.0 / v.partidos AS gc_por_partido,
            CASE WHEN a.minutos > v.partidos * 90 THEN 1.0
                 ELSE a.minutos * 1.0 / (v.partidos * 90) END AS participacion,
            ROW_NUMBER() OVER (PARTITION BY a.jugador_id, a.temporada ORDER BY a.minutos DESC, a.club_id) AS orden
@@ -126,7 +125,7 @@ sumas AS (
     FROM por_club GROUP BY jugador_id, temporada
 )
 SELECT s.jugador_id, s.temporada, j.nombre, j.fecha_nacimiento, j.nacionalidad,
-       p.posicion, p.club_id, p.club, p.cobertura, p.gc_por_partido,
+       p.posicion, p.club_id, p.club, p.cobertura, p.gc_por_partido, p.goles AS goles_club, p.goles_equipo,
        s.partidos, s.titular, s.minutos, s.goles, s.amarillas, s.rojas, s.participacion,
        s.goles * 90.0 / s.minutos AS goles_90,
        (s.amarillas + 3 * s.rojas) * 90.0 / s.minutos AS tarjetas_90

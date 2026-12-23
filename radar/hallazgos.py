@@ -1,7 +1,9 @@
-"""Resume en pocos números lo que muestran los datos. No calcula notas: solo cuenta y compara."""
+"""Resume en pocos números lo que muestran los datos: solo cuenta y compara."""
 import pandas as pd
 
-TRAMOS = [0, 26, 29, 60]
+from . import evaluacion
+
+TRAMOS = [0, 26, 29, 60]    # edad
 NOMBRES_TRAMOS = ["Menos de 26", "26 a 28", "29 o más"]
 
 
@@ -11,21 +13,12 @@ def titulares_por_edad(refuerzos):
     return (refuerzos["participacion"] >= 0.5).groupby(tramos, observed=True).mean()
 
 
-def temporadas_seguidas(jugadores):
-    """Misma persona en dos temporadas seguidas, las dos con minutos suficientes: columnas nota_antes y nota."""
-    limpios = jugadores[jugadores["dudoso"] == 0]
-    return limpios.merge(limpios.assign(temporada=limpios["temporada"] + 1)[["jugador_id", "temporada", "nota"]],
-                         on=["jugador_id", "temporada"], suffixes=("", "_antes"))
-
-
 def calcular(jugadores, fichajes, san_martin):
-    """jugadores: salida de informe.completar (con nota y dudoso). fichajes: tabla fichaje."""
+    """jugadores: salida de informe.completar. fichajes: tabla fichaje."""
     con_datos = fichajes[fichajes["participacion"].notna()]
     propios = con_datos[con_datos["club_id"] == san_martin]
     resto = con_datos[con_datos["club_id"] != san_martin]
     por_edad = titulares_por_edad(resto)
-
-    seguidos = temporadas_seguidas(jugadores)
 
     cobertura_sm = jugadores.loc[jugadores["club_id"] == san_martin].groupby("temporada")["cobertura"].first()
     return {
@@ -40,7 +33,6 @@ def calcular(jugadores, fichajes, san_martin):
         "con_datos_resto": len(resto),
         "titulares_jovenes": por_edad.get(NOMBRES_TRAMOS[0]),
         "titulares_mayores": por_edad.get(NOMBRES_TRAMOS[-1]),
-        "correlacion": seguidos["nota"].corr(seguidos["nota_antes"]),
-        "correlacion_n": len(seguidos),
+        "casos": evaluacion.casos_parecidos(fichajes),
         "peor_cobertura_sm": (cobertura_sm.min(), int(cobertura_sm.idxmin())) if len(cobertura_sm) else None,
     }

@@ -6,29 +6,10 @@ import pandas as pd
 
 from . import config
 from .carga import leer_entrada, motor
-from .nota import edad_en
+from .comparacion import edad_en
+from .evaluacion import etiqueta_fichaje
 
 VUELTAS = ["Return from loan", "Back from Loan"]
-NIVELES = ["Muy bueno", "Bueno", "Promedio", "No funcionó", "Sin datos"]
-
-
-def nivel(participacion, nota):
-    """Nivel del fichaje según su nota y la parte de los minutos que jugó."""
-    if pd.isna(participacion):
-        return "Sin datos"
-    if participacion < 0.35:        # incluye al que se fue a mitad de año después de jugar poco
-        return "No funcionó"
-    if pd.isna(nota):
-        return "Sin datos"
-    if nota < 5:
-        return "No funcionó"
-    if nota >= 7.5 and participacion >= 0.5:
-        return "Muy bueno"
-    if nota >= 6.5:
-        return "Bueno"
-    return "Promedio"
-
-
 def origen(club_id, temporada, categorias, paises):
     """Categoría en la que jugó el club de origen el año anterior."""
     if pd.isna(club_id):
@@ -38,8 +19,9 @@ def origen(club_id, temporada, categorias, paises):
     return categorias.get((temporada - 1, int(club_id)), "Otras o sin identificar")
 
 
-def buscar(pases, actuaciones, notas, nacimientos, categorias, paises):
-    """Una fila por refuerzo: llegadas entre diciembre y marzo, sin contar vueltas de préstamo."""
+def buscar(pases, actuaciones, anteriores, nacimientos, categorias, paises):
+    """Una fila por refuerzo: llegadas entre diciembre y marzo, sin contar vueltas de préstamo.
+    anteriores: minutos (participacion) de cada jugador por temporada en la Primera Nacional, con su marca de dudoso."""
     partes = []
     pases = pases.assign(fecha=pases["fecha"].astype(str).str[:10])
     for t in sorted(actuaciones["temporada"].unique()):
@@ -53,9 +35,13 @@ def buscar(pases, actuaciones, notas, nacimientos, categorias, paises):
     f["a_prestamo"] = (f["tipo"] == "Loan").astype(int)
     f["edad"] = edad_en(f["jugador_id"].map(nacimientos), f["temporada"])
     f = f.merge(actuaciones[["jugador_id", "club_id", "temporada", "posicion", "participacion", "goles"]], on=["jugador_id", "club_id", "temporada"], how="left")
-    f = f.merge(notas[["jugador_id", "club_id", "temporada", "nota"]], on=["jugador_id", "club_id", "temporada"], how="left")
-    f["nivel"] = [nivel(p, n) for p, n in zip(f["participacion"], f["nota"])]
-    return f[["temporada", "jugador_id", "nombre", "club_id", "club_origen", "origen", "a_prestamo", "edad", "posicion", "participacion", "goles", "nota", "nivel"]]
+    # Minutos del año anterior en la categoría (para los casos parecidos). Un dato dudoso no cuenta
+    limpios = anteriores[anteriores["dudoso"] == 0]
+    f = f.merge(limpios[["jugador_id", "temporada", "participacion"]].assign(temporada=limpios["temporada"] + 1)
+                .rename(columns={"participacion": "minutos_anterior"}), on=["jugador_id", "temporada"], how="left")
+    f["etiqueta"] = f["participacion"].map(etiqueta_fichaje)
+    return f[["temporada", "jugador_id", "nombre", "club_id", "club_origen", "origen", "a_prestamo", "edad", "posicion", "participacion", "goles",
+              "minutos_anterior", "etiqueta"]]
 
 
 if __name__ == "__main__":
@@ -63,13 +49,12 @@ if __name__ == "__main__":
     jugadores, _, pases = leer_entrada()
     actuaciones = pd.read_sql("SELECT a.*, CASE WHEN a.minutos > v.partidos * 90 THEN 1.0 ELSE a.minutos * 1.0 / (v.partidos * 90) END AS participacion "
                               "FROM actuacion a JOIN v_club_temporada v ON v.temporada = a.temporada AND v.club_id = a.club_id", engine)
-    # La nota es del club donde más jugó en el año. Los datos dudosos quedan sin nota
-    notas = pd.read_sql("SELECT n.*, v.club_id FROM nota n JOIN v_jugador_temporada v ON v.jugador_id = n.jugador_id AND v.temporada = n.temporada "
-                        "WHERE n.dudoso = 0", engine)
+    anteriores = pd.read_sql("SELECT v.jugador_id, v.temporada, v.participacion, c.dudoso FROM v_jugador_temporada v "
+                             "JOIN comparacion c ON c.jugador_id = v.jugador_id AND c.temporada = v.temporada", engine)
     categorias = {(c.temporada, c.club_id): c.categoria for c in pd.read_csv(config.REFERENCIA / "clubes_categoria.csv").itertuples()}
     paises = pd.read_csv(config.REFERENCIA / "paises_clubes.csv").set_index("club_id")["pais"].to_dict()
     nacimientos = jugadores.dropna(subset=["fecha_nacimiento"]).drop_duplicates("player_id").set_index("player_id")["fecha_nacimiento"]
-    f = buscar(pases, actuaciones, notas, nacimientos, categorias, paises)
+    f = buscar(pases, actuaciones, anteriores, nacimientos, categorias, paises)
     with engine.begin() as con:
         con.exec_driver_sql("DELETE FROM fichaje")
         f.to_sql("fichaje", con, if_exists="append", index=False)
