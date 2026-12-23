@@ -41,7 +41,7 @@ All of this measures whether they played, not how well they played.
 There is no score. An earlier 1-to-10 rating was dropped because it barely repeated from one year to the next; each report now says whom to watch first and why. The rules live in [`radar/evaluacion.py`](radar/evaluacion.py) and apply in this order:
 
 1. **Missing data** (*Faltan datos*): the source has a known error for the player, or his club is missing more than 5% of its starting line-ups.
-2. **Go and watch first** (*Ir a verlo primero*): he played 65% or more of the minutes, is not among the 15% most booked in his position (not applied to goalkeepers) and, if a forward, scores per 90 minutes at least as often as the median forward.
+2. **Go and watch first** (*Ir a verlo primero*): he played 65% or more of the minutes, is not among the 15% most booked in his position (not applied to goalkeepers) and, if a forward, scores at least as many goals per 90 minutes as half of the forwards.
 3. **Follow** (*Seguirlo*): everyone else. The reasons say what was missing.
 
 Age, loans and frequent club changes are shown as warnings and do not change the recommendation.
