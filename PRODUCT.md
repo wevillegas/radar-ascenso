@@ -1,6 +1,6 @@
 # Producto
 
-**Qué es:** tablero de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Pone una nota de 1 a 10 a cada jugador según su temporada, arma listas de candidatos por puesto y analiza qué refuerzos funcionaron.
+**Qué es:** tablero de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Cada ficha es un informe corto que dice a quién ir a ver primero, con motivos comprobables. Arma listas de candidatos por puesto y analiza cuánto jugaron los refuerzos.
 
 **Para quién:**
 - Director deportivo: encontrar candidatos rápido, compararlos y armar una lista corta con presupuesto.
@@ -11,7 +11,7 @@
 **Tono:** herramienta de trabajo, neutra y profesional. Español rioplatense, frases cortas. Detalles en rojo por San Martín.
 
 **Verdades que la interfaz no puede esconder:**
-- La nota cuenta cómo le fue al jugador, no predice cómo le va a ir.
+- La recomendación cuenta cómo le fue al jugador, no predice cómo le va a ir. «Casos parecidos» describe a un grupo, no a un jugador.
 - La calidad técnica está sin verificar (la fuente no trae pases ni quites).
 - A la API le faltan datos de algunos clubes.
 - Son pocos casos para sacar conclusiones firmes sobre San Martín.

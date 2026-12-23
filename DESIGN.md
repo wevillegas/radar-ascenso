@@ -30,9 +30,9 @@ Están en tres lugares que tienen que coincidir: `.streamlit/config.toml` (tema)
 ## Componentes propios
 - **Fila de datos** (`fila_datos()`, `.datos`): rótulo, valor y la base sobre la que se calculó, separados por líneas finas.
 - **Paneles** (`st.container(border=True, key="panel-…")`): blancos sobre el fondo gris.
-- **Nota en tablas** (`tabla_notas()`): con coma y fondo azul más intenso cuanto más alta.
-- **Mapa del puesto**: todos los del puesto por nota y minutos; los diez de la tabla en rombos azules, San Martín en cuadrados rojos.
-- **Ubicación de la nota**: una raya por jugador del puesto; San Martín en rojo y más alto; el candidato es el rombo.
+- **Recomendación en tablas** (`tabla()`): «Ir a verlo primero» en negrita con fondo azul claro, «Faltan datos» en gris e itálica; el texto siempre está, el color solo acompaña. En la ficha va con ícono (ojo, marcador, pregunta).
+- **Mapa del puesto**: todos los del puesto por minutos contra lo que más importa en el puesto (goles cada 90', tarjetas cada 90' o goles recibidos por el equipo); los diez de la tabla en rombos azules, San Martín en cuadrados rojos.
+- **Minutos del puesto**: una raya por jugador del puesto según sus minutos, con la línea del 65%; San Martín en rojo y más alto; el candidato es el rombo.
 - **Reparto del presupuesto**: una barra con un tramo por jugador y una línea punteada en el presupuesto.
 
 ## Gráficos

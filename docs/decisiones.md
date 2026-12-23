@@ -2,21 +2,25 @@
 
 **1. Mínimo de 900 minutos para aparecer en el buscador.** Son 10 partidos completos. Con menos, dos partidos buenos cambian todo.
 
-**2. La nota compara contra el mismo puesto y la misma temporada.** Un defensor no compite en goles con un delantero.
+**2. Se sacó la nota de 1 a 10.** Casi no se repetía de un año al otro (0,05 en 284 jugadores) y se parecía poco a los puntajes de La Gaceta (0,3 en 26 casos). Un número con decimales daba una precisión que no tenía. En su lugar, cada ficha dice a quién ir a ver primero y por qué.
 
-**3. Los pesos se fijaron antes de comparar la nota con evaluaciones externas.** Ajustarlos hasta que coincidan haría que la comparación no valga nada.
+**3. La recomendación sale de reglas con motivos, no de una fórmula con pesos.** Están en `radar/evaluacion.py`, con los umbrales como constantes con nombre:
+- *Faltan datos* si la API marcó un error en el jugador o a su club le falta más del 5% de los titulares (cobertura menor a 0,95).
+- *Ir a verlo primero* si jugó el 65% de los minutos o más, no está entre el 15% con más tarjetas de su puesto (no se aplica a arqueros) y, si es delantero, supera en goles cada 90' a la mitad de los delanteros.
+- *Seguirlo* en los demás casos.
+Cualquiera puede comprobar un motivo mirando los números de la ficha.
 
-**4. Con pocos minutos la nota se acerca a 5,5.** La confianza es minutos / (minutos + 900): con 900 minutos, la mitad de la nota sale del jugador y la otra mitad del promedio.
+**4. Las comparaciones son contra el mismo puesto y la misma temporada.** Un defensor no compite en goles con un delantero. Se compara contra los que jugaron 900 minutos o más.
 
-**5. Las tarjetas pesan apenas 5%.** Con más peso, un titular indiscutido con muchas amarillas quedaba como mal fichaje.
+**5. El equipo es contexto, no parte de la evaluación.** Antes beneficiaba a un defensor flojo en un buen equipo. Ahora se muestra aparte: la parte de los goles del equipo que hizo un delantero o los goles que recibió el equipo de un arquero, aclarando que es un dato del equipo.
 
-**6. El rendimiento del equipo cuenta en la nota de cada jugador.** Es la única señal defensiva disponible. Tiene un costo: beneficia a un defensor flojo en un buen equipo.
+**6. Edad, préstamo y cambios de club son avisos.** Se muestran siempre, pero no cambian la recomendación: son cosas para negociar o revisar, no para descartar.
 
-**7. No hay predicción de rendimiento futuro.** La nota de 2023 casi no anticipa la de 2024 (0,05 en general; 0,22 en delanteros y 0,29 en arqueros). Mostrarla como pronóstico sería engañoso.
+**7. Casos parecidos, en vez de predicción.** Se toman los refuerzos con datos que el año anterior jugaron en la Primera Nacional (sin los marcados como dudosos) y se agrupan por los minutos de ese año: menos del 35%, del 35 al 65% y 65% o más. Se muestra qué parte jugó la mitad o más en su club nuevo, siempre con la cantidad de casos. Describe a un grupo, no es la probabilidad de un jugador, y mide si jugaron, no si jugaron bien.
 
 **8. Qué cuenta como refuerzo.** Llegadas entre diciembre y marzo, sin vueltas de préstamo. Si el mismo pase está cargado dos veces, se cuenta una.
 
-**9. Niveles de los fichajes.** Muy bueno: nota de 7,5 o más y la mitad de los minutos. Bueno: 6,5 o más. Promedio: de 5 a 6,5. Los tres piden al menos el 35% de los minutos. No funcionó: el resto. El que se fue a mitad de año después de jugar poco cuenta como "no funcionó".
+**9. Etiquetas de los fichajes, solo por minutos.** Se afianzó: jugó el 50% de los minutos o más. Alternó: del 35 al 50%. Jugó poco: menos del 35%. Sin datos: la API no tiene sus minutos en el club. Dicen si jugó, no si jugó bien.
 
 **10. La categoría de origen es la del año anterior al pase.** Un club que ascendió en diciembre todavía cuenta como de Primera Nacional.
 

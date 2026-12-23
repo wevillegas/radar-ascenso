@@ -12,9 +12,9 @@ Pantallas en `pantallas/`: Inicio, Buscar (con la ficha), Lista corta, Fichajes.
 
 ## Límites
 - Streamlit: primero lo nativo (tema en `.streamlit/config.toml`, columnas, contenedores). CSS propio solo en `estilo.css`.
-- No tocar los cálculos: `radar/carga.py`, `radar/nota.py`, `radar/fichajes.py`, `sql/`. Si hay un error, avisar.
+- No tocar los cálculos: `radar/carga.py`, `radar/comparacion.py`, `radar/evaluacion.py`, `radar/fichajes.py`, `sql/`. Si hay un error, avisar.
 - Ningún número escrito a mano: todo sale de la base.
-- No borrar ni esconder advertencias (la nota no predice, calidad sin verificar, faltan datos de la API, pocos casos).
+- No borrar ni esconder advertencias (la recomendación no predice, casos parecidos no es una probabilidad, calidad sin verificar, faltan datos de la API, pocos casos).
 - No inventar datos, fotos ni testimonios. Sin escudos ni logos.
 - No depender solo del color; cuidar el contraste. Rojo = San Martín (o acción principal).
 - La lista corta y los sueldos no se pierden al cambiar de pantalla.

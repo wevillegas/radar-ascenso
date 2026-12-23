@@ -1,14 +1,14 @@
 # Radar del Ascenso
 
-Sistema de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Pone una nota a cada jugador según su desempeño, arma listas de candidatos por puesto y analiza qué refuerzos funcionaron.
+Sistema de scouting de la Primera Nacional argentina, pensado para San Martín de Tucumán. Dice a quién conviene ir a ver primero, con motivos que se pueden comprobar, arma listas de candidatos por puesto y analiza cuánto jugaron los refuerzos.
 
 ![Pantalla de búsqueda](docs/buscar.png)
 
 ## Qué se puede hacer
 
-- **Buscar** candidatos por puesto, edad y nota, con lo que tienen a favor, lo que hay que revisar y una comparación con los de San Martín.
+- **Buscar** candidatos por puesto y edad, con una recomendación y sus motivos, una ficha de cuatro preguntas y una comparación con los de San Martín.
 - **Armar una lista corta** con sueldos estimados y ver si entra en el presupuesto.
-- **Ver cómo ficha San Martín** frente a los otros clubes: aciertos, edades y de dónde trae a los jugadores.
+- **Ver cómo ficha San Martín** frente a los otros clubes: cuánto jugaron sus refuerzos, edades y de dónde trae a los jugadores.
 
 ## Qué encontramos
 
@@ -17,39 +17,41 @@ Refuerzos de los mercados de verano de 2023 y 2024 (1.313 en toda la categoría,
 - **Solo el 35% de los refuerzos** de los otros clubes juega la mitad de los minutos o más. En San Martín, el 24% (8 de 33 con datos). Con tan pocos casos, la diferencia puede ser en parte casualidad.
 - **Los de 29 años o más juegan más** que los menores de 26: 43% contra 26%.
 - **San Martín trae del exterior el doble que el resto** (22% contra 10%). Esos refuerzos rinden parecido a los demás.
-- **La nota de un año casi no anticipa la del siguiente** (correlación de 0,05 en 284 jugadores). Fichar por una sola buena temporada es arriesgado.
+- **Los que venían jugando mucho siguen jugando.** De los refuerzos que el año anterior jugaron el 65% de los minutos o más, el 64% (35 de 55) jugó la mitad o más en su club nuevo. Si venían de jugar menos del 35%, el 29% (32 de 112).
 
-## La nota
+## La recomendación
 
-Va de 1 a 10 y compara al jugador con los de su puesto y su temporada:
+No hay nota. Cada ficha es un informe corto que dice a quién ir a ver primero y por qué. Las reglas están en `radar/evaluacion.py`, en este orden:
 
-| | Delantero | Mediocampista | Defensor | Arquero |
-|---|---|---|---|---|
-| Goles cada 90' | 50% | 20% | 5% | – |
-| Continuidad (minutos y titularidades) | 35% | 60% | 60% | 40% |
-| Equipo | 10% | 15% | 30% | 60% |
-| Disciplina | 5% | 5% | 5% | – |
+1. **Faltan datos**: la API tiene un error marcado en el jugador o a su club le faltan más del 5% de los titulares.
+2. **Ir a verlo primero**: jugó el 65% de los minutos o más, no está entre el 15% con más tarjetas de su puesto (no se aplica a arqueros) y, si es delantero, hace más goles cada 90' que la mitad de los delanteros.
+3. **Seguirlo**: el resto. Los motivos dicen qué le faltó.
+
+Cada recomendación trae sus motivos, con números que se pueden comprobar. La edad, el préstamo y los cambios de club son avisos: se muestran, pero no cambian la recomendación.
+
+La ficha responde cuatro preguntas: ¿qué hizo?, ¿fue titular?, ¿qué pasó con casos parecidos? y ¿qué falta saber?
 
 **Límites**
 - Cuenta cómo le fue al jugador, no cómo le va a ir.
-- La fuente no trae asistencias, pases ni quites en esta categoría. En volantes y defensores la nota depende mucho de los minutos.
-- Se parece poco a los puntajes que publicó La Gaceta para San Martín (correlación de 0,3 en 26 casos, con 15 partidos).
+- La fuente no trae asistencias, pases ni quites en esta categoría: la calidad hay que verla en la cancha.
+- «Casos parecidos» describe a un grupo de refuerzos, no es la probabilidad de un jugador, y mide si jugaron, no si jugaron bien.
 
-Los motivos de cada decisión están en [docs/decisiones.md](docs/decisiones.md).
+Los motivos de cada decisión, y por qué se sacó la nota de 1 a 10, están en [docs/decisiones.md](docs/decisiones.md).
 
 ## Cómo está armado
 
 ```
-API-Football → notebooks/ → radar/carga.py → base de datos → radar/nota.py → radar/fichajes.py → app.py
+API-Football → notebooks/ → radar/carga.py → base de datos → radar/comparacion.py → radar/fichajes.py → app.py
+                                                 radar/evaluacion.py (reglas)
 ```
 
 | Carpeta | Qué tiene |
 |---|---|
 | `notebooks/` | Descarga desde Google Colab |
 | `sql/esquema.sql` | Tablas y vistas (acumulados por club y por jugador) |
-| `radar/` | Limpieza y carga, nota, fichajes y textos de la ficha |
+| `radar/` | Limpieza y carga, comparación con los del puesto, reglas de la recomendación, fichajes y textos de la ficha |
 | `datos/referencia/` | Categoría y país de los clubes, y errores de la API corregidos a mano |
-| `app.py` | Dashboard en Streamlit |
+| `app.py`, `pantallas/` | Dashboard en Streamlit: Inicio, Buscar, Lista corta y Fichajes |
 | `tests/` | Pruebas con datos inventados, corren solas en GitHub Actions |
 
 Python · pandas · SQL (PostgreSQL o SQLite) · Streamlit · Plotly · pytest
